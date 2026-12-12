@@ -1,0 +1,185 @@
+# Commitopia: Build Plan
+
+Repo: https://github.com/itsarman001/commitopia
+Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com/sumukhj1219/gg) (Next.js + Tailwind + Canvas 2D)
+
+**Goal:** Ship a stateless Next.js app that turns a GitHub username into a unique, deterministic, interactive isometric world.
+
+**Guiding rule:** Get the world generation experience right first. Everything else can wait.
+
+---
+
+## Phase overview
+
+| Phase | Focus                | Outcome                               |
+| ----- | -------------------- | ------------------------------------- |
+| 0     | Setup                | Repo, tooling, env, deploy skeleton   |
+| 1     | Data layer           | `/api/github` returns normalized JSON |
+| 2     | World engine         | Deterministic generator with tests    |
+| 3     | Debug renderer       | Flat 2D grid to validate layout       |
+| 4     | Isometric renderer   | PixiJS world with pan/zoom/click      |
+| 5     | UI and stats         | Landing page, info panel, stats       |
+| 6     | Art and polish       | Real assets, palettes, animation      |
+| 7     | Share and download   | Image export, shareable URLs          |
+| 8     | Hardening and launch | Caching, edge cases, deploy, docs     |
+
+---
+
+## Phase 0: Setup
+
+- [ ] Scaffold Next.js (App Router) with TypeScript and Tailwind
+- [ ] Add ESLint, Prettier and a basic `tsconfig` strict mode
+- [ ] Add PixiJS, `seedrandom` (or a small `mulberry32` helper), Vitest
+- [ ] Create folder structure from the README
+- [ ] Add `.env.local` with `GITHUB_TOKEN`, and `.env.example`
+- [ ] Connect repo to Vercel and add the env var
+- [ ] Add a CI workflow (lint, typecheck, test)
+
+**Done when:** `npm run dev` shows a placeholder landing page and Vercel preview deploys.
+
+---
+
+## Phase 1: Data layer
+
+**Files:** `lib/github/*`, `app/api/github/route.ts`
+
+- [ ] Define `NormalizedGitHubData` type in `lib/world-engine/types.ts`
+- [ ] GraphQL query for the contribution calendar (last 12 months to start)
+- [ ] GraphQL query for repositories with `languages(first: 5)`, `stargazerCount`, `forkCount`, `diskUsage`, `pushedAt`, `isFork`, `isArchived`
+- [ ] Use REST only for anything GraphQL cannot give cheaply (avoid per-repo N+1 calls)
+- [ ] Compute derived metrics: total contributions, active days, longest streak, current streak, top languages
+- [ ] Cap repos to the top N (start with 40) by stars then recent activity
+- [ ] Validate the username input and return clear error codes (404 user not found, 429 rate limited, 500 upstream error)
+- [ ] Add `Cache-Control: s-maxage=3600, stale-while-revalidate` to the route
+
+**Test profiles:** an empty account, a very active account, an account with 500+ repos, an account with private contributions enabled, a non-existent user.
+
+**Done when:** `/api/github?username=octocat` returns clean normalized JSON for all test profiles.
+
+---
+
+## Phase 2: World engine (pure functions)
+
+**Files:** `lib/world-engine/*`
+
+- [ ] Seeded PRNG wrapper; seed = hash(username + metrics + `generatorVersion`)
+- [ ] Define `WorldConfig` JSON schema (tiles, buildings, vegetation, landmarks, metadata)
+- [ ] **Terrain:** world size from total contributions, with a hard maximum for performance
+- [ ] **Layout:** pick one algorithm (grid with jitter is the quickest to ship; Poisson-disc is the next step up)
+- [ ] **Buildings:** one per repo; footprint from size/activity, "lit" state from `pushedAt` recency
+- [ ] **Language styles:** fixed palette and style table for the top ~10 languages plus an "Other" bucket
+- [ ] **Vegetation:** longest streak drives tree density and height; active-day ratio drives flowers and grass
+- [ ] **Landmarks:** star thresholds spawn special structures
+- [ ] **Community structures:** fork thresholds spawn plazas, stalls or bridges
+- [ ] Unit tests: same input gives identical output; empty input gives a valid world; large input stays under size limits
+
+**Done when:** `generate(data)` returns valid, stable `WorldConfig` JSON, with tests passing.
+
+---
+
+## Phase 3: Flat debug renderer
+
+- [ ] Simple canvas or Pixi view drawing colored squares per tile and building
+- [ ] Debug overlay: seed, counts, bounding box
+- [ ] Iterate on layout until it feels like a "world", not a scatter plot
+
+**Why first:** this solves the hardest unknown (a good layout) before any art exists.
+
+---
+
+## Phase 4: Isometric renderer (PixiJS)
+
+- [ ] Load Pixi dynamically in a client component (`next/dynamic`, `ssr: false`)
+- [ ] Choose a single tile size (e.g. 64×32) and isometric projection helpers
+- [ ] Depth sorting so buildings and trees overlap correctly
+- [ ] Camera: drag to pan, wheel/pinch to zoom, clamped bounds
+- [ ] Hover highlight and click-to-select on buildings
+- [ ] Use placeholder shapes or tinted sprites for now
+- [ ] Performance pass: sprite batching, culling off-screen objects, target 60fps on mid-range laptops and phones
+
+**Done when:** a generated world is explorable with smooth pan/zoom and clickable buildings.
+
+---
+
+## Phase 5: UI and stats
+
+- [ ] Landing page: tagline, username input, example usernames, loading state
+- [ ] World page: `/world?username=...` (later `/world/[username]`)
+- [ ] Repo info panel: name, description, language, stars, forks, last pushed, link to GitHub
+- [ ] Stats panel: total contributions, active days, longest streak, top languages
+- [ ] Friendly states: user not found, rate limited, no contributions, private data note
+- [ ] Responsive layout and keyboard accessibility for the input and panels
+
+---
+
+## Phase 6: Art and polish
+
+- [ ] Decide on the art approach: commissioned, generated, or a hand-built pixel set with consistent angle and palette
+- [ ] Assets in `public/assets/` (`buildings`, `terrain`, `trees`, `decorations`)
+- [ ] Tint buildings per language rather than drawing a unique sprite for each
+- [ ] Ambient animation: swaying trees, smoke, twinkling windows
+- [ ] Optional: sound toggle (off by default)
+
+---
+
+## Phase 7: Share and download
+
+- [ ] "Download as PNG" using the Pixi renderer's extract/snapshot API
+- [ ] Add a branded watermark/footer to exported images
+- [ ] Shareable route `/world/[username]`
+- [ ] Dynamic OG images via `next/og` so shared links show a preview
+- [ ] Copy-link and share buttons
+
+---
+
+## Phase 8: Hardening and launch
+
+- [ ] Verify caching and rate-limit behavior under load (simulate bursts)
+- [ ] Add `generatorVersion` handling and a changelog note for generator changes
+- [ ] Cap and explain "showing top N repositories" in the UI
+- [ ] Error monitoring (e.g. Vercel logs or Sentry free tier)
+- [ ] Lighthouse and mobile checks
+- [ ] Finalize README with screenshot/GIF, and add `LICENSE`
+- [ ] Launch post (GitHub profile README, Twitter/X, LinkedIn, dev communities)
+
+---
+
+## Key decisions to lock early
+
+| Decision            | Options                                     | Recommendation                 |
+| ------------------- | ------------------------------------------- | ------------------------------ |
+| Layout algorithm    | Jittered grid · Poisson-disc · road network | Start with jittered grid       |
+| Contribution window | Last year · multi-year                      | Last year for v1               |
+| World size          | Fixed · grows with contributions            | Grows, with a hard cap         |
+| Renderer            | PixiJS · Canvas 2D (as Git Garden does)     | PixiJS, for sprites and camera |
+| Share URL           | Query param · `/world/[username]`           | `/world/[username]`            |
+| Caching             | None · edge cache                           | Edge cache, ~1 hour            |
+
+---
+
+## Risks and mitigations
+
+| Risk                                       | Mitigation                                                 |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| GitHub rate limits on a single token       | Edge caching, single GraphQL query, friendly 429 UI        |
+| Isometric art consistency                  | One tile size, one palette, tint instead of unique sprites |
+| Unreadable worlds for huge accounts        | Cap repos, scale world size with a max                     |
+| Generator changes altering existing worlds | `generatorVersion` in the seed and config                  |
+| Scope creep                                | MVP list is frozen until Phase 7 is done                   |
+
+---
+
+## Definition of done (v1)
+
+A user can enter any public GitHub username and, within a few seconds, explore a stable, good-looking isometric world, click buildings to see repo details, view their stats, and download or share the result, all with no database and no login.
+
+---
+
+## Later ideas (not v1)
+
+- Time-window selector (this year, last 6 months)
+- Compare two worlds side by side
+- Day/night cycle and seasons tied to the calendar
+- Weather from recent activity
+- Org/team worlds
+- Optional caching layer if traffic demands it
