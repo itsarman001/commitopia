@@ -37,7 +37,7 @@
   - Added fixture JSONs (`tests/fixtures/{empty-user,typical-user,huge-user}.json`) and 6 world-engine tests (`tests/world-engine.test.ts`) verifying determinism, username seed uniqueness, empty/huge bounds, non-overlap, schema validation, and engine purity.
   - Updated `docs/WORLD_MAPPING.md` with exact formulas/tables, logged `D-009`–`D-012` in `docs/DECISIONS.md`, and ticked Phase 2 items in `docs/plan.md`.
 - **Files created/changed:** `lib/world-engine/{prng,terrain,buildings,landmarks,layout,vegetation,generator}.ts`, `tests/fixtures/{empty-user,typical-user,huge-user}.json`, `tests/world-engine.test.ts`, `docs/{WORLD_MAPPING,DECISIONS,DEVLOG,plan}.md`.
-- **Commands run:** `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (21 passed), `pnpm build`.
+- **Commands run:** `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (21 passed), `pnpm build` (passed with network access for `next/font/google`), `pnpm audit` (0 vulnerabilities), and live curl checks against `localhost:3000/api/github` (`400` on invalid username; `502` until `GITHUB_TOKEN` is set in `.env.local`).
 - **Problems hit & fixed:** Replaced an initial constant import from `lib/github/repositories` in `generator.ts` with a local `MAX_BUILDINGS = 40` constant so `lib/world-engine/` stays completely decoupled from `lib/github/`.
 - **Tests added:** `tests/world-engine.test.ts` (6 tests across 3 JSON fixtures).
 - **What's next:** Phase 3 — build the flat 2D debug renderer to inspect generated layouts visually before isometric PixiJS rendering.
