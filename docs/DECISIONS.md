@@ -67,3 +67,45 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Avoids extra GitHub API rate-limit consumption and keeps `/api/github` single-shot and fast.
 - **Consequences:** Metrics (`totalContributions`, `activeDays`, `longestStreak`, `currentStreak`) reflect the past 12 months.
 - **Status:** accepted
+
+### D-006: Zod schemas as the single source of truth for data and world types
+
+- **Date:** 2026-12-13
+- **Phase:** 1
+- **Context:** Both `NormalizedGitHubData` and `WorldConfig` need TypeScript types and runtime validation without drift between the two.
+- **Options considered:**
+  - Separate hand-written TS interfaces and Zod schemas
+  - Define Zod schemas in `lib/world-engine/types.ts` and derive TypeScript types via `z.infer`
+- **Decision:** Define `NormalizedGitHubDataSchema` and `WorldConfigSchema` (and sub-schemas) in `lib/world-engine/types.ts` and export `z.infer` types. Keep `languages[]` and `topLanguages[]` structured (`name`, `color`, `bytes`/`sizeBytes`, `repoCount`, `percentage`).
+- **Why:** Prevents schema/type drift and gives both `/api/github` and the Phase 2 engine guaranteed JSON-serializable, runtime-validated payloads.
+- **Consequences:** All additions or adjustments to world structures require updating one schema definition.
+- **Status:** accepted
+
+### D-007: Single-query GraphQL strategy, streak grace-day rule, and language aggregation scope
+
+- **Date:** 2026-12-13
+- **Phase:** 1
+- **Context:** Needed to fetch contribution calendar and up to 100 public owned repositories without N+1 calls, while handling streaks and language summaries consistently.
+- **Options considered:**
+  - Paginate through all repositories vs. one GraphQL query (`first: 100` ordered by `STARGAZERS DESC`)
+  - Strict `currentStreak` ending strictly on today vs. allowing today = 0 if yesterday > 0
+  - Aggregate `topLanguages` from top-40 capped repos vs. all fetched public repos
+- **Decision:**
+  1. Execute exactly two parallel single-shot GraphQL queries (`contributions.ts` and `repositories.ts`, `first: 100` ordered by stars).
+  2. In `computeContributionMetrics`, allow the final calendar day (`today`) to have count `0` without breaking `currentStreak` if the preceding day is `> 0`.
+  3. Aggregate `topLanguages` across all fetched public repos (`<= 100`) before slicing `repos` to `MAX_REPOS = 40`.
+- **Why:** Eliminates N+1 and pagination latency, matches GitHub's own streak UX early in the day, and reflects the user's broader language footprint even when repos are capped at 40.
+- **Consequences:** Accounts with >100 public repos only consider their top 100 starred repos in the single query.
+- **Status:** accepted
+
+### D-008: `/api/github` validation, HTTP error mapping, and edge caching
+
+- **Date:** 2026-12-13
+- **Phase:** 1
+- **Context:** `docs/plan.md` noted 500 for upstream errors while the Phase 1 spec specifies 400, 404, 429, and 502. Also needed explicit validation for GitHub username rules.
+- **Options considered:**
+  - Return 500 for upstream failures vs. 502 Bad Gateway
+- **Decision:** Validate `?username=` with `UsernameQuerySchema` (`^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$`), map missing user to `404`, rate limits (`429`, `403` rate-limit, `RATE_LIMITED` GraphQL errors) to `429`, missing token or upstream errors to `502`, and return `Cache-Control: s-maxage=3600, stale-while-revalidate` on `200`.
+- **Why:** `502` accurately distinguishes upstream GitHub/configuration failures from unhandled route crashes and matches Phase 1 acceptance criteria.
+- **Consequences:** Client UI in Phase 5 can branch cleanly on `code` (`INVALID_USERNAME`, `USER_NOT_FOUND`, `RATE_LIMITED`, `UPSTREAM_ERROR`).
+- **Status:** accepted

@@ -14,3 +14,17 @@
 - **Problems hit & fixed:** `.gitignore`'s `.env*` wildcard would have ignored `.env.example`; fixed by adding `!.env.example`.
 - **Tests added:** None yet (Vitest configured; tests begin in Phase 1).
 - **What's next:** Phase 1 — implement `lib/world-engine/types.ts`, `lib/github/*`, `app/api/github/route.ts`, and Phase 1 tests.
+
+## 2026-12-13 — Phase 1: Data Layer & `/api/github`
+
+- **What was done:**
+  - Defined `NormalizedGitHubData`, `WorldConfig`, and matching Zod schemas in `lib/world-engine/types.ts`.
+  - Implemented `@octokit/graphql` client and error classifier (`lib/github/client.ts`), rolling 12-month contribution calendar + streak calculator (`lib/github/contributions.ts`), single-query public repo fetcher + top-40 selector (`lib/github/repositories.ts`), language aggregator (`lib/github/languages.ts`), and orchestrator (`lib/github/fetch-user.ts`).
+  - Implemented `GET /api/github?username=...` in `app/api/github/route.ts` with Zod username validation, server-only `GITHUB_TOKEN`, error mapping (400/404/429/502), and `Cache-Control: s-maxage=3600, stale-while-revalidate`.
+  - Added 15 unit tests in `tests/github-layer.test.ts` covering validation, streaks, language aggregation, repo capping, empty/missing profiles, rate-limit classification, and route responses.
+  - Logged decisions `D-006`–`D-008` in `docs/DECISIONS.md` and ticked Phase 1 items in `docs/plan.md`.
+- **Files created/changed:** `lib/world-engine/types.ts`, `lib/github/{client,contributions,repositories,languages,fetch-user}.ts`, `app/api/github/route.ts`, `tests/github-layer.test.ts`, `docs/{DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (15 passed).
+- **Problems hit & fixed:** Initial Vitest mock for `GraphqlResponseError` missed `method: "POST"` and a non-empty `locations` tuple; fixed mock types without `any`.
+- **Tests added:** `tests/github-layer.test.ts` (15 tests).
+- **What's next:** Phase 2 — implement the pure deterministic world engine (`lib/world-engine/*`), fixture JSONs, and engine tests.

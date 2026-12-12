@@ -43,14 +43,14 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 **Files:** `lib/github/*`, `app/api/github/route.ts`
 
-- [ ] Define `NormalizedGitHubData` type in `lib/world-engine/types.ts`
-- [ ] GraphQL query for the contribution calendar (last 12 months to start)
-- [ ] GraphQL query for repositories with `languages(first: 5)`, `stargazerCount`, `forkCount`, `diskUsage`, `pushedAt`, `isFork`, `isArchived`
-- [ ] Use REST only for anything GraphQL cannot give cheaply (avoid per-repo N+1 calls)
-- [ ] Compute derived metrics: total contributions, active days, longest streak, current streak, top languages
-- [ ] Cap repos to the top N (start with 40) by stars then recent activity
-- [ ] Validate the username input and return clear error codes (404 user not found, 429 rate limited, 500 upstream error)
-- [ ] Add `Cache-Control: s-maxage=3600, stale-while-revalidate` to the route
+- [x] Define `NormalizedGitHubData` type in `lib/world-engine/types.ts`
+- [x] GraphQL query for the contribution calendar (last 12 months to start)
+- [x] GraphQL query for repositories with `languages(first: 5)`, `stargazerCount`, `forkCount`, `diskUsage`, `pushedAt`, `isFork`, `isArchived`
+- [x] Use REST only for anything GraphQL cannot give cheaply (avoid per-repo N+1 calls)
+- [x] Compute derived metrics: total contributions, active days, longest streak, current streak, top languages
+- [x] Cap repos to the top N (start with 40) by stars then recent activity
+- [x] Validate the username input and return clear error codes (404 user not found, 429 rate limited, 502 upstream error)
+- [x] Add `Cache-Control: s-maxage=3600, stale-while-revalidate` to the route
 
 **Test profiles:** an empty account, a very active account, an account with 500+ repos, an account with private contributions enabled, a non-existent user.
 
