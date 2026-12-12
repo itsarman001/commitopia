@@ -1,0 +1,2269 @@
+{
+  "username": "hyperdev",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/999999?v=4",
+  "totalContributions": 9200,
+  "activeDays": 320,
+  "longestStreak": 180,
+  "currentStreak": 30,
+  "contributionDays": [
+    {
+      "date": "2025-12-13",
+      "count": 3
+    },
+    {
+      "date": "2025-12-14",
+      "count": 6
+    },
+    {
+      "date": "2025-12-15",
+      "count": 9
+    },
+    {
+      "date": "2025-12-16",
+      "count": 12
+    },
+    {
+      "date": "2025-12-17",
+      "count": 15
+    },
+    {
+      "date": "2025-12-18",
+      "count": 18
+    },
+    {
+      "date": "2025-12-19",
+      "count": 21
+    },
+    {
+      "date": "2025-12-20",
+      "count": 24
+    },
+    {
+      "date": "2025-12-21",
+      "count": 27
+    },
+    {
+      "date": "2025-12-22",
+      "count": 30
+    },
+    {
+      "date": "2025-12-23",
+      "count": 33
+    },
+    {
+      "date": "2025-12-24",
+      "count": 36
+    },
+    {
+      "date": "2025-12-25",
+      "count": 39
+    },
+    {
+      "date": "2025-12-26",
+      "count": 42
+    },
+    {
+      "date": "2025-12-27",
+      "count": 45
+    },
+    {
+      "date": "2025-12-28",
+      "count": 3
+    },
+    {
+      "date": "2025-12-29",
+      "count": 6
+    },
+    {
+      "date": "2025-12-30",
+      "count": 9
+    },
+    {
+      "date": "2025-12-31",
+      "count": 12
+    },
+    {
+      "date": "2026-01-01",
+      "count": 15
+    },
+    {
+      "date": "2026-01-02",
+      "count": 18
+    },
+    {
+      "date": "2026-01-03",
+      "count": 21
+    },
+    {
+      "date": "2026-01-04",
+      "count": 24
+    },
+    {
+      "date": "2026-01-05",
+      "count": 27
+    },
+    {
+      "date": "2026-01-06",
+      "count": 30
+    },
+    {
+      "date": "2026-01-07",
+      "count": 33
+    },
+    {
+      "date": "2026-01-08",
+      "count": 36
+    },
+    {
+      "date": "2026-01-09",
+      "count": 39
+    },
+    {
+      "date": "2026-01-10",
+      "count": 42
+    },
+    {
+      "date": "2026-01-11",
+      "count": 45
+    },
+    {
+      "date": "2026-01-12",
+      "count": 3
+    },
+    {
+      "date": "2026-01-13",
+      "count": 6
+    },
+    {
+      "date": "2026-01-14",
+      "count": 9
+    },
+    {
+      "date": "2026-01-15",
+      "count": 12
+    },
+    {
+      "date": "2026-01-16",
+      "count": 15
+    },
+    {
+      "date": "2026-01-17",
+      "count": 18
+    },
+    {
+      "date": "2026-01-18",
+      "count": 21
+    },
+    {
+      "date": "2026-01-19",
+      "count": 24
+    },
+    {
+      "date": "2026-01-20",
+      "count": 27
+    },
+    {
+      "date": "2026-01-21",
+      "count": 30
+    },
+    {
+      "date": "2026-01-22",
+      "count": 33
+    },
+    {
+      "date": "2026-01-23",
+      "count": 36
+    },
+    {
+      "date": "2026-01-24",
+      "count": 39
+    },
+    {
+      "date": "2026-01-25",
+      "count": 42
+    },
+    {
+      "date": "2026-01-26",
+      "count": 45
+    },
+    {
+      "date": "2026-01-27",
+      "count": 3
+    },
+    {
+      "date": "2026-01-28",
+      "count": 6
+    },
+    {
+      "date": "2026-01-29",
+      "count": 9
+    },
+    {
+      "date": "2026-01-30",
+      "count": 12
+    },
+    {
+      "date": "2026-01-31",
+      "count": 15
+    },
+    {
+      "date": "2026-02-01",
+      "count": 18
+    },
+    {
+      "date": "2026-02-02",
+      "count": 21
+    },
+    {
+      "date": "2026-02-03",
+      "count": 24
+    },
+    {
+      "date": "2026-02-04",
+      "count": 27
+    },
+    {
+      "date": "2026-02-05",
+      "count": 30
+    },
+    {
+      "date": "2026-02-06",
+      "count": 33
+    },
+    {
+      "date": "2026-02-07",
+      "count": 36
+    },
+    {
+      "date": "2026-02-08",
+      "count": 39
+    },
+    {
+      "date": "2026-02-09",
+      "count": 42
+    },
+    {
+      "date": "2026-02-10",
+      "count": 45
+    },
+    {
+      "date": "2026-02-11",
+      "count": 3
+    },
+    {
+      "date": "2026-02-12",
+      "count": 6
+    },
+    {
+      "date": "2026-02-13",
+      "count": 9
+    },
+    {
+      "date": "2026-02-14",
+      "count": 12
+    },
+    {
+      "date": "2026-02-15",
+      "count": 15
+    },
+    {
+      "date": "2026-02-16",
+      "count": 18
+    },
+    {
+      "date": "2026-02-17",
+      "count": 21
+    },
+    {
+      "date": "2026-02-18",
+      "count": 24
+    },
+    {
+      "date": "2026-02-19",
+      "count": 27
+    },
+    {
+      "date": "2026-02-20",
+      "count": 30
+    },
+    {
+      "date": "2026-02-21",
+      "count": 33
+    },
+    {
+      "date": "2026-02-22",
+      "count": 36
+    },
+    {
+      "date": "2026-02-23",
+      "count": 39
+    },
+    {
+      "date": "2026-02-24",
+      "count": 42
+    },
+    {
+      "date": "2026-02-25",
+      "count": 45
+    },
+    {
+      "date": "2026-02-26",
+      "count": 3
+    },
+    {
+      "date": "2026-02-27",
+      "count": 6
+    },
+    {
+      "date": "2026-02-28",
+      "count": 9
+    },
+    {
+      "date": "2026-03-01",
+      "count": 12
+    },
+    {
+      "date": "2026-03-02",
+      "count": 15
+    },
+    {
+      "date": "2026-03-03",
+      "count": 18
+    },
+    {
+      "date": "2026-03-04",
+      "count": 21
+    },
+    {
+      "date": "2026-03-05",
+      "count": 24
+    },
+    {
+      "date": "2026-03-06",
+      "count": 27
+    },
+    {
+      "date": "2026-03-07",
+      "count": 30
+    },
+    {
+      "date": "2026-03-08",
+      "count": 33
+    },
+    {
+      "date": "2026-03-09",
+      "count": 36
+    },
+    {
+      "date": "2026-03-10",
+      "count": 39
+    },
+    {
+      "date": "2026-03-11",
+      "count": 42
+    },
+    {
+      "date": "2026-03-12",
+      "count": 45
+    },
+    {
+      "date": "2026-03-13",
+      "count": 3
+    },
+    {
+      "date": "2026-03-14",
+      "count": 6
+    },
+    {
+      "date": "2026-03-15",
+      "count": 9
+    },
+    {
+      "date": "2026-03-16",
+      "count": 12
+    },
+    {
+      "date": "2026-03-17",
+      "count": 15
+    },
+    {
+      "date": "2026-03-18",
+      "count": 18
+    },
+    {
+      "date": "2026-03-19",
+      "count": 21
+    },
+    {
+      "date": "2026-03-20",
+      "count": 24
+    },
+    {
+      "date": "2026-03-21",
+      "count": 27
+    },
+    {
+      "date": "2026-03-22",
+      "count": 30
+    },
+    {
+      "date": "2026-03-23",
+      "count": 33
+    },
+    {
+      "date": "2026-03-24",
+      "count": 36
+    },
+    {
+      "date": "2026-03-25",
+      "count": 39
+    },
+    {
+      "date": "2026-03-26",
+      "count": 42
+    },
+    {
+      "date": "2026-03-27",
+      "count": 45
+    },
+    {
+      "date": "2026-03-28",
+      "count": 3
+    },
+    {
+      "date": "2026-03-29",
+      "count": 6
+    },
+    {
+      "date": "2026-03-30",
+      "count": 9
+    },
+    {
+      "date": "2026-03-31",
+      "count": 12
+    },
+    {
+      "date": "2026-04-01",
+      "count": 15
+    },
+    {
+      "date": "2026-04-02",
+      "count": 18
+    },
+    {
+      "date": "2026-04-03",
+      "count": 21
+    },
+    {
+      "date": "2026-04-04",
+      "count": 24
+    },
+    {
+      "date": "2026-04-05",
+      "count": 27
+    },
+    {
+      "date": "2026-04-06",
+      "count": 30
+    },
+    {
+      "date": "2026-04-07",
+      "count": 33
+    },
+    {
+      "date": "2026-04-08",
+      "count": 36
+    },
+    {
+      "date": "2026-04-09",
+      "count": 39
+    },
+    {
+      "date": "2026-04-10",
+      "count": 42
+    },
+    {
+      "date": "2026-04-11",
+      "count": 45
+    },
+    {
+      "date": "2026-04-12",
+      "count": 3
+    },
+    {
+      "date": "2026-04-13",
+      "count": 6
+    },
+    {
+      "date": "2026-04-14",
+      "count": 9
+    },
+    {
+      "date": "2026-04-15",
+      "count": 12
+    },
+    {
+      "date": "2026-04-16",
+      "count": 15
+    },
+    {
+      "date": "2026-04-17",
+      "count": 18
+    },
+    {
+      "date": "2026-04-18",
+      "count": 21
+    },
+    {
+      "date": "2026-04-19",
+      "count": 24
+    },
+    {
+      "date": "2026-04-20",
+      "count": 27
+    },
+    {
+      "date": "2026-04-21",
+      "count": 30
+    },
+    {
+      "date": "2026-04-22",
+      "count": 33
+    },
+    {
+      "date": "2026-04-23",
+      "count": 36
+    },
+    {
+      "date": "2026-04-24",
+      "count": 39
+    },
+    {
+      "date": "2026-04-25",
+      "count": 42
+    },
+    {
+      "date": "2026-04-26",
+      "count": 45
+    },
+    {
+      "date": "2026-04-27",
+      "count": 3
+    },
+    {
+      "date": "2026-04-28",
+      "count": 6
+    },
+    {
+      "date": "2026-04-29",
+      "count": 9
+    },
+    {
+      "date": "2026-04-30",
+      "count": 12
+    },
+    {
+      "date": "2026-05-01",
+      "count": 15
+    },
+    {
+      "date": "2026-05-02",
+      "count": 18
+    },
+    {
+      "date": "2026-05-03",
+      "count": 21
+    },
+    {
+      "date": "2026-05-04",
+      "count": 24
+    },
+    {
+      "date": "2026-05-05",
+      "count": 27
+    },
+    {
+      "date": "2026-05-06",
+      "count": 30
+    },
+    {
+      "date": "2026-05-07",
+      "count": 33
+    },
+    {
+      "date": "2026-05-08",
+      "count": 36
+    },
+    {
+      "date": "2026-05-09",
+      "count": 39
+    },
+    {
+      "date": "2026-05-10",
+      "count": 42
+    },
+    {
+      "date": "2026-05-11",
+      "count": 45
+    },
+    {
+      "date": "2026-05-12",
+      "count": 3
+    },
+    {
+      "date": "2026-05-13",
+      "count": 6
+    },
+    {
+      "date": "2026-05-14",
+      "count": 9
+    },
+    {
+      "date": "2026-05-15",
+      "count": 12
+    },
+    {
+      "date": "2026-05-16",
+      "count": 15
+    },
+    {
+      "date": "2026-05-17",
+      "count": 18
+    },
+    {
+      "date": "2026-05-18",
+      "count": 21
+    },
+    {
+      "date": "2026-05-19",
+      "count": 24
+    },
+    {
+      "date": "2026-05-20",
+      "count": 27
+    },
+    {
+      "date": "2026-05-21",
+      "count": 30
+    },
+    {
+      "date": "2026-05-22",
+      "count": 33
+    },
+    {
+      "date": "2026-05-23",
+      "count": 36
+    },
+    {
+      "date": "2026-05-24",
+      "count": 39
+    },
+    {
+      "date": "2026-05-25",
+      "count": 42
+    },
+    {
+      "date": "2026-05-26",
+      "count": 45
+    },
+    {
+      "date": "2026-05-27",
+      "count": 3
+    },
+    {
+      "date": "2026-05-28",
+      "count": 6
+    },
+    {
+      "date": "2026-05-29",
+      "count": 9
+    },
+    {
+      "date": "2026-05-30",
+      "count": 12
+    },
+    {
+      "date": "2026-05-31",
+      "count": 15
+    },
+    {
+      "date": "2026-06-01",
+      "count": 18
+    },
+    {
+      "date": "2026-06-02",
+      "count": 21
+    },
+    {
+      "date": "2026-06-03",
+      "count": 24
+    },
+    {
+      "date": "2026-06-04",
+      "count": 27
+    },
+    {
+      "date": "2026-06-05",
+      "count": 30
+    },
+    {
+      "date": "2026-06-06",
+      "count": 33
+    },
+    {
+      "date": "2026-06-07",
+      "count": 36
+    },
+    {
+      "date": "2026-06-08",
+      "count": 39
+    },
+    {
+      "date": "2026-06-09",
+      "count": 42
+    },
+    {
+      "date": "2026-06-10",
+      "count": 45
+    },
+    {
+      "date": "2026-06-11",
+      "count": 3
+    },
+    {
+      "date": "2026-06-12",
+      "count": 6
+    },
+    {
+      "date": "2026-06-13",
+      "count": 9
+    },
+    {
+      "date": "2026-06-14",
+      "count": 12
+    },
+    {
+      "date": "2026-06-15",
+      "count": 15
+    },
+    {
+      "date": "2026-06-16",
+      "count": 18
+    },
+    {
+      "date": "2026-06-17",
+      "count": 21
+    },
+    {
+      "date": "2026-06-18",
+      "count": 24
+    },
+    {
+      "date": "2026-06-19",
+      "count": 27
+    },
+    {
+      "date": "2026-06-20",
+      "count": 30
+    },
+    {
+      "date": "2026-06-21",
+      "count": 33
+    },
+    {
+      "date": "2026-06-22",
+      "count": 36
+    },
+    {
+      "date": "2026-06-23",
+      "count": 39
+    },
+    {
+      "date": "2026-06-24",
+      "count": 42
+    },
+    {
+      "date": "2026-06-25",
+      "count": 45
+    },
+    {
+      "date": "2026-06-26",
+      "count": 3
+    },
+    {
+      "date": "2026-06-27",
+      "count": 6
+    },
+    {
+      "date": "2026-06-28",
+      "count": 9
+    },
+    {
+      "date": "2026-06-29",
+      "count": 12
+    },
+    {
+      "date": "2026-06-30",
+      "count": 15
+    },
+    {
+      "date": "2026-07-01",
+      "count": 18
+    },
+    {
+      "date": "2026-07-02",
+      "count": 21
+    },
+    {
+      "date": "2026-07-03",
+      "count": 24
+    },
+    {
+      "date": "2026-07-04",
+      "count": 27
+    },
+    {
+      "date": "2026-07-05",
+      "count": 30
+    },
+    {
+      "date": "2026-07-06",
+      "count": 33
+    },
+    {
+      "date": "2026-07-07",
+      "count": 36
+    },
+    {
+      "date": "2026-07-08",
+      "count": 39
+    },
+    {
+      "date": "2026-07-09",
+      "count": 42
+    },
+    {
+      "date": "2026-07-10",
+      "count": 45
+    },
+    {
+      "date": "2026-07-11",
+      "count": 3
+    },
+    {
+      "date": "2026-07-12",
+      "count": 6
+    },
+    {
+      "date": "2026-07-13",
+      "count": 9
+    },
+    {
+      "date": "2026-07-14",
+      "count": 12
+    },
+    {
+      "date": "2026-07-15",
+      "count": 15
+    },
+    {
+      "date": "2026-07-16",
+      "count": 18
+    },
+    {
+      "date": "2026-07-17",
+      "count": 21
+    },
+    {
+      "date": "2026-07-18",
+      "count": 24
+    },
+    {
+      "date": "2026-07-19",
+      "count": 27
+    },
+    {
+      "date": "2026-07-20",
+      "count": 30
+    },
+    {
+      "date": "2026-07-21",
+      "count": 33
+    },
+    {
+      "date": "2026-07-22",
+      "count": 36
+    },
+    {
+      "date": "2026-07-23",
+      "count": 39
+    },
+    {
+      "date": "2026-07-24",
+      "count": 42
+    },
+    {
+      "date": "2026-07-25",
+      "count": 45
+    },
+    {
+      "date": "2026-07-26",
+      "count": 3
+    },
+    {
+      "date": "2026-07-27",
+      "count": 6
+    },
+    {
+      "date": "2026-07-28",
+      "count": 9
+    },
+    {
+      "date": "2026-07-29",
+      "count": 12
+    },
+    {
+      "date": "2026-07-30",
+      "count": 15
+    },
+    {
+      "date": "2026-07-31",
+      "count": 18
+    },
+    {
+      "date": "2026-08-01",
+      "count": 21
+    },
+    {
+      "date": "2026-08-02",
+      "count": 24
+    },
+    {
+      "date": "2026-08-03",
+      "count": 27
+    },
+    {
+      "date": "2026-08-04",
+      "count": 30
+    },
+    {
+      "date": "2026-08-05",
+      "count": 33
+    },
+    {
+      "date": "2026-08-06",
+      "count": 36
+    },
+    {
+      "date": "2026-08-07",
+      "count": 39
+    },
+    {
+      "date": "2026-08-08",
+      "count": 42
+    },
+    {
+      "date": "2026-08-09",
+      "count": 45
+    },
+    {
+      "date": "2026-08-10",
+      "count": 3
+    },
+    {
+      "date": "2026-08-11",
+      "count": 6
+    },
+    {
+      "date": "2026-08-12",
+      "count": 9
+    },
+    {
+      "date": "2026-08-13",
+      "count": 12
+    },
+    {
+      "date": "2026-08-14",
+      "count": 15
+    },
+    {
+      "date": "2026-08-15",
+      "count": 18
+    },
+    {
+      "date": "2026-08-16",
+      "count": 21
+    },
+    {
+      "date": "2026-08-17",
+      "count": 24
+    },
+    {
+      "date": "2026-08-18",
+      "count": 27
+    },
+    {
+      "date": "2026-08-19",
+      "count": 30
+    },
+    {
+      "date": "2026-08-20",
+      "count": 33
+    },
+    {
+      "date": "2026-08-21",
+      "count": 36
+    },
+    {
+      "date": "2026-08-22",
+      "count": 39
+    },
+    {
+      "date": "2026-08-23",
+      "count": 42
+    },
+    {
+      "date": "2026-08-24",
+      "count": 45
+    },
+    {
+      "date": "2026-08-25",
+      "count": 3
+    },
+    {
+      "date": "2026-08-26",
+      "count": 6
+    },
+    {
+      "date": "2026-08-27",
+      "count": 9
+    },
+    {
+      "date": "2026-08-28",
+      "count": 12
+    },
+    {
+      "date": "2026-08-29",
+      "count": 15
+    },
+    {
+      "date": "2026-08-30",
+      "count": 18
+    },
+    {
+      "date": "2026-08-31",
+      "count": 21
+    },
+    {
+      "date": "2026-09-01",
+      "count": 24
+    },
+    {
+      "date": "2026-09-02",
+      "count": 27
+    },
+    {
+      "date": "2026-09-03",
+      "count": 30
+    },
+    {
+      "date": "2026-09-04",
+      "count": 33
+    },
+    {
+      "date": "2026-09-05",
+      "count": 36
+    },
+    {
+      "date": "2026-09-06",
+      "count": 39
+    },
+    {
+      "date": "2026-09-07",
+      "count": 42
+    },
+    {
+      "date": "2026-09-08",
+      "count": 45
+    },
+    {
+      "date": "2026-09-09",
+      "count": 3
+    },
+    {
+      "date": "2026-09-10",
+      "count": 6
+    },
+    {
+      "date": "2026-09-11",
+      "count": 9
+    },
+    {
+      "date": "2026-09-12",
+      "count": 12
+    },
+    {
+      "date": "2026-09-13",
+      "count": 15
+    },
+    {
+      "date": "2026-09-14",
+      "count": 18
+    },
+    {
+      "date": "2026-09-15",
+      "count": 21
+    },
+    {
+      "date": "2026-09-16",
+      "count": 24
+    },
+    {
+      "date": "2026-09-17",
+      "count": 27
+    },
+    {
+      "date": "2026-09-18",
+      "count": 30
+    },
+    {
+      "date": "2026-09-19",
+      "count": 33
+    },
+    {
+      "date": "2026-09-20",
+      "count": 36
+    },
+    {
+      "date": "2026-09-21",
+      "count": 39
+    },
+    {
+      "date": "2026-09-22",
+      "count": 42
+    },
+    {
+      "date": "2026-09-23",
+      "count": 45
+    },
+    {
+      "date": "2026-09-24",
+      "count": 3
+    },
+    {
+      "date": "2026-09-25",
+      "count": 6
+    },
+    {
+      "date": "2026-09-26",
+      "count": 9
+    },
+    {
+      "date": "2026-09-27",
+      "count": 12
+    },
+    {
+      "date": "2026-09-28",
+      "count": 15
+    },
+    {
+      "date": "2026-09-29",
+      "count": 18
+    },
+    {
+      "date": "2026-09-30",
+      "count": 21
+    },
+    {
+      "date": "2026-10-01",
+      "count": 24
+    },
+    {
+      "date": "2026-10-02",
+      "count": 27
+    },
+    {
+      "date": "2026-10-03",
+      "count": 30
+    },
+    {
+      "date": "2026-10-04",
+      "count": 33
+    },
+    {
+      "date": "2026-10-05",
+      "count": 36
+    },
+    {
+      "date": "2026-10-06",
+      "count": 39
+    },
+    {
+      "date": "2026-10-07",
+      "count": 42
+    },
+    {
+      "date": "2026-10-08",
+      "count": 45
+    },
+    {
+      "date": "2026-10-09",
+      "count": 3
+    },
+    {
+      "date": "2026-10-10",
+      "count": 6
+    },
+    {
+      "date": "2026-10-11",
+      "count": 9
+    },
+    {
+      "date": "2026-10-12",
+      "count": 12
+    },
+    {
+      "date": "2026-10-13",
+      "count": 15
+    },
+    {
+      "date": "2026-10-14",
+      "count": 18
+    },
+    {
+      "date": "2026-10-15",
+      "count": 21
+    },
+    {
+      "date": "2026-10-16",
+      "count": 24
+    },
+    {
+      "date": "2026-10-17",
+      "count": 27
+    },
+    {
+      "date": "2026-10-18",
+      "count": 30
+    },
+    {
+      "date": "2026-10-19",
+      "count": 33
+    },
+    {
+      "date": "2026-10-20",
+      "count": 36
+    },
+    {
+      "date": "2026-10-21",
+      "count": 39
+    },
+    {
+      "date": "2026-10-22",
+      "count": 42
+    },
+    {
+      "date": "2026-10-23",
+      "count": 45
+    },
+    {
+      "date": "2026-10-24",
+      "count": 3
+    },
+    {
+      "date": "2026-10-25",
+      "count": 6
+    },
+    {
+      "date": "2026-10-26",
+      "count": 9
+    },
+    {
+      "date": "2026-10-27",
+      "count": 12
+    },
+    {
+      "date": "2026-10-28",
+      "count": 15
+    },
+    {
+      "date": "2026-10-29",
+      "count": 0
+    },
+    {
+      "date": "2026-10-30",
+      "count": 0
+    },
+    {
+      "date": "2026-10-31",
+      "count": 0
+    },
+    {
+      "date": "2026-11-01",
+      "count": 0
+    },
+    {
+      "date": "2026-11-02",
+      "count": 0
+    },
+    {
+      "date": "2026-11-03",
+      "count": 0
+    },
+    {
+      "date": "2026-11-04",
+      "count": 0
+    },
+    {
+      "date": "2026-11-05",
+      "count": 0
+    },
+    {
+      "date": "2026-11-06",
+      "count": 0
+    },
+    {
+      "date": "2026-11-07",
+      "count": 0
+    },
+    {
+      "date": "2026-11-08",
+      "count": 0
+    },
+    {
+      "date": "2026-11-09",
+      "count": 0
+    },
+    {
+      "date": "2026-11-10",
+      "count": 0
+    },
+    {
+      "date": "2026-11-11",
+      "count": 0
+    },
+    {
+      "date": "2026-11-12",
+      "count": 0
+    },
+    {
+      "date": "2026-11-13",
+      "count": 0
+    },
+    {
+      "date": "2026-11-14",
+      "count": 0
+    },
+    {
+      "date": "2026-11-15",
+      "count": 0
+    },
+    {
+      "date": "2026-11-16",
+      "count": 0
+    },
+    {
+      "date": "2026-11-17",
+      "count": 0
+    },
+    {
+      "date": "2026-11-18",
+      "count": 0
+    },
+    {
+      "date": "2026-11-19",
+      "count": 0
+    },
+    {
+      "date": "2026-11-20",
+      "count": 0
+    },
+    {
+      "date": "2026-11-21",
+      "count": 0
+    },
+    {
+      "date": "2026-11-22",
+      "count": 0
+    },
+    {
+      "date": "2026-11-23",
+      "count": 0
+    },
+    {
+      "date": "2026-11-24",
+      "count": 0
+    },
+    {
+      "date": "2026-11-25",
+      "count": 0
+    },
+    {
+      "date": "2026-11-26",
+      "count": 0
+    },
+    {
+      "date": "2026-11-27",
+      "count": 0
+    },
+    {
+      "date": "2026-11-28",
+      "count": 0
+    },
+    {
+      "date": "2026-11-29",
+      "count": 0
+    },
+    {
+      "date": "2026-11-30",
+      "count": 0
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0
+    },
+    {
+      "date": "2026-12-02",
+      "count": 0
+    },
+    {
+      "date": "2026-12-03",
+      "count": 0
+    },
+    {
+      "date": "2026-12-04",
+      "count": 0
+    },
+    {
+      "date": "2026-12-05",
+      "count": 0
+    },
+    {
+      "date": "2026-12-06",
+      "count": 0
+    },
+    {
+      "date": "2026-12-07",
+      "count": 0
+    },
+    {
+      "date": "2026-12-08",
+      "count": 0
+    },
+    {
+      "date": "2026-12-09",
+      "count": 0
+    },
+    {
+      "date": "2026-12-10",
+      "count": 0
+    },
+    {
+      "date": "2026-12-11",
+      "count": 0
+    },
+    {
+      "date": "2026-12-12",
+      "count": 0
+    }
+  ],
+  "repos": [
+    {
+      "name": "mega-project-01",
+      "description": "High-scale repository #1 written in TypeScript",
+      "url": "https://github.com/hyperdev/mega-project-01",
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "sizeBytes": 120000
+        }
+      ],
+      "stars": 2500,
+      "forks": 420,
+      "sizeKb": 85000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-02",
+      "description": "High-scale repository #2 written in JavaScript",
+      "url": "https://github.com/hyperdev/mega-project-02",
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f7df1e",
+          "sizeBytes": 118500
+        }
+      ],
+      "stars": 2455,
+      "forks": 412,
+      "sizeKb": 83800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-03",
+      "description": "High-scale repository #3 written in Python",
+      "url": "https://github.com/hyperdev/mega-project-03",
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "color": "#3572a5",
+          "sizeBytes": 117000
+        }
+      ],
+      "stars": 2410,
+      "forks": 404,
+      "sizeKb": 82600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-04",
+      "description": "High-scale repository #4 written in Rust",
+      "url": "https://github.com/hyperdev/mega-project-04",
+      "primaryLanguage": "Rust",
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "sizeBytes": 115500
+        }
+      ],
+      "stars": 2365,
+      "forks": 396,
+      "sizeKb": 81400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-05",
+      "description": "High-scale repository #5 written in Go",
+      "url": "https://github.com/hyperdev/mega-project-05",
+      "primaryLanguage": "Go",
+      "languages": [
+        {
+          "name": "Go",
+          "color": "#00add8",
+          "sizeBytes": 114000
+        }
+      ],
+      "stars": 2320,
+      "forks": 388,
+      "sizeKb": 80200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-06",
+      "description": "High-scale repository #6 written in Java",
+      "url": "https://github.com/hyperdev/mega-project-06",
+      "primaryLanguage": "Java",
+      "languages": [
+        {
+          "name": "Java",
+          "color": "#b07219",
+          "sizeBytes": 112500
+        }
+      ],
+      "stars": 2275,
+      "forks": 380,
+      "sizeKb": 79000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-07",
+      "description": "High-scale repository #7 written in C++",
+      "url": "https://github.com/hyperdev/mega-project-07",
+      "primaryLanguage": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "color": "#f34b7d",
+          "sizeBytes": 111000
+        }
+      ],
+      "stars": 2230,
+      "forks": 372,
+      "sizeKb": 77800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-08",
+      "description": "High-scale repository #8 written in C#",
+      "url": "https://github.com/hyperdev/mega-project-08",
+      "primaryLanguage": "C#",
+      "languages": [
+        {
+          "name": "C#",
+          "color": "#178600",
+          "sizeBytes": 109500
+        }
+      ],
+      "stars": 2185,
+      "forks": 364,
+      "sizeKb": 76600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": true
+    },
+    {
+      "name": "mega-project-09",
+      "description": "High-scale repository #9 written in Ruby",
+      "url": "https://github.com/hyperdev/mega-project-09",
+      "primaryLanguage": "Ruby",
+      "languages": [
+        {
+          "name": "Ruby",
+          "color": "#701516",
+          "sizeBytes": 108000
+        }
+      ],
+      "stars": 2140,
+      "forks": 356,
+      "sizeKb": 75400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-10",
+      "description": "High-scale repository #10 written in Swift",
+      "url": "https://github.com/hyperdev/mega-project-10",
+      "primaryLanguage": "Swift",
+      "languages": [
+        {
+          "name": "Swift",
+          "color": "#f05138",
+          "sizeBytes": 106500
+        }
+      ],
+      "stars": 2095,
+      "forks": 348,
+      "sizeKb": 74200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": true,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-11",
+      "description": "High-scale repository #11 written in HTML",
+      "url": "https://github.com/hyperdev/mega-project-11",
+      "primaryLanguage": "HTML",
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "sizeBytes": 105000
+        }
+      ],
+      "stars": 2050,
+      "forks": 340,
+      "sizeKb": 73000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-12",
+      "description": "High-scale repository #12 written in Kotlin",
+      "url": "https://github.com/hyperdev/mega-project-12",
+      "primaryLanguage": "Kotlin",
+      "languages": [
+        {
+          "name": "Kotlin",
+          "color": "#A97BFF",
+          "sizeBytes": 103500
+        }
+      ],
+      "stars": 2005,
+      "forks": 332,
+      "sizeKb": 71800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-13",
+      "description": "High-scale repository #13 written in TypeScript",
+      "url": "https://github.com/hyperdev/mega-project-13",
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "sizeBytes": 102000
+        }
+      ],
+      "stars": 1960,
+      "forks": 324,
+      "sizeKb": 70600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-14",
+      "description": "High-scale repository #14 written in JavaScript",
+      "url": "https://github.com/hyperdev/mega-project-14",
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f7df1e",
+          "sizeBytes": 100500
+        }
+      ],
+      "stars": 1915,
+      "forks": 316,
+      "sizeKb": 69400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-15",
+      "description": "High-scale repository #15 written in Python",
+      "url": "https://github.com/hyperdev/mega-project-15",
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "color": "#3572a5",
+          "sizeBytes": 99000
+        }
+      ],
+      "stars": 1870,
+      "forks": 308,
+      "sizeKb": 68200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-16",
+      "description": "High-scale repository #16 written in Rust",
+      "url": "https://github.com/hyperdev/mega-project-16",
+      "primaryLanguage": "Rust",
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "sizeBytes": 97500
+        }
+      ],
+      "stars": 1825,
+      "forks": 300,
+      "sizeKb": 67000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": true
+    },
+    {
+      "name": "mega-project-17",
+      "description": "High-scale repository #17 written in Go",
+      "url": "https://github.com/hyperdev/mega-project-17",
+      "primaryLanguage": "Go",
+      "languages": [
+        {
+          "name": "Go",
+          "color": "#00add8",
+          "sizeBytes": 96000
+        }
+      ],
+      "stars": 1780,
+      "forks": 292,
+      "sizeKb": 65800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-18",
+      "description": "High-scale repository #18 written in Java",
+      "url": "https://github.com/hyperdev/mega-project-18",
+      "primaryLanguage": "Java",
+      "languages": [
+        {
+          "name": "Java",
+          "color": "#b07219",
+          "sizeBytes": 94500
+        }
+      ],
+      "stars": 1735,
+      "forks": 284,
+      "sizeKb": 64600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-19",
+      "description": "High-scale repository #19 written in C++",
+      "url": "https://github.com/hyperdev/mega-project-19",
+      "primaryLanguage": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "color": "#f34b7d",
+          "sizeBytes": 93000
+        }
+      ],
+      "stars": 1690,
+      "forks": 276,
+      "sizeKb": 63400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-20",
+      "description": "High-scale repository #20 written in C#",
+      "url": "https://github.com/hyperdev/mega-project-20",
+      "primaryLanguage": "C#",
+      "languages": [
+        {
+          "name": "C#",
+          "color": "#178600",
+          "sizeBytes": 91500
+        }
+      ],
+      "stars": 1645,
+      "forks": 268,
+      "sizeKb": 62200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": true,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-21",
+      "description": "High-scale repository #21 written in Ruby",
+      "url": "https://github.com/hyperdev/mega-project-21",
+      "primaryLanguage": "Ruby",
+      "languages": [
+        {
+          "name": "Ruby",
+          "color": "#701516",
+          "sizeBytes": 90000
+        }
+      ],
+      "stars": 1600,
+      "forks": 260,
+      "sizeKb": 61000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-22",
+      "description": "High-scale repository #22 written in Swift",
+      "url": "https://github.com/hyperdev/mega-project-22",
+      "primaryLanguage": "Swift",
+      "languages": [
+        {
+          "name": "Swift",
+          "color": "#f05138",
+          "sizeBytes": 88500
+        }
+      ],
+      "stars": 1555,
+      "forks": 252,
+      "sizeKb": 59800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-23",
+      "description": "High-scale repository #23 written in HTML",
+      "url": "https://github.com/hyperdev/mega-project-23",
+      "primaryLanguage": "HTML",
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "sizeBytes": 87000
+        }
+      ],
+      "stars": 1510,
+      "forks": 244,
+      "sizeKb": 58600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-24",
+      "description": "High-scale repository #24 written in Kotlin",
+      "url": "https://github.com/hyperdev/mega-project-24",
+      "primaryLanguage": "Kotlin",
+      "languages": [
+        {
+          "name": "Kotlin",
+          "color": "#A97BFF",
+          "sizeBytes": 85500
+        }
+      ],
+      "stars": 1465,
+      "forks": 236,
+      "sizeKb": 57400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": true
+    },
+    {
+      "name": "mega-project-25",
+      "description": "High-scale repository #25 written in TypeScript",
+      "url": "https://github.com/hyperdev/mega-project-25",
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "sizeBytes": 84000
+        }
+      ],
+      "stars": 1420,
+      "forks": 228,
+      "sizeKb": 56200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-26",
+      "description": "High-scale repository #26 written in JavaScript",
+      "url": "https://github.com/hyperdev/mega-project-26",
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f7df1e",
+          "sizeBytes": 82500
+        }
+      ],
+      "stars": 1375,
+      "forks": 220,
+      "sizeKb": 55000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-27",
+      "description": "High-scale repository #27 written in Python",
+      "url": "https://github.com/hyperdev/mega-project-27",
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "color": "#3572a5",
+          "sizeBytes": 81000
+        }
+      ],
+      "stars": 1330,
+      "forks": 212,
+      "sizeKb": 53800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-28",
+      "description": "High-scale repository #28 written in Rust",
+      "url": "https://github.com/hyperdev/mega-project-28",
+      "primaryLanguage": "Rust",
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "sizeBytes": 79500
+        }
+      ],
+      "stars": 1285,
+      "forks": 204,
+      "sizeKb": 52600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-29",
+      "description": "High-scale repository #29 written in Go",
+      "url": "https://github.com/hyperdev/mega-project-29",
+      "primaryLanguage": "Go",
+      "languages": [
+        {
+          "name": "Go",
+          "color": "#00add8",
+          "sizeBytes": 78000
+        }
+      ],
+      "stars": 1240,
+      "forks": 196,
+      "sizeKb": 51400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-30",
+      "description": "High-scale repository #30 written in Java",
+      "url": "https://github.com/hyperdev/mega-project-30",
+      "primaryLanguage": "Java",
+      "languages": [
+        {
+          "name": "Java",
+          "color": "#b07219",
+          "sizeBytes": 76500
+        }
+      ],
+      "stars": 1195,
+      "forks": 188,
+      "sizeKb": 50200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": true,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-31",
+      "description": "High-scale repository #31 written in C++",
+      "url": "https://github.com/hyperdev/mega-project-31",
+      "primaryLanguage": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "color": "#f34b7d",
+          "sizeBytes": 75000
+        }
+      ],
+      "stars": 1150,
+      "forks": 180,
+      "sizeKb": 49000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-32",
+      "description": "High-scale repository #32 written in C#",
+      "url": "https://github.com/hyperdev/mega-project-32",
+      "primaryLanguage": "C#",
+      "languages": [
+        {
+          "name": "C#",
+          "color": "#178600",
+          "sizeBytes": 73500
+        }
+      ],
+      "stars": 1105,
+      "forks": 172,
+      "sizeKb": 47800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": true
+    },
+    {
+      "name": "mega-project-33",
+      "description": "High-scale repository #33 written in Ruby",
+      "url": "https://github.com/hyperdev/mega-project-33",
+      "primaryLanguage": "Ruby",
+      "languages": [
+        {
+          "name": "Ruby",
+          "color": "#701516",
+          "sizeBytes": 72000
+        }
+      ],
+      "stars": 1060,
+      "forks": 164,
+      "sizeKb": 46600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-34",
+      "description": "High-scale repository #34 written in Swift",
+      "url": "https://github.com/hyperdev/mega-project-34",
+      "primaryLanguage": "Swift",
+      "languages": [
+        {
+          "name": "Swift",
+          "color": "#f05138",
+          "sizeBytes": 70500
+        }
+      ],
+      "stars": 1015,
+      "forks": 156,
+      "sizeKb": 45400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-35",
+      "description": "High-scale repository #35 written in HTML",
+      "url": "https://github.com/hyperdev/mega-project-35",
+      "primaryLanguage": "HTML",
+      "languages": [
+        {
+          "name": "HTML",
+          "color": "#e34c26",
+          "sizeBytes": 69000
+        }
+      ],
+      "stars": 970,
+      "forks": 148,
+      "sizeKb": 44200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-36",
+      "description": "High-scale repository #36 written in Kotlin",
+      "url": "https://github.com/hyperdev/mega-project-36",
+      "primaryLanguage": "Kotlin",
+      "languages": [
+        {
+          "name": "Kotlin",
+          "color": "#A97BFF",
+          "sizeBytes": 67500
+        }
+      ],
+      "stars": 925,
+      "forks": 140,
+      "sizeKb": 43000,
+      "pushedAt": "2026-12-12T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-37",
+      "description": "High-scale repository #37 written in TypeScript",
+      "url": "https://github.com/hyperdev/mega-project-37",
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "color": "#3178c6",
+          "sizeBytes": 66000
+        }
+      ],
+      "stars": 880,
+      "forks": 132,
+      "sizeKb": 41800,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-38",
+      "description": "High-scale repository #38 written in JavaScript",
+      "url": "https://github.com/hyperdev/mega-project-38",
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "color": "#f7df1e",
+          "sizeBytes": 64500
+        }
+      ],
+      "stars": 835,
+      "forks": 124,
+      "sizeKb": 40600,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-39",
+      "description": "High-scale repository #39 written in Python",
+      "url": "https://github.com/hyperdev/mega-project-39",
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "color": "#3572a5",
+          "sizeBytes": 63000
+        }
+      ],
+      "stars": 790,
+      "forks": 116,
+      "sizeKb": 39400,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "mega-project-40",
+      "description": "High-scale repository #40 written in Rust",
+      "url": "https://github.com/hyperdev/mega-project-40",
+      "primaryLanguage": "Rust",
+      "languages": [
+        {
+          "name": "Rust",
+          "color": "#dea584",
+          "sizeBytes": 61500
+        }
+      ],
+      "stars": 745,
+      "forks": 108,
+      "sizeKb": 38200,
+      "pushedAt": "2025-01-10T12:00:00Z",
+      "isFork": true,
+      "isArchived": true
+    }
+  ],
+  "topLanguages": [
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "bytes": 400000,
+      "repoCount": 4,
+      "percentage": 20
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f7df1e",
+      "bytes": 365000,
+      "repoCount": 4,
+      "percentage": 20
+    },
+    {
+      "name": "Python",
+      "color": "#3572a5",
+      "bytes": 330000,
+      "repoCount": 4,
+      "percentage": 20
+    },
+    {
+      "name": "Rust",
+      "color": "#dea584",
+      "bytes": 295000,
+      "repoCount": 4,
+      "percentage": 20
+    },
+    {
+      "name": "Go",
+      "color": "#00add8",
+      "bytes": 260000,
+      "repoCount": 4,
+      "percentage": 20
+    }
+  ]
+}

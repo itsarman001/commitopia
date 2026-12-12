@@ -1,0 +1,86 @@
+{
+  "username": "octocat",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/583231?v=4",
+  "totalContributions": 640,
+  "activeDays": 148,
+  "longestStreak": 24,
+  "currentStreak": 5,
+  "contributionDays": [
+    { "date": "2026-06-01", "count": 4 },
+    { "date": "2026-06-02", "count": 7 },
+    { "date": "2026-09-15", "count": 12 },
+    { "date": "2026-12-10", "count": 3 },
+    { "date": "2026-12-11", "count": 6 },
+    { "date": "2026-12-12", "count": 2 }
+  ],
+  "repos": [
+    {
+      "name": "commitopia",
+      "description": "Turn GitHub activity into an interactive isometric world",
+      "url": "https://github.com/octocat/commitopia",
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        { "name": "TypeScript", "color": "#3178c6", "sizeBytes": 48000 },
+        { "name": "CSS", "color": "#563d7c", "sizeBytes": 4200 }
+      ],
+      "stars": 142,
+      "forks": 28,
+      "sizeKb": 3400,
+      "pushedAt": "2026-12-12T10:00:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "hello-rust",
+      "description": "Tiny CLI experiments in Rust",
+      "url": "https://github.com/octocat/hello-rust",
+      "primaryLanguage": "Rust",
+      "languages": [{ "name": "Rust", "color": "#dea584", "sizeBytes": 19500 }],
+      "stars": 18,
+      "forks": 4,
+      "sizeKb": 820,
+      "pushedAt": "2026-11-20T08:30:00Z",
+      "isFork": false,
+      "isArchived": false
+    },
+    {
+      "name": "legacy-scripts",
+      "description": "Old Python automation scripts",
+      "url": "https://github.com/octocat/legacy-scripts",
+      "primaryLanguage": "Python",
+      "languages": [{ "name": "Python", "color": "#3572a5", "sizeBytes": 9200 }],
+      "stars": 3,
+      "forks": 1,
+      "sizeKb": 250,
+      "pushedAt": "2025-05-01T12:00:00Z",
+      "isFork": false,
+      "isArchived": true
+    },
+    {
+      "name": "zig-playground",
+      "description": "Unmapped language bucket test",
+      "url": "https://github.com/octocat/zig-playground",
+      "primaryLanguage": "Zig",
+      "languages": [{ "name": "Zig", "color": "#ec915c", "sizeBytes": 5100 }],
+      "stars": 9,
+      "forks": 2,
+      "sizeKb": 410,
+      "pushedAt": "2026-10-05T18:15:00Z",
+      "isFork": true,
+      "isArchived": false
+    }
+  ],
+  "topLanguages": [
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "bytes": 48000,
+      "repoCount": 1,
+      "percentage": 55.8
+    },
+    { "name": "Rust", "color": "#dea584", "bytes": 19500, "repoCount": 1, "percentage": 22.7 },
+    { "name": "Python", "color": "#3572a5", "bytes": 9200, "repoCount": 1, "percentage": 10.7 },
+    { "name": "Zig", "color": "#ec915c", "bytes": 5100, "repoCount": 1, "percentage": 5.9 },
+    { "name": "CSS", "color": "#563d7c", "bytes": 4200, "repoCount": 1, "percentage": 4.9 }
+  ]
+}
