@@ -27,15 +27,15 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 ## Phase 0: Setup
 
-- [ ] Scaffold Next.js (App Router) with TypeScript and Tailwind
-- [ ] Add ESLint, Prettier and a basic `tsconfig` strict mode
-- [ ] Add PixiJS, `seedrandom` (or a small `mulberry32` helper), Vitest
-- [ ] Create folder structure from the README
-- [ ] Add `.env.local` with `GITHUB_TOKEN`, and `.env.example`
+- [x] Scaffold Next.js (App Router) with TypeScript and Tailwind
+- [x] Add ESLint, Prettier and a basic `tsconfig` strict mode
+- [x] Add PixiJS, `seedrandom` (or a small `mulberry32` helper), Vitest
+- [x] Create folder structure from the README
+- [x] Add `.env.example` with `GITHUB_TOKEN=` (`.env.local` remains gitignored for local secrets)
 - [ ] Connect repo to Vercel and add the env var
 - [ ] Add a CI workflow (lint, typecheck, test)
 
-**Done when:** `npm run dev` shows a placeholder landing page and Vercel preview deploys.
+**Done when:** `pnpm dev` shows a placeholder landing page and Vercel preview deploys.
 
 ---
 

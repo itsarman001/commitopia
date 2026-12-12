@@ -105,7 +105,7 @@ Out of scope for v1: user accounts, dashboards, saved profiles, social features.
 ```bash
 git clone https://github.com/itsarman001/commitopia.git
 cd commitopia
-npm install
+pnpm install
 ```
 
 Create a `.env.local` file:
@@ -119,7 +119,7 @@ GITHUB_TOKEN=your_github_personal_access_token
 ### Run
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) and enter any GitHub username.
@@ -186,7 +186,7 @@ commitopia/
 
 ## Roadmap
 
-See [plan.md](./plan.md) for the full phased build plan. Ideas after v1: time-window selection, shareable `/world/[username]` URLs with dynamic OG images, day/night cycle, seasonal themes, and animated weather.
+See [docs/plan.md](./docs/plan.md) for the full phased build plan. Ideas after v1: time-window selection, shareable `/world/[username]` URLs with dynamic OG images, day/night cycle, seasonal themes, and animated weather.
 
 ---
 
