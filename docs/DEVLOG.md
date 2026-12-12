@@ -28,3 +28,16 @@
 - **Problems hit & fixed:** Initial Vitest mock for `GraphqlResponseError` missed `method: "POST"` and a non-empty `locations` tuple; fixed mock types without `any`.
 - **Tests added:** `tests/github-layer.test.ts` (15 tests).
 - **What's next:** Phase 2 — implement the pure deterministic world engine (`lib/world-engine/*`), fixture JSONs, and engine tests.
+
+## 2026-12-13 — Phase 2: Pure Deterministic World Engine & Fixtures
+
+- **What was done:**
+  - Implemented pure PRNG and dual FNV-1a seed derivation (`lib/world-engine/prng.ts`) with `GENERATOR_VERSION = "1.0.0"` and zero `Math.random` or wall-clock usage.
+  - Implemented bounded terrain generation with `simplex-noise` and structure pad flattening (`lib/world-engine/terrain.ts`), building blueprint mapping + 12-language style table (`lib/world-engine/buildings.ts`), star/fork milestone structures (`lib/world-engine/landmarks.ts`), jittered-grid non-overlapping layout (`lib/world-engine/layout.ts`), streak/active-day vegetation (`lib/world-engine/vegetation.ts`), and `generate()` orchestrator (`lib/world-engine/generator.ts`).
+  - Added fixture JSONs (`tests/fixtures/{empty-user,typical-user,huge-user}.json`) and 6 world-engine tests (`tests/world-engine.test.ts`) verifying determinism, username seed uniqueness, empty/huge bounds, non-overlap, schema validation, and engine purity.
+  - Updated `docs/WORLD_MAPPING.md` with exact formulas/tables, logged `D-009`–`D-012` in `docs/DECISIONS.md`, and ticked Phase 2 items in `docs/plan.md`.
+- **Files created/changed:** `lib/world-engine/{prng,terrain,buildings,landmarks,layout,vegetation,generator}.ts`, `tests/fixtures/{empty-user,typical-user,huge-user}.json`, `tests/world-engine.test.ts`, `docs/{WORLD_MAPPING,DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (21 passed), `pnpm build`.
+- **Problems hit & fixed:** Replaced an initial constant import from `lib/github/repositories` in `generator.ts` with a local `MAX_BUILDINGS = 40` constant so `lib/world-engine/` stays completely decoupled from `lib/github/`.
+- **Tests added:** `tests/world-engine.test.ts` (6 tests across 3 JSON fixtures).
+- **What's next:** Phase 3 — build the flat 2D debug renderer to inspect generated layouts visually before isometric PixiJS rendering.

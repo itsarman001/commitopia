@@ -62,16 +62,16 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 **Files:** `lib/world-engine/*`
 
-- [ ] Seeded PRNG wrapper; seed = hash(username + metrics + `generatorVersion`)
-- [ ] Define `WorldConfig` JSON schema (tiles, buildings, vegetation, landmarks, metadata)
-- [ ] **Terrain:** world size from total contributions, with a hard maximum for performance
-- [ ] **Layout:** pick one algorithm (grid with jitter is the quickest to ship; Poisson-disc is the next step up)
-- [ ] **Buildings:** one per repo; footprint from size/activity, "lit" state from `pushedAt` recency
-- [ ] **Language styles:** fixed palette and style table for the top ~10 languages plus an "Other" bucket
-- [ ] **Vegetation:** longest streak drives tree density and height; active-day ratio drives flowers and grass
-- [ ] **Landmarks:** star thresholds spawn special structures
-- [ ] **Community structures:** fork thresholds spawn plazas, stalls or bridges
-- [ ] Unit tests: same input gives identical output; empty input gives a valid world; large input stays under size limits
+- [x] Seeded PRNG wrapper; seed = hash(username + metrics + `generatorVersion`)
+- [x] Define `WorldConfig` JSON schema (tiles, buildings, vegetation, landmarks, metadata)
+- [x] **Terrain:** world size from total contributions, with a hard maximum for performance
+- [x] **Layout:** pick one algorithm (grid with jitter is the quickest to ship; Poisson-disc is the next step up)
+- [x] **Buildings:** one per repo; footprint from size/activity, "lit" state from `pushedAt` recency
+- [x] **Language styles:** fixed palette and style table for the top ~10 languages plus an "Other" bucket
+- [x] **Vegetation:** longest streak drives tree density and height; active-day ratio drives flowers and grass
+- [x] **Landmarks:** star thresholds spawn special structures
+- [x] **Community structures:** fork thresholds spawn plazas, stalls or bridges
+- [x] Unit tests: same input gives identical output; empty input gives a valid world; large input stays under size limits
 
 **Done when:** `generate(data)` returns valid, stable `WorldConfig` JSON, with tests passing.
 

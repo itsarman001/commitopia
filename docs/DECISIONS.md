@@ -109,3 +109,54 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** `502` accurately distinguishes upstream GitHub/configuration failures from unhandled route crashes and matches Phase 1 acceptance criteria.
 - **Consequences:** Client UI in Phase 5 can branch cleanly on `code` (`INVALID_USERNAME`, `USER_NOT_FOUND`, `RATE_LIMITED`, `UPSTREAM_ERROR`).
 - **Status:** accepted
+
+### D-009: Pure-TypeScript dual FNV-1a seed derivation
+
+- **Date:** 2026-12-13
+- **Phase:** 2
+- **Context:** `createSeed` must deterministically hash username, key metrics, and `GENERATOR_VERSION` without importing Node-only `node:crypto` or relying on `Math.random`.
+- **Options considered:**
+  - `node:crypto` SHA-256 (Node-only)
+  - Pure-TS dual 32-bit FNV-1a digest passed into `seedrandom`
+- **Decision:** Compute two independent 32-bit FNV-1a digests (`hi` and `lo`) over the canonical pipe-delimited string and format as `cmtp-<version>-<16hex>`, passed to `seedrandom`.
+- **Why:** Zero Node or browser API dependencies, 64-bit collision resistance across user metrics, and portable across Edge/Node/Vitest/browser.
+- **Consequences:** Changing the canonical fields or hash requires bumping `GENERATOR_VERSION`.
+- **Status:** accepted
+
+### D-010: World grid sizing bounds and structure pad flattening
+
+- **Date:** 2026-12-13
+- **Phase:** 2
+- **Context:** Worlds need to grow with `totalContributions` up to a hard cap while still guaranteeing space for up to 40 `4x4` buildings plus 8 landmarks/community structures even when a user has many forked/imported repos and few contributions.
+- **Options considered:**
+  - Size strictly from `totalContributions` alone (risks placement failure when `repos.length = 40` and `totalContributions` is low)
+  - Size from `max(contributionCurve, repoCurve)` clamped to `[20, 60]` and flatten terrain under placed pads
+- **Decision:** Compute `side = clamp(max(20 + floor(sqrt(totalContributions)*0.55), 20 + ceil(sqrt(repos.length)*4.5)), 20, 60)` and flatten any tile beneath a placed building/landmark/community structure to `grass` (`elevation: 0`).
+- **Why:** Guarantees zero placement failures and keeps buildings on dry land while keeping max tile count at `3,600` (`60x60`) for fast JSON & rendering.
+- **Consequences:** Very sparse accounts with 40 large repos still get an appropriately sized `49x49`+ town.
+- **Status:** accepted
+
+### D-011: Deterministic `lit` reference timestamp and fixed language palette
+
+- **Date:** 2026-12-13
+- **Phase:** 2
+- **Context:** Using `Date.now()` to check 90-day `pushedAt` recency would break `generate(data)` determinism across days. Also needed a fixed language-to-style mapping table.
+- **Options considered:**
+  - Pass `now` explicitly or call `Date.now()`
+  - Derive `referenceTimestampMs` from the latest date in `contributionDays` / `repos[].pushedAt`
+- **Decision:** Derive `referenceTimestampMs` purely from the snapshot's own latest timestamp (`getReferenceTimestampMs`), use a 90-day window (`!isArchived`), and map 12 core languages + `Other` via `LANGUAGE_STYLE_TABLE`.
+- **Why:** Guarantees `generate(data)` is a pure function whose output never drifts over time for the same `NormalizedGitHubData` input.
+- **Consequences:** In live usage, the latest `contributionDays` entry is today's date, so `lit` matches real-world 90-day activity automatically.
+- **Status:** accepted
+
+### D-012: Landmark, community structure, and vegetation thresholds
+
+- **Date:** 2026-12-13
+- **Phase:** 2
+- **Context:** `docs/plan.md` specified threshold-based landmarks (stars), community structures (forks), and streak/active-day vegetation without exact numbers.
+- **Options considered:**
+  - Single landmark/structure at a high threshold vs. progressive multi-tier unlocks
+- **Decision:** Use 4 cumulative star tiers (`10`, `100`, `500`, `2000`), 4 cumulative fork tiers (`5`, `25`, `100`, `500`), streak-driven tree density (`2%–17%`, heights `1–4`), and active-day-driven flora (`2.5%–18.5%`) with a small baseline for empty profiles.
+- **Why:** Lets modest accounts unlock early milestones (`10` stars, `5` forks) while rewarding major open-source maintainers with citadels and amphitheaters, and prevents empty profiles from looking barren.
+- **Consequences:** Thresholds are centralized in `landmarks.ts` and `vegetation.ts` and easy to tune after Phase 3 visual inspection (with a `GENERATOR_VERSION` bump).
+- **Status:** accepted
