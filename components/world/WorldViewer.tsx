@@ -1,0 +1,288 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import {
+  WorldApiResponseSchema,
+  type BuildingConfig,
+  type WorldApiResponse,
+} from "@/lib/world-engine/types";
+import { DebugOverlay, type DebugCursorInfo } from "./DebugOverlay";
+
+const FlatDebugCanvas = dynamic(() => import("./FlatDebugCanvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center bg-slate-950 text-sm text-slate-400">
+      Initializing flat debug canvas...
+    </div>
+  ),
+});
+
+interface ApiErrorState {
+  status: number;
+  code: string;
+  message: string;
+}
+
+const FRIENDLY_ERROR_COPY: Record<number, { title: string; hint: string }> = {
+  400: {
+    title: "Invalid GitHub username",
+    hint: "GitHub usernames use 1–39 letters, numbers, or single hyphens (no leading or trailing hyphens).",
+  },
+  404: {
+    title: "GitHub user not found",
+    hint: "Check the spelling or try another public GitHub username.",
+  },
+  429: {
+    title: "GitHub API rate limit reached",
+    hint: "Too many requests hit the GitHub API. Wait a minute and try again.",
+  },
+  502: {
+    title: "Unable to reach GitHub",
+    hint: "Check your server GITHUB_TOKEN configuration or try again shortly.",
+  },
+};
+
+interface FetchState {
+  queryKey: string;
+  data: WorldApiResponse | null;
+  error: ApiErrorState | null;
+}
+
+const IS_DEV = process.env.NODE_ENV !== "production";
+
+/** Interactive world viewer shell reading `?username=` (and `?fixture=` in development). */
+export function WorldViewer() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const username = searchParams.get("username")?.trim() ?? "";
+  const fixture = IS_DEV ? (searchParams.get("fixture")?.trim().toLowerCase() ?? "") : "";
+
+  const activeQuery = fixture
+    ? `/api/world?fixture=${encodeURIComponent(fixture)}`
+    : username
+      ? `/api/world?username=${encodeURIComponent(username)}`
+      : "";
+
+  const [fetchState, setFetchState] = useState<FetchState>({
+    queryKey: "",
+    data: null,
+    error: null,
+  });
+  const [debugOpen, setDebugOpen] = useState(true);
+  const [cursorInfo, setCursorInfo] = useState<DebugCursorInfo | null>(null);
+  const [selectedBuilding, setSelectedBuilding] = useState<BuildingConfig | null>(null);
+
+  const loading = Boolean(activeQuery) && fetchState.queryKey !== activeQuery;
+  const data = activeQuery && fetchState.queryKey === activeQuery ? fetchState.data : null;
+  const error = activeQuery && fetchState.queryKey === activeQuery ? fetchState.error : null;
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === "d" || event.key === "D") {
+        setDebugOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!activeQuery) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    fetch(activeQuery, { signal: controller.signal })
+      .then(async (res) => {
+        const json: unknown = await res.json().catch(() => null);
+        if (!res.ok) {
+          const errObj =
+            json && typeof json === "object" ? (json as Record<string, unknown>) : null;
+          setFetchState({
+            queryKey: activeQuery,
+            data: null,
+            error: {
+              status: res.status,
+              code: typeof errObj?.code === "string" ? errObj.code : "ERROR",
+              message:
+                typeof errObj?.error === "string"
+                  ? errObj.error
+                  : (FRIENDLY_ERROR_COPY[res.status]?.title ?? "Unexpected error"),
+            },
+          });
+          return;
+        }
+        const parsed = WorldApiResponseSchema.safeParse(json);
+        if (!parsed.success) {
+          setFetchState({
+            queryKey: activeQuery,
+            data: null,
+            error: {
+              status: 502,
+              code: "INVALID_RESPONSE",
+              message: "World generator returned an unexpected payload.",
+            },
+          });
+          return;
+        }
+        setFetchState({
+          queryKey: activeQuery,
+          data: parsed.data,
+          error: null,
+        });
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setFetchState({
+          queryKey: activeQuery,
+          data: null,
+          error: {
+            status: 502,
+            code: "NETWORK_ERROR",
+            message: "Network request failed while loading the world.",
+          },
+        });
+      });
+
+    return () => controller.abort();
+  }, [activeQuery]);
+
+  const handleSelectFixture = useCallback(
+    (name: "empty" | "typical" | "huge") => {
+      setSelectedBuilding(null);
+      setCursorInfo(null);
+      router.push(`/world?fixture=${name}`);
+    },
+    [router],
+  );
+
+  return (
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
+      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 bg-slate-950/90 px-4 py-2.5 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="text-sm font-semibold tracking-tight text-emerald-400 hover:text-emerald-300"
+          >
+            Commitopia
+          </Link>
+          {data && (
+            <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs text-slate-300">
+              @{data.stats.username}
+              {data.stats.isFixture ? " (fixture)" : ""}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {IS_DEV && (
+            <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1">
+              <span className="px-1.5 text-[11px] text-slate-400">Fixtures:</span>
+              {(["empty", "typical", "huge"] as const).map((name) => {
+                const active = fixture === name;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => handleSelectFixture(name)}
+                    className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+                      active
+                        ? "bg-emerald-500/20 text-emerald-300"
+                        : "text-slate-300 hover:bg-slate-800"
+                    }`}
+                  >
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setDebugOpen((prev) => !prev)}
+            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
+          >
+            Debug (D): {debugOpen ? "On" : "Off"}
+          </button>
+        </div>
+      </header>
+
+      <main className="relative flex-1 overflow-hidden">
+        {!username && !fixture && (
+          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+            <h1 className="text-xl font-semibold">No GitHub username selected</h1>
+            <p className="max-w-md text-sm text-slate-400">
+              Pass <code className="rounded bg-slate-900 px-1.5 py-0.5">?username=octocat</code> in
+              the URL{IS_DEV ? " or pick a dev fixture above" : ""}.
+            </p>
+          </div>
+        )}
+
+        {loading && (
+          <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent" />
+            <p className="text-sm text-slate-300">
+              Building world for {fixture ? `fixture "${fixture}"` : `@${username}`}...
+            </p>
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+            <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-300">
+              HTTP {error.status} · {error.code}
+            </span>
+            <h1 className="text-xl font-semibold">
+              {FRIENDLY_ERROR_COPY[error.status]?.title ?? error.message}
+            </h1>
+            <p className="max-w-md text-sm text-slate-400">
+              {FRIENDLY_ERROR_COPY[error.status]?.hint ?? error.message}
+            </p>
+            <p className="font-mono text-xs text-slate-500">{error.message}</p>
+          </div>
+        )}
+
+        {!loading && !error && data && (
+          <>
+            <FlatDebugCanvas
+              world={data.world}
+              onCursorTileChange={setCursorInfo}
+              onSelectBuilding={setSelectedBuilding}
+            />
+            {debugOpen && <DebugOverlay world={data.world} cursor={cursorInfo} viewMode="flat" />}
+            {selectedBuilding && (
+              <div className="fixed right-4 bottom-4 z-30 w-72 rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-xs shadow-xl">
+                <div className="flex items-center justify-between">
+                  <strong className="text-sm text-slate-100">{selectedBuilding.repoName}</strong>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBuilding(null)}
+                    className="text-slate-400 hover:text-slate-200"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <p className="mt-1 text-slate-400">
+                  {selectedBuilding.primaryLanguage ?? "Other"} · {selectedBuilding.style} ·{" "}
+                  {selectedBuilding.footprint} ({selectedBuilding.floors} floors)
+                </p>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
