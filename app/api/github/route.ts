@@ -1,21 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { z } from "zod";
 import {
   createGitHubClient,
   GitHubRateLimitError,
   GitHubUserNotFoundError,
 } from "@/lib/github/client";
 import { fetchNormalizedGitHubData } from "@/lib/github/fetch-user";
+import { UsernameQuerySchema } from "@/lib/github/validation";
 
-const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
-
-/** Zod validator enforcing GitHub's account login rules (1–39 chars, no leading/trailing/double hyphens). */
-export const UsernameQuerySchema = z
-  .string()
-  .trim()
-  .min(1, "Username is required")
-  .max(39, "Username must be at most 39 characters")
-  .regex(GITHUB_USERNAME_REGEX, "Invalid GitHub username format");
+export { UsernameQuerySchema };
 
 const CACHE_CONTROL_HEADER = "s-maxage=3600, stale-while-revalidate";
 
