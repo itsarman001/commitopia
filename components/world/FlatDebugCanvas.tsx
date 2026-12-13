@@ -77,6 +77,7 @@ export default function FlatDebugCanvas({
     if (!host) return;
 
     let disposed = false;
+    let initialized = false;
     let resizeObserver: ResizeObserver | null = null;
     let pointerMoveHandler: ((event: FederatedPointerEvent) => void) | null = null;
     let pointerDownHandler: ((event: FederatedPointerEvent) => void) | null = null;
@@ -267,10 +268,15 @@ export default function FlatDebugCanvas({
       });
 
       if (disposed) {
-        app.destroy(true, { children: true, texture: true });
+        try {
+          app.destroy(true, { children: true, texture: true });
+        } catch {
+          // The app may already have been torn down by the effect cleanup.
+        }
         return;
       }
 
+      initialized = true;
       host.appendChild(app.canvas);
       app.stage.eventMode = "static";
       app.stage.hitArea = app.screen;
@@ -325,22 +331,27 @@ export default function FlatDebugCanvas({
         redraw();
       });
       resizeObserver.observe(host);
-    })();
+    })().catch((error: unknown) => {
+      if (disposed) return;
+      console.error("Failed to initialize the flat debug canvas", error);
+    });
 
     return () => {
       disposed = true;
       resizeObserver?.disconnect();
-      if (pointerMoveHandler) {
-        app.stage.off("pointermove", pointerMoveHandler);
-      }
-      if (pointerDownHandler) {
-        app.stage.off("pointerdown", pointerDownHandler);
-      }
-      if (pointerLeaveHandler && app.canvas) {
-        app.canvas.removeEventListener("pointerleave", pointerLeaveHandler);
-      }
-      if (app.canvas && app.canvas.parentNode === host) {
-        host.removeChild(app.canvas);
+      if (initialized) {
+        if (pointerMoveHandler) {
+          app.stage.off("pointermove", pointerMoveHandler);
+        }
+        if (pointerDownHandler) {
+          app.stage.off("pointerdown", pointerDownHandler);
+        }
+        if (pointerLeaveHandler) {
+          app.canvas.removeEventListener("pointerleave", pointerLeaveHandler);
+        }
+        if (app.canvas.parentNode === host) {
+          host.removeChild(app.canvas);
+        }
       }
       try {
         app.destroy(true, { children: true, texture: true });
