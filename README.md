@@ -81,12 +81,12 @@ flowchart TD
 ## MVP features
 
 - [ ] Landing page with GitHub username input
-- [ ] Fetch public contribution data
-- [ ] Fetch repositories and programming languages
-- [ ] Deterministic world generation (same user, same world)
-- [ ] Interactive isometric rendering (pan and zoom)
-- [ ] Click a building to view repository info
-- [ ] Contribution statistics panel
+- [x] Fetch public contribution data
+- [x] Fetch repositories and programming languages
+- [x] Deterministic world generation (same user, same world)
+- [x] Interactive isometric rendering (pan and zoom)
+- [x] Click a building to view repository info
+- [x] Contribution statistics panel
 - [ ] Download the world as an image
 
 Out of scope for v1: user accounts, dashboards, saved profiles, social features.
@@ -135,12 +135,14 @@ commitopia/
 │   ├── world/
 │   │   └── page.tsx             # World viewer
 │   └── api/
-│       └── github/
-│           └── route.ts         # Server-side GitHub data endpoint
+│       ├── github/
+│       │   └── route.ts         # Server-side GitHub data endpoint
+│       └── world/
+│           └── route.ts         # Validated WorldConfig + stats endpoint
 │
 ├── components/
 │   ├── landing/
-│   ├── world/
+│   ├── world/                   # Viewer, isometric/flat canvases, panels
 │   └── ui/
 │
 ├── lib/
@@ -149,12 +151,14 @@ commitopia/
 │   │   ├── repositories.ts
 │   │   └── languages.ts
 │   │
-│   └── world-engine/
-│       ├── generator.ts
-│       ├── buildings.ts
-│       ├── terrain.ts
-│       ├── vegetation.ts
-│       └── types.ts
+│   ├── world-engine/
+│   │   ├── generator.ts
+│   │   ├── buildings.ts
+│   │   ├── terrain.ts
+│   │   ├── vegetation.ts
+│   │   └── types.ts
+│   │
+│   └── render/                  # Isometric projection, shapes, WorldRenderer
 │
 └── public/
     └── assets/

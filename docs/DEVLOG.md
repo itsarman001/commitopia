@@ -54,3 +54,22 @@
 - **Problems hit & fixed:** React 19 ESLint rule `react-hooks/set-state-in-effect` flagged synchronous `setState` in `WorldViewer`; resolved by deriving loading state from `fetchState.queryKey !== activeQuery`.
 - **Tests added:** `tests/world-route.test.ts` (4 tests) and path/vegetation/`pushedAt` assertions in `tests/world-engine.test.ts`.
 - **What's next:** Phase 4 — implement `lib/render/` projection helpers, `WorldRenderer`, `pixi-viewport` camera, isometric renderer, repo side panel, stats panel, and performance pass.
+
+## 2026-12-13 — Phase 4: Isometric PixiJS Renderer & Interactive World
+
+- **What was done:**
+  - Added pure projection helpers in `lib/render/iso.ts` (`gridToScreen`/`screenToGrid`, 64x32 tile constants, painter's-order depth keys, world screen bounds, camera fit, rectangle culling, hex shading) with 6 unit tests in `tests/iso-projection.test.ts`.
+  - Implemented `WorldRenderer` (`lib/render/world-renderer.ts`) on PixiJS v8 + `pixi-viewport` v7: chunked cached terrain, extruded buildings, depth-sorted vegetation/landmarks/community structures, hover and click selection, camera pan/zoom/reset, viewport culling, FPS/culling metrics, and a typed event emitter (`select`, `hover`, `tileHover`, `metrics`).
+  - Added procedural placeholder art in `lib/render/iso-shapes.ts` (tile diamonds with skirts, building facades/windows, monuments, plazas, trees, bushes, flowers).
+  - Added `components/world/IsometricWorldCanvas.tsx` (client-only dynamic wrapper, StrictMode-safe init/teardown, `matchMedia` reduced-motion tracking) and rewired `WorldViewer` with isometric default, flat debug toggle, reset view, keyboard-accessible repo picker, debug overlay, and friendly loading/error states.
+  - Added `StatsPanel` (contributions, active days, best streak, top languages, repo-cap notice, empty-state copy) and `RepoSidePanel` (repo details, language/style/floors, star/fork/pushed date, GitHub link, Escape close, focus restore, `aria-live`).
+  - Logged `D-015`–`D-017`, ticked Phase 4 in `docs/plan.md`, and updated README MVP checkboxes.
+- **Files created/changed:** `lib/render/{iso,iso-shapes,world-renderer}.ts`, `components/world/{IsometricWorldCanvas,RepoSidePanel,StatsPanel,WorldViewer,FlatDebugCanvas,DebugOverlay}.tsx`, `tests/iso-projection.test.ts`, `README.md`, `docs/{DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (31 passed), `pnpm build`, `pnpm audit` (0 vulnerabilities), plus a headless Chrome/CDP screenshot + interaction harness and a GPU profile run.
+- **Problems hit & fixed:**
+  - Switching views before the flat canvas finished `app.init()` destroyed a partially initialized Pixi app; added an `initialized` guard and guarded teardown in `FlatDebugCanvas`.
+  - Pixi's `ticker.FPS` reported a stale `60` while ticker callbacks actually ran at the compositor rate; replaced it with an explicit 500 ms frame-count window in `WorldRenderer` metrics.
+  - `cacheAsTexture()` ran before terrain chunks were attached to the render tree, leaving the vector batches re-rendered each frame; moved caching after `addChild`.
+  - Headless SwiftShader initially measured ~2 fps; relaunched Chrome with hardware ANGLE. This environment still caps `requestAnimationFrame` well below 60 (a blank Pixi stage idles around 28 fps and a raw WebGL clear around 50 fps), so absolute FPS is environment-limited: huge fixture measured ~25 fps idle, ~23 fps while dragging, and ~24 fps while zooming; typical fixture ~30 fps. Culling metrics and the absence of console errors were used as the meaningful renderer checks.
+- **Tests added:** `tests/iso-projection.test.ts` (6 tests for tile projection, inverse projection, depth ordering, bounds/shading, camera fit clamping, and padded culling).
+- **What's next:** Phase 5 — landing page, `/world?username=...` polish, responsive layout, and friendly empty/error states.

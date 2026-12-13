@@ -187,3 +187,51 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Produces cohesive towns with central plazas, readable neighborhoods, and walkable streets before starting the isometric pass.
 - **Consequences:** All `1.0.0` world seeds shift to `cmtp-1.1.0-...` and `docs/WORLD_MAPPING.md` reflects the updated rules.
 - **Status:** accepted
+
+### D-015: `pixi-viewport` v7 + PixiJS v8 compatibility and the `WorldRenderer` boundary
+
+- **Date:** 2026-12-13
+- **Phase:** 4
+- **Context:** Phase 4 needed camera pan/zoom on top of PixiJS while keeping React state thin and leaving room for the Phase 6 art pass and Phase 7 PNG export. The installed `pixi-viewport@7.1.0` declares a peer range of `pixi.js >= 8`, and the project pins `pixi.js@8.23.0`.
+- **Options considered:**
+  - Use `pixi-viewport@7.1.0` with the installed PixiJS v8
+  - Hand-roll drag/wheel/pinch camera logic
+  - Expose Pixi objects directly to React components
+- **Decision:** Keep `pixi-viewport@7.1.0` (peer range satisfied, no new packages) and encapsulate the application, viewport, scene graph, input handlers, and camera in `WorldRenderer` (`lib/render/world-renderer.ts`). The class exposes `init()`, `load()`, `select()`, `resetView()`, `getMetrics()`, `destroy()`, and a typed `on("select" | "hover" | "tileHover" | "metrics", listener)` subscription API. React only passes `WorldConfig`, selected IDs, and callbacks through `IsometricWorldCanvas`.
+- **Why:** Confirms the renderer dependency is compatible without a fork or patch; keeps Pixi/viewport imports out of server code and React state; gives future art/export work one stable surface to extend. A dev-only `window.__commitopiaRenderer` handle is exposed for console profiling.
+- **Consequences:** The renderer never mutates `WorldConfig` and has no DOM/network responsibilities beyond its host element; `pixi.js`/`pixi-viewport` stay client-only via `next/dynamic(..., { ssr: false })`.
+- **Status:** accepted
+
+### D-016: 64x32 projection, painter's-order depth keys, chunked cached terrain, and viewport culling
+
+- **Date:** 2026-12-13
+- **Phase:** 4
+- **Context:** A 60x60 world contains 3,600 tiles, 788 entities, and up to 40 buildings. The renderer needed deterministic overlap, bounded texture memory, and cheap movement handling on integrated GPUs.
+- **Options considered:**
+  - Per-frame `sortChildren` on every entity
+  - Tinted sprites at arbitrary sizes
+  - A single cached texture for the entire terrain
+- **Decision:**
+  1. Use a fixed 64x32 (2:1) diamond projection (`TILE_HALF_WIDTH = 32`, `TILE_HALF_HEIGHT = 16`, `ELEVATION_STEP = 10`).
+  2. Sort entities once at build time by `(x + width / 2 + y + height / 2) * 100 + DepthLayer` (`TERRAIN`, `PATH`, `VEGETATION`, `STRUCTURE`, `HIGHLIGHT`), then insert in painter's order with `sortableChildren = false`.
+  3. Split terrain into 20x20-tile chunks (max 3x3 chunks at 60x60) and `cacheAsTexture()` each chunk after it is attached to the render tree.
+  4. Cull chunk/entity screen AABBs against `viewport.getVisibleBounds()` with 128 px padding, recomputed only on `moved`/`zoomed` and resizes.
+  5. Fit the camera with padded `computeCameraFit`, then clamp pan/zoom to world bounds.
+  6. Cap renderer resolution at `min(devicePixelRatio, 2)`.
+- **Why:** Painter's order avoids a per-frame O(n log n) sort; chunked textures stay well under the 8192 px WebGL texture ceiling at DPR 2; culling only runs when the camera changes; the DPR cap bounds fill-rate cost on retina displays.
+- **Consequences:** Depth ties resolve by layer, not by object identity; tall structures use padded screen bounds; the debug overlay reports visible/total entities and chunks so regressions are visible during development.
+- **Status:** accepted
+
+### D-017: React/renderer event contract, keyboard-accessible selection, and reduced motion
+
+- **Date:** 2026-12-13
+- **Phase:** 4
+- **Context:** The isometric scene is a canvas, but selection, hover inspection, stats, and the repo panel need to remain usable with a keyboard and a screen reader, and camera motion must respect `prefers-reduced-motion`.
+- **Options considered:**
+  - Keep selection pointer-only and document it as a limitation
+  - Mirror every Pixi object in React state
+  - Emit coarse events from the renderer and expose a native repository picker
+- **Decision:** Emit four coarse events from `WorldRenderer`: `select` (building or `null`), `hover` (building or `null`), `tileHover` (grid coordinate, terrain, label), and `metrics` (FPS/culling). `WorldViewer` renders `RepoSidePanel` and `StatsPanel` from those events. The repo panel closes on Escape, focuses its close button on open, restores prior focus on close, and uses `aria-live="polite"`. The toolbar includes a native labeled `Inspect repo...` `<select>` so keyboard users can select any building without pointer input. The `D` debug shortcut ignores inputs, textareas, selects, and content-editable elements. The canvas host has `role="application"` and a descriptive `aria-label`. When reduced motion is set, deceleration and smooth wheel zoom are disabled and reset is immediate; the setting is watched via `matchMedia`.
+- **Why:** Keeps React updated only at interaction boundaries, gives keyboard and screen-reader users a complete selection path, and avoids hijacking keys while someone is typing or navigating form controls.
+- **Consequences:** Hover highlighting remains pointer-oriented, but selection is available by click, by the repo picker, and by the panel's close control; stats and debug overlays are read-only regions.
+- **Status:** accepted
