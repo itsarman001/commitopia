@@ -41,3 +41,16 @@
 - **Problems hit & fixed:** Replaced an initial constant import from `lib/github/repositories` in `generator.ts` with a local `MAX_BUILDINGS = 40` constant so `lib/world-engine/` stays completely decoupled from `lib/github/`.
 - **Tests added:** `tests/world-engine.test.ts` (6 tests across 3 JSON fixtures).
 - **What's next:** Phase 3 — build the flat 2D debug renderer to inspect generated layouts visually before isometric PixiJS rendering.
+
+## 2026-12-13 — Phase 3: Flat Debug Renderer & Layout Iteration
+
+- **What was done:**
+  - Added `GET /api/world` (`app/api/world/route.ts`) returning `{ world, stats }` (`WorldApiResponseSchema`) for `?username=` and dev-only `?fixture=empty|typical|huge`, keeping `/api/github` intact (`D-013`).
+  - Added `app/world/page.tsx` with `<Suspense>` and `components/world/WorldViewer.tsx` handling loading, `400`/`404`/`429`/`502` friendly errors, dev fixture picker, and `d`-key `DebugOverlay` (`components/world/DebugOverlay.tsx`).
+  - Implemented `components/world/FlatDebugCanvas.tsx` using `next/dynamic(..., { ssr: false })`, PixiJS v8 async init with StrictMode unmount cancellation, and pure `Graphics` rendering for tiles, buildings, trees, flora, landmarks, and community structures.
+  - Inspected generated ASCII maps for all 3 fixtures and iterated on `lib/world-engine/` (`D-014`): switched `layout.ts` to center-outward radial anchors, added `carveTownPaths` in `terrain.ts`, excluded `"path"` tiles from vegetation, added `BuildingConfig.pushedAt`, and bumped `GENERATOR_VERSION` to `"1.1.0"`.
+- **Files created/changed:** `app/api/world/route.ts`, `app/api/github/route.ts`, `app/world/page.tsx`, `components/world/{WorldViewer,FlatDebugCanvas,DebugOverlay}.tsx`, `lib/github/validation.ts`, `lib/fixtures/load-fixture.ts`, `lib/world-engine/{types,buildings,prng,terrain,layout,vegetation,generator}.ts`, `tests/{world-engine,world-route}.test.ts`, `docs/{WORLD_MAPPING,DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `pnpm lint`, `pnpm typecheck`, `pnpm test` (25 passed), `pnpm build`.
+- **Problems hit & fixed:** React 19 ESLint rule `react-hooks/set-state-in-effect` flagged synchronous `setState` in `WorldViewer`; resolved by deriving loading state from `fetchState.queryKey !== activeQuery`.
+- **Tests added:** `tests/world-route.test.ts` (4 tests) and path/vegetation/`pushedAt` assertions in `tests/world-engine.test.ts`.
+- **What's next:** Phase 4 — implement `lib/render/` projection helpers, `WorldRenderer`, `pixi-viewport` camera, isometric renderer, repo side panel, stats panel, and performance pass.

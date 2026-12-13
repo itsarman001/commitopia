@@ -160,3 +160,30 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Lets modest accounts unlock early milestones (`10` stars, `5` forks) while rewarding major open-source maintainers with citadels and amphitheaters, and prevents empty profiles from looking barren.
 - **Consequences:** Thresholds are centralized in `landmarks.ts` and `vegetation.ts` and easy to tune after Phase 3 visual inspection (with a `GENERATOR_VERSION` bump).
 - **Status:** accepted
+
+### D-013: Server-side generation via `/api/world` returning `WorldConfig` and `WorldStats`
+
+- **Date:** 2026-12-13
+- **Phase:** 3
+- **Context:** Phase 3 needed to decide whether `generate(data)` runs on the client from `/api/github` or on the server in a single endpoint returning both `WorldConfig` and UI summary stats.
+- **Options considered:**
+  - Fetch `NormalizedGitHubData` from `/api/github` and run `generate()` in the browser
+  - Modify `/api/github` in-place to return `{ world, stats }` (breaking Phase 1 contract and tests)
+  - Add `GET /api/world` running `fetchNormalizedGitHubData` + `generate` + `extractWorldStats` on the server while keeping `/api/github` intact
+- **Decision:** Add `GET /api/world` (accepting `?username=` and dev-only `?fixture=empty|typical|huge`) returning `{ world: WorldConfig, stats: WorldStats }` validated by `WorldApiResponseSchema`, with `Cache-Control: s-maxage=3600, stale-while-revalidate` and identical 400/404/429/502 error codes.
+- **Why:** Keeps `seedrandom`, `simplex-noise`, and full 365-day `contributionDays` payloads off the client critical path, serves a single cached response to `/world`, and preserves `/api/github` backwards compatibility.
+- **Consequences:** `WorldViewer` makes one request to `/api/world`; `BuildingConfig` includes `pushedAt` so repo details render without shipping `NormalizedGitHubData.repos`.
+- **Status:** accepted
+
+### D-014: Center-outward radial layout, town path network, and `GENERATOR_VERSION` 1.1.0
+
+- **Date:** 2026-12-13
+- **Phase:** 3
+- **Context:** Visual inspection of the Phase 2 `1.0.0` flat maps on `typical-user` and `huge-user` showed structures scattered evenly into corners with no connecting `"path"` tiles and occasional buildings touching water pockets.
+- **Options considered:**
+  - Keep `1.0.0` uniform grid cells and add roads later
+  - Refine `layout.ts` to center-outward radial anchors, add `carveTownPaths` in `terrain.ts`, exclude `"path"` from vegetation, and bump `GENERATOR_VERSION` to `1.1.0`
+- **Decision:** Update `layout.ts` to anchor landmarks/community structures centrally with buildings radiating outward (`2`-tile margin for worlds `>= 28`), add deterministic `carveTownPaths` linking structure entrances with `"path"` tiles, add `pushedAt` to `BuildingConfig`, and bump `GENERATOR_VERSION` to `"1.1.0"`.
+- **Why:** Produces cohesive towns with central plazas, readable neighborhoods, and walkable streets before starting the isometric pass.
+- **Consequences:** All `1.0.0` world seeds shift to `cmtp-1.1.0-...` and `docs/WORLD_MAPPING.md` reflects the updated rules.
+- **Status:** accepted

@@ -2,7 +2,7 @@
 
 This document specifies how `NormalizedGitHubData` is deterministically transformed into `WorldConfig` by `lib/world-engine/`.
 
-> **Current `GENERATOR_VERSION`:** `1.0.0` (bump whenever formulas, tables, or layout rules change)
+> **Current `GENERATOR_VERSION`:** `1.1.0` (bump whenever formulas, tables, or layout rules change)
 
 ---
 
@@ -25,11 +25,12 @@ This document specifies how `NormalizedGitHubData` is deterministically transfor
   - `fromContributions = 20 + floor(sqrt(totalContributions) * 0.55)`
   - `fromRepos = 20 + ceil(sqrt(repos.length) * 4.5)`
   - `side = clamp(max(fromContributions, fromRepos), 20, 60)`
-- **Noise:** Two seeded `simplex-noise` 2D layers (`0.72 * base + 0.28 * fine`).
-  - Outer 1-tile ring: `water` when combined noise `< 0.15`, else `grass`.
-  - Outer-band pockets (`edgeDistance > 0.72`): `water` when noise `< -0.34`.
-  - Mid/outer hills (`edgeDistance > 0.25`): `hill` when noise `> 0.42` (`elevation = 2` if `> 0.68`, else `1`).
+- **Noise:** Two seeded `simplex-noise` 2D layers (`0.76 * base + 0.24 * fine` at `0.09` and `0.22` scales).
+  - Outer 1-tile ring: `water` when combined noise `< 0.28`, else `grass`.
+  - Outer-band pockets (`edgeDistance > 0.80`): `water` when noise `< -0.22`.
+  - Mid/outer hills (`edgeDistance > 0.34`): `hill` when noise `> 0.45` (`elevation = 2` if `> 0.68`, else `1`).
   - Structure pads: every tile under a placed building, landmark, or community structure is flattened to `grass` (`elevation = 0`).
+  - Town paths (`carveTownPaths`): connects structure front entrances to the nearest connected road node via 1-tile Manhattan L-paths (`terrain: "path"`, `elevation: 0`), avoiding water and structure footprints.
 
 ---
 
@@ -87,14 +88,14 @@ This document specifies how `NormalizedGitHubData` is deterministically transfor
 ## 5. Layout (`lib/world-engine/layout.ts`)
 
 1. Structures are placed in priority order: landmarks -> community structures -> repository buildings.
-2. Interior bounds keep a `1`-tile border margin (`[1, width - 1)` x `[1, height - 1)`).
-3. Grid cells are sorted center-outward with local deterministic jitter; candidate placement prefers 1-tile spacing between structures, falling back to random probes and an exhaustive deterministic scan with 0-tile minimum separation so overlaps never occur.
+2. Interior bounds keep a `1`-tile border margin (`2` tiles when `width >= 28` so coastal water never abuts structures).
+3. Candidate anchors are built on a jittered center-outward radial lattice with light local shuffling; landmarks and community structures anchor the town center while buildings radiate outward with `1`–`2` tile spacing (falling back to random probes and an exhaustive scan at `0`-tile separation so overlaps never occur).
 
 ---
 
 ## 6. Vegetation (`lib/world-engine/vegetation.ts`)
 
-- Placed only on unoccupied tiles where `terrain !== "water"`.
+- Placed only on unoccupied tiles where `terrain` is `"grass"` or `"hill"` (never `"water"` or `"path"`).
 - **Active-day ratio:** `activeRatio = clamp(activeDays / max(contributionDays.length, 365), 0, 1)`.
 - **Trees (`longestStreak`):**
   - Density ratio: `clamp(0.02 + min(longestStreak, 120) / 800, 0.02, 0.17)` (minimum `2` trees).

@@ -79,9 +79,9 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 ## Phase 3: Flat debug renderer
 
-- [ ] Simple canvas or Pixi view drawing colored squares per tile and building
-- [ ] Debug overlay: seed, counts, bounding box
-- [ ] Iterate on layout until it feels like a "world", not a scatter plot
+- [x] Simple canvas or Pixi view drawing colored squares per tile and building
+- [x] Debug overlay: seed, counts, bounding box
+- [x] Iterate on layout until it feels like a "world", not a scatter plot
 
 **Why first:** this solves the hardest unknown (a good layout) before any art exists.
 
