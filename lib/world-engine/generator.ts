@@ -9,7 +9,7 @@ import {
 } from "./landmarks";
 import { placeStructuresJitteredGrid } from "./layout";
 import { createRng, createSeed, GENERATOR_VERSION, getReferenceTimestampMs } from "./prng";
-import { flattenStructurePads, generateTerrain } from "./terrain";
+import { carveTownPaths, flattenStructurePads, generateTerrain } from "./terrain";
 import {
   WorldConfigSchema,
   type BuildingConfig,
@@ -17,6 +17,8 @@ import {
   type LandmarkConfig,
   type NormalizedGitHubData,
   type WorldConfig,
+  type WorldStats,
+  WorldStatsSchema,
 } from "./types";
 import { generateVegetation } from "./vegetation";
 
@@ -105,7 +107,14 @@ export function generate(data: NormalizedGitHubData): WorldConfig {
     height: item.height,
   }));
 
-  const tiles = flattenStructurePads(terrainGrid, occupiedBoxes);
+  const flattenedTiles = flattenStructurePads(terrainGrid, occupiedBoxes);
+  const tiles = carveTownPaths(
+    flattenedTiles,
+    occupiedBoxes,
+    terrainGrid.width,
+    terrainGrid.height,
+    rng,
+  );
   const vegetation = generateVegetation(data, tiles, occupiedBoxes, rng);
 
   return WorldConfigSchema.parse({
@@ -121,5 +130,28 @@ export function generate(data: NormalizedGitHubData): WorldConfig {
     vegetation,
     landmarks: placedLandmarks,
     communityStructures: placedCommunity,
+  });
+}
+
+/** Extract UI summary statistics from normalized GitHub data. */
+export function extractWorldStats(
+  data: NormalizedGitHubData,
+  isFixture: boolean = false,
+): WorldStats {
+  const repoCount = Math.min(data.repos.length, MAX_BUILDINGS);
+
+  return WorldStatsSchema.parse({
+    username: data.username,
+    avatarUrl: data.avatarUrl,
+    totalContributions: data.totalContributions,
+    activeDays: data.activeDays,
+    longestStreak: data.longestStreak,
+    currentStreak: data.currentStreak,
+    topLanguages: data.topLanguages,
+    repoCount,
+    repoCap: MAX_BUILDINGS,
+    isRepoCapApplied: data.repos.length >= MAX_BUILDINGS,
+    isEmpty: data.totalContributions === 0 && repoCount === 0,
+    ...(isFixture ? { isFixture: true } : {}),
   });
 }

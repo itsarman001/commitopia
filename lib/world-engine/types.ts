@@ -116,6 +116,7 @@ export const BuildingConfigSchema = z.object({
   lit: z.boolean(),
   stars: z.number().int().nonnegative(),
   forks: z.number().int().nonnegative(),
+  pushedAt: z.string(),
   isArchived: z.boolean(),
   isFork: z.boolean(),
 });
@@ -208,3 +209,29 @@ export const WorldConfigSchema = z.object({
 });
 
 export type WorldConfig = z.infer<typeof WorldConfigSchema>;
+
+/** Summary statistics returned alongside `WorldConfig` for the viewer UI. */
+export const WorldStatsSchema = z.object({
+  username: z.string().min(1),
+  avatarUrl: z.string(),
+  totalContributions: z.number().int().nonnegative(),
+  activeDays: z.number().int().nonnegative(),
+  longestStreak: z.number().int().nonnegative(),
+  currentStreak: z.number().int().nonnegative(),
+  topLanguages: z.array(TopLanguageSchema),
+  repoCount: z.number().int().nonnegative(),
+  repoCap: z.number().int().positive(),
+  isRepoCapApplied: z.boolean(),
+  isEmpty: z.boolean(),
+  isFixture: z.boolean().optional(),
+});
+
+export type WorldStats = z.infer<typeof WorldStatsSchema>;
+
+/** Combined payload returned by `GET /api/world`. */
+export const WorldApiResponseSchema = z.object({
+  world: WorldConfigSchema,
+  stats: WorldStatsSchema,
+});
+
+export type WorldApiResponse = z.infer<typeof WorldApiResponseSchema>;

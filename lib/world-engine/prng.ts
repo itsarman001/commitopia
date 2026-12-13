@@ -2,7 +2,7 @@ import seedrandom from "seedrandom";
 import type { NormalizedGitHubData } from "./types";
 
 /** Bump whenever deterministic generation formulas or layouts change. */
-export const GENERATOR_VERSION = "1.0.0";
+export const GENERATOR_VERSION = "1.1.0";
 
 /** Seeded PRNG function returning a float in `[0, 1)`. */
 export type PRNG = () => number;

@@ -114,8 +114,18 @@ describe("World Engine (Phase 2)", () => {
 
     expect(byName.get("commitopia")?.style).toBe("glass-tower");
     expect(byName.get("commitopia")?.lit).toBe(true);
+    expect(byName.get("commitopia")?.pushedAt).toBe("2026-12-12T10:00:00Z");
     expect(byName.get("legacy-scripts")?.lit).toBe(false);
     expect(byName.get("zig-playground")?.style).toBe("cottage");
+
+    const pathTiles = typicalWorld.tiles.filter((t) => t.terrain === "path");
+    expect(pathTiles.length).toBeGreaterThan(0);
+
+    const tileByCoord = new Map(typicalWorld.tiles.map((t) => [`${t.x},${t.y}`, t]));
+    for (const veg of typicalWorld.vegetation) {
+      const tile = tileByCoord.get(`${veg.x},${veg.y}`);
+      expect(tile?.terrain === "grass" || tile?.terrain === "hill").toBe(true);
+    }
   });
 
   it("keeps lib/world-engine free of Math.random, Pixi, DOM, and network imports", () => {

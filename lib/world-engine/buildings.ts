@@ -103,6 +103,7 @@ export function createBuildingBlueprints(
       lit: isBuildingLit(repo, referenceTimestampMs),
       stars: repo.stars,
       forks: repo.forks,
+      pushedAt: repo.pushedAt,
       isArchived: repo.isArchived,
       isFork: repo.isFork,
     };

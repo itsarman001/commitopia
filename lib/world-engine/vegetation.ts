@@ -19,7 +19,9 @@ export function generateVegetation(
   }
 
   const freeLandTiles = tiles.filter(
-    (tile) => tile.terrain !== "water" && !occupiedCoords.has(`${tile.x},${tile.y}`),
+    (tile) =>
+      (tile.terrain === "grass" || tile.terrain === "hill") &&
+      !occupiedCoords.has(`${tile.x},${tile.y}`),
   );
 
   if (freeLandTiles.length === 0) {
