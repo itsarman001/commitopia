@@ -1,14 +1,7 @@
 "use client";
 
+import type { RendererMetrics } from "@/lib/render/world-renderer";
 import type { WorldConfig } from "@/lib/world-engine/types";
-
-interface RendererMetrics {
-  fps: number;
-  visibleEntities: number;
-  totalEntities: number;
-  visibleChunks: number;
-  totalChunks: number;
-}
 
 export interface DebugCursorInfo {
   x: number;

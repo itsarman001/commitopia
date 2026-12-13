@@ -3,13 +3,16 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ChangeEvent } from "react";
+import type { RendererMetrics } from "@/lib/render/world-renderer";
 import {
   WorldApiResponseSchema,
   type BuildingConfig,
   type WorldApiResponse,
 } from "@/lib/world-engine/types";
 import { DebugOverlay, type DebugCursorInfo } from "./DebugOverlay";
+import { RepoSidePanel } from "./RepoSidePanel";
+import { StatsPanel } from "./StatsPanel";
 
 const FlatDebugCanvas = dynamic(() => import("./FlatDebugCanvas"), {
   ssr: false,
@@ -19,6 +22,17 @@ const FlatDebugCanvas = dynamic(() => import("./FlatDebugCanvas"), {
     </div>
   ),
 });
+
+const IsometricWorldCanvas = dynamic(() => import("./IsometricWorldCanvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center bg-slate-950 text-sm text-slate-400">
+      Initializing isometric world...
+    </div>
+  ),
+});
+
+type ViewMode = "iso" | "flat";
 
 interface ApiErrorState {
   status: number;
@@ -71,7 +85,10 @@ export function WorldViewer() {
     data: null,
     error: null,
   });
-  const [debugOpen, setDebugOpen] = useState(true);
+  const [viewMode, setViewMode] = useState<ViewMode>("iso");
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [resetTrigger, setResetTrigger] = useState(0);
+  const [metrics, setMetrics] = useState<RendererMetrics | null>(null);
   const [cursorInfo, setCursorInfo] = useState<DebugCursorInfo | null>(null);
   const [selectedBuilding, setSelectedBuilding] = useState<BuildingConfig | null>(null);
 
@@ -84,7 +101,10 @@ export function WorldViewer() {
       const target = event.target as HTMLElement | null;
       if (
         target &&
-        (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
       ) {
         return;
       }
@@ -136,6 +156,9 @@ export function WorldViewer() {
           });
           return;
         }
+        setSelectedBuilding(null);
+        setCursorInfo(null);
+        setMetrics(null);
         setFetchState({
           queryKey: activeQuery,
           data: parsed.data,
@@ -162,9 +185,21 @@ export function WorldViewer() {
     (name: "empty" | "typical" | "huge") => {
       setSelectedBuilding(null);
       setCursorInfo(null);
+      setMetrics(null);
       router.push(`/world?fixture=${name}`);
     },
     [router],
+  );
+
+  const handleClosePanel = useCallback(() => setSelectedBuilding(null), []);
+  const handleResetView = useCallback(() => setResetTrigger((prev) => prev + 1), []);
+  const handlePickBuilding = useCallback(
+    (event: ChangeEvent<HTMLSelectElement>) => {
+      const id = event.target.value;
+      const picked = data?.world.buildings.find((building) => building.id === id) ?? null;
+      setSelectedBuilding(picked);
+    },
+    [data],
   );
 
   return (
@@ -186,6 +221,65 @@ export function WorldViewer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Renderer mode"
+            className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("iso")}
+              aria-pressed={viewMode === "iso"}
+              className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+                viewMode === "iso"
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : "text-slate-300 hover:bg-slate-800"
+              }`}
+            >
+              Isometric
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("flat")}
+              aria-pressed={viewMode === "flat"}
+              className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+                viewMode === "flat"
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : "text-slate-300 hover:bg-slate-800"
+              }`}
+            >
+              Flat debug
+            </button>
+          </div>
+
+          {viewMode === "iso" && data && (
+            <button
+              type="button"
+              onClick={handleResetView}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
+            >
+              Reset view
+            </button>
+          )}
+
+          {viewMode === "iso" && data && (
+            <label className="flex items-center gap-1.5">
+              <span className="sr-only">Inspect repository</span>
+              <select
+                value={selectedBuilding?.id ?? ""}
+                onChange={handlePickBuilding}
+                className="w-40 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800 focus:outline-2 focus:outline-offset-2 focus:outline-emerald-400"
+              >
+                <option value="">Inspect repo…</option>
+                {data.world.buildings.map((building) => (
+                  <option key={building.id} value={building.id}>
+                    {building.repoName}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
           {IS_DEV && (
             <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1">
               <span className="px-1.5 text-[11px] text-slate-400">Fixtures:</span>
@@ -212,6 +306,7 @@ export function WorldViewer() {
           <button
             type="button"
             onClick={() => setDebugOpen((prev) => !prev)}
+            aria-pressed={debugOpen}
             className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
           >
             Debug (D): {debugOpen ? "On" : "Off"}
@@ -231,8 +326,11 @@ export function WorldViewer() {
         )}
 
         {loading && (
-          <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent" />
+          <div
+            role="status"
+            className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
+          >
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent motion-reduce:animate-none" />
             <p className="text-sm text-slate-300">
               Building world for {fixture ? `fixture "${fixture}"` : `@${username}`}...
             </p>
@@ -240,7 +338,10 @@ export function WorldViewer() {
         )}
 
         {!loading && error && (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+          <div
+            role="alert"
+            className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
+          >
             <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-300">
               HTTP {error.status} · {error.code}
             </span>
@@ -256,30 +357,44 @@ export function WorldViewer() {
 
         {!loading && !error && data && (
           <>
-            <FlatDebugCanvas
-              world={data.world}
-              onCursorTileChange={setCursorInfo}
-              onSelectBuilding={setSelectedBuilding}
-            />
-            {debugOpen && <DebugOverlay world={data.world} cursor={cursorInfo} viewMode="flat" />}
-            {selectedBuilding && (
-              <div className="fixed right-4 bottom-4 z-30 w-72 rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-xs shadow-xl">
-                <div className="flex items-center justify-between">
-                  <strong className="text-sm text-slate-100">{selectedBuilding.repoName}</strong>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBuilding(null)}
-                    className="text-slate-400 hover:text-slate-200"
-                  >
-                    ✕
-                  </button>
-                </div>
-                <p className="mt-1 text-slate-400">
-                  {selectedBuilding.primaryLanguage ?? "Other"} · {selectedBuilding.style} ·{" "}
-                  {selectedBuilding.footprint} ({selectedBuilding.floors} floors)
-                </p>
-              </div>
+            {viewMode === "iso" ? (
+              <IsometricWorldCanvas
+                key={data.world.metadata.seed}
+                world={data.world}
+                selectedBuildingId={selectedBuilding?.id ?? null}
+                resetTrigger={resetTrigger}
+                onSelectBuilding={setSelectedBuilding}
+                onCursorTileChange={setCursorInfo}
+                onMetricsChange={setMetrics}
+              />
+            ) : (
+              <FlatDebugCanvas
+                world={data.world}
+                onCursorTileChange={setCursorInfo}
+                onSelectBuilding={setSelectedBuilding}
+              />
             )}
+
+            <StatsPanel stats={data.stats} />
+
+            {debugOpen && (
+              <DebugOverlay
+                world={data.world}
+                cursor={cursorInfo}
+                metrics={viewMode === "iso" ? metrics : null}
+                viewMode={viewMode}
+              />
+            )}
+
+            {selectedBuilding && (
+              <RepoSidePanel building={selectedBuilding} onClose={handleClosePanel} />
+            )}
+
+            <p className="pointer-events-none fixed bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-slate-800/80 bg-slate-950/80 px-3 py-1 text-[11px] text-slate-400 backdrop-blur-md md:block">
+              {viewMode === "iso"
+                ? "Drag to pan · Scroll or pinch to zoom · Click a building for details"
+                : "Top-down debug view · Hover a tile to inspect it · Press D for overlay"}
+            </p>
           </>
         )}
       </main>
