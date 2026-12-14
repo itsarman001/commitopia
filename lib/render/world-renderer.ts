@@ -4,15 +4,32 @@ import {
   Graphics,
   Polygon,
   Rectangle,
+  Sprite,
   type FederatedPointerEvent,
 } from "pixi.js";
 import { Viewport, type ClickedEvent } from "pixi-viewport";
 import type { BuildingConfig, TileConfig, WorldConfig } from "@/lib/world-engine/types";
 import {
+  BUILDING_FLOOR_HEIGHT_PX,
+  BUILDING_FOOTPRINT_METRICS,
+  BUILDING_ROOF_HEADROOM_PX,
+  computeBuildingSilhouette,
+  getBuildingFrameKeys,
+  getSheetTexture,
+  getStructureOriginOffset,
+  getTerrainFrameKey,
+  getVegetationFrameKey,
+  loadWorldAssets,
+  resolveBuildingTint,
+  SMOKESTACK_STYLES,
+  type WorldAtlasBundle,
+} from "./assets";
+import {
   computeCameraFit,
   computeDepthKey,
   DepthLayer,
   getWorldScreenBounds,
+  gridToScreen,
   isRectVisible,
   screenToGrid,
   type ScreenRect,
@@ -65,17 +82,43 @@ interface BuildingHandle {
   hitPolygon: Polygon;
 }
 
+interface SwayNode {
+  sprite: Sprite;
+  node: Container;
+  phase: number;
+  amplitude: number;
+}
+
+interface TwinkleNode {
+  sprite: Sprite;
+  parentNode: Container;
+  phase: number;
+  speed: number;
+  minAlpha: number;
+  maxAlpha: number;
+  steadyAlpha: number;
+}
+
+interface SmokeNode {
+  sprite: Sprite;
+  parentNode: Container;
+  originX: number;
+  originY: number;
+  phase: number;
+}
+
 const CHUNK_TILES = 20;
 const CULL_PADDING_PX = 128;
 
 /**
  * Encapsulated PixiJS v8 + pixi-viewport isometric world renderer.
- * Keeps all Pixi objects and per-frame work out of React state so future art/export passes plug in cleanly.
+ * Uses crisp pixel-art sprite atlases with language-based building tinting and ambient animations.
  */
 export class WorldRenderer {
   private app: Application | null = null;
   private viewport: Viewport | null = null;
   private host: HTMLElement | null = null;
+  private assets: WorldAtlasBundle | null = null;
   private resizeObserver: ResizeObserver | null = null;
   private reducedMotion = false;
   private destroyed = false;
@@ -94,6 +137,11 @@ export class WorldRenderer {
   private sortedBuildingHandles: BuildingHandle[] = [];
   private selectedId: string | null = null;
   private hoveredId: string | null = null;
+
+  private swayingNodes: SwayNode[] = [];
+  private twinkleNodes: TwinkleNode[] = [];
+  private smokeNodes: SmokeNode[] = [];
+  private animStartMs = 0;
 
   private cullDirty = true;
   private visibleRect = new Rectangle();
@@ -124,7 +172,7 @@ export class WorldRenderer {
   private pointerMoveHandler: ((event: FederatedPointerEvent) => void) | null = null;
   private pointerLeaveHandler: (() => void) | null = null;
 
-  /** Subscribe to renderer events (`select`, `hover`, `metrics`). Returns an unsubscribe function. */
+  /** Subscribe to renderer events (`select`, `hover`, `tileHover`, `metrics`). Returns an unsubscribe function. */
   on<K extends EventKey>(event: K, listener: Listener<K>): () => void {
     this.listeners[event].add(listener);
     return () => {
@@ -138,7 +186,7 @@ export class WorldRenderer {
     }
   }
 
-  /** Initialize PixiJS v8 application and `pixi-viewport` camera inside `container`. */
+  /** Initialize PixiJS v8 application, `pixi-viewport` camera, and sprite atlases inside `container`. */
   async init(container: HTMLElement, options?: { reducedMotion?: boolean }): Promise<void> {
     if (this.app || this.initializing) return;
     this.initializing = true;
@@ -150,15 +198,18 @@ export class WorldRenderer {
     const width = Math.max(1, container.clientWidth);
     const height = Math.max(1, container.clientHeight);
 
-    await app.init({
-      width,
-      height,
-      background: "#090f1d",
-      antialias: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
-      autoDensity: true,
-      powerPreference: "high-performance",
-    });
+    const [, loadedAssets] = await Promise.all([
+      app.init({
+        width,
+        height,
+        background: "#090f1d",
+        antialias: true,
+        resolution: Math.min(window.devicePixelRatio || 1, 2),
+        autoDensity: true,
+        powerPreference: "high-performance",
+      }),
+      loadWorldAssets(),
+    ]);
 
     this.initializing = false;
 
@@ -167,6 +218,7 @@ export class WorldRenderer {
       return;
     }
 
+    this.assets = loadedAssets;
     this.app = app;
     container.appendChild(app.canvas);
     app.stage.eventMode = "static";
@@ -251,14 +303,20 @@ export class WorldRenderer {
     };
     app.canvas.addEventListener("pointerleave", this.pointerLeaveHandler);
 
+    this.animStartMs = performance.now();
+    this.fpsWindowStartMs = this.animStartMs;
     this.tickerHandler = () => {
       if (this.cullDirty) {
         this.cullDirty = false;
         this.performCulling();
       }
 
-      this.fpsFrames += 1;
       const now = performance.now();
+      if (!this.reducedMotion) {
+        this.updateAmbientAnimations((now - this.animStartMs) / 1000);
+      }
+
+      this.fpsFrames += 1;
       const elapsed = now - this.fpsWindowStartMs;
       if (elapsed >= 500) {
         this.metrics.fps = Math.round((this.fpsFrames * 1000) / elapsed);
@@ -267,7 +325,6 @@ export class WorldRenderer {
         this.emit("metrics", { ...this.metrics });
       }
     };
-    this.fpsWindowStartMs = performance.now();
     app.ticker.add(this.tickerHandler);
 
     this.resizeObserver = new ResizeObserver(() => {
@@ -295,6 +352,9 @@ export class WorldRenderer {
   setReducedMotion(reducedMotion: boolean): void {
     if (this.reducedMotion === reducedMotion) return;
     this.reducedMotion = reducedMotion;
+    if (reducedMotion) {
+      this.resetAmbientAnimations();
+    }
     if (this.viewport) {
       if (reducedMotion) {
         this.viewport.plugins.remove("decelerate");
@@ -378,6 +438,9 @@ export class WorldRenderer {
     }
     this.terrainChunks = [];
     this.entityNodes = [];
+    this.swayingNodes = [];
+    this.twinkleNodes = [];
+    this.smokeNodes = [];
     this.buildingHandles.clear();
     this.sortedBuildingHandles = [];
     this.tileLookup.clear();
@@ -399,6 +462,7 @@ export class WorldRenderer {
 
     const bounds = getWorldScreenBounds(world.metadata.width, world.metadata.height);
     this.worldBounds = bounds;
+    const assets = this.assets;
 
     // 1. Build 20x20 cached terrain chunks so large 60x60 maps stay under WebGL max texture limits.
     const tileLookup = this.tileLookup;
@@ -419,6 +483,12 @@ export class WorldRenderer {
       list.push(tile);
     }
 
+    const sortedEntries: Array<{
+      depthKey: number;
+      node: CullableNode;
+      buildingHandle?: BuildingHandle;
+    }> = [];
+
     for (let cy = 0; cy < chunkRows; cy += 1) {
       for (let cx = 0; cx < chunkCols; cx += 1) {
         const list = chunkTiles.get(`${cx},${cy}`);
@@ -426,7 +496,7 @@ export class WorldRenderer {
 
         list.sort((a, b) => a.x + a.y - (b.x + b.y));
         const chunkContainer = new Container();
-        const g = new Graphics();
+        const fallbackGraphics = assets ? null : new Graphics();
 
         let minX = Infinity;
         let minY = Infinity;
@@ -434,20 +504,65 @@ export class WorldRenderer {
         let maxY = -Infinity;
 
         for (const tile of list) {
-          drawIsoTile(g, tile);
-          const screenX = (tile.x - tile.y) * 32;
-          const screenY = (tile.x + tile.y) * 16 - tile.elevation * 10;
-          if (screenX - 32 < minX) minX = screenX - 32;
-          if (screenX + 32 > maxX) maxX = screenX + 32;
-          if (screenY < minY) minY = screenY;
-          if (screenY + 48 > maxY) maxY = screenY + 48;
+          const visualElevation = tile.terrain === "water" ? -0.35 : tile.elevation;
+          const top = gridToScreen({ x: tile.x, y: tile.y }, visualElevation);
+
+          if (assets) {
+            const tex = getSheetTexture(assets.terrain, getTerrainFrameKey(tile));
+            if (tex) {
+              const sprite = new Sprite(tex);
+              sprite.position.set(Math.round(top.x - 32), Math.round(top.y));
+              chunkContainer.addChild(sprite);
+            }
+          } else if (fallbackGraphics) {
+            drawIsoTile(fallbackGraphics, tile);
+          }
+
+          if (top.x - 32 < minX) minX = top.x - 32;
+          if (top.x + 32 > maxX) maxX = top.x + 32;
+          if (top.y < minY) minY = top.y;
+          const skirtBottom = top.y + 32 + (tile.terrain === "hill" ? tile.elevation * 10 + 6 : 6);
+          if (skirtBottom > maxY) maxY = skirtBottom;
+
+          // Subtle animated shimmer on a subset of water tiles
+          if (assets && tile.terrain === "water" && (tile.x * 7 + tile.y * 13) % 5 === 0) {
+            const sparkleTex = getSheetTexture(assets.decorations, "sparkle-0");
+            if (sparkleTex) {
+              const sparkle = new Sprite(sparkleTex);
+              sparkle.anchor.set(0.5);
+              sparkle.position.set(top.x + ((tile.variant % 3) - 1) * 7, top.y + 16);
+              sparkle.alpha = 0.45;
+              sortedEntries.push({
+                depthKey: computeDepthKey(tile.x, tile.y, DepthLayer.PATH),
+                node: {
+                  display: sparkle,
+                  minX: sparkle.x - 6,
+                  minY: sparkle.y - 6,
+                  maxX: sparkle.x + 6,
+                  maxY: sparkle.y + 6,
+                },
+              });
+              this.twinkleNodes.push({
+                sprite: sparkle,
+                parentNode: sparkle,
+                phase: (tile.x * 0.9 + tile.y * 1.4) % (Math.PI * 2),
+                speed: 2.0,
+                minAlpha: 0.12,
+                maxAlpha: 0.85,
+                steadyAlpha: 0.45,
+              });
+            }
+          }
         }
 
-        chunkContainer.addChild(g);
+        if (fallbackGraphics) {
+          chunkContainer.addChild(fallbackGraphics);
+        }
+
         this.terrainRoot.addChild(chunkContainer);
         // Cache only after the chunk is attached to the render tree; caching earlier
-        // can leave Pixi re-rendering the vector tile batch every frame.
-        chunkContainer.cacheAsTexture({ antialias: true });
+        // can leave Pixi re-rendering the batch every frame.
+        chunkContainer.cacheAsTexture({ antialias: !assets });
         this.terrainChunks.push({
           display: chunkContainer,
           minX,
@@ -459,15 +574,80 @@ export class WorldRenderer {
     }
 
     // 2. Build depth-sorted entities once in a flat list (zero per-frame sort needed).
-    const sortedEntries: Array<{
-      depthKey: number;
-      node: CullableNode;
-      buildingHandle?: BuildingHandle;
-    }> = [];
-
     for (const veg of world.vegetation) {
       const tile = tileLookup.get(`${veg.x},${veg.y}`);
       const elevation = tile?.elevation ?? 0;
+      const center = gridToScreen({ x: veg.x + 0.5, y: veg.y + 0.5 }, elevation);
+
+      if (assets) {
+        const tex = getSheetTexture(assets.trees, getVegetationFrameKey(veg));
+        if (tex) {
+          const sprite = new Sprite(tex);
+          if (veg.kind === "tree") {
+            const scale = 0.75 + veg.height * 0.22;
+            sprite.anchor.set(0.5, 48 / 52);
+            sprite.scale.set(scale);
+            sprite.position.set(center.x, center.y + 2);
+            const r = 18 * scale;
+            const h = 52 * scale;
+            sortedEntries.push({
+              depthKey: computeDepthKey(veg.x, veg.y, DepthLayer.VEGETATION),
+              node: {
+                display: sprite,
+                minX: center.x - r,
+                minY: center.y - h,
+                maxX: center.x + r,
+                maxY: center.y + 6,
+              },
+            });
+            this.swayingNodes.push({
+              sprite,
+              node: sprite,
+              phase: (veg.x * 0.7 + veg.y * 1.1) % (Math.PI * 2),
+              amplitude: 0.042,
+            });
+            continue;
+          }
+
+          if (veg.kind === "bush") {
+            sprite.anchor.set(0.5, 16 / 20);
+            sprite.position.set(center.x, center.y + 2);
+            sortedEntries.push({
+              depthKey: computeDepthKey(veg.x, veg.y, DepthLayer.VEGETATION),
+              node: {
+                display: sprite,
+                minX: center.x - 12,
+                minY: center.y - 16,
+                maxX: center.x + 12,
+                maxY: center.y + 6,
+              },
+            });
+            continue;
+          }
+
+          // flower or grass_tuft
+          sprite.anchor.set(0.5, veg.kind === "flower" ? 14 / 16 : 12 / 14);
+          sprite.position.set(center.x, center.y + 2);
+          sortedEntries.push({
+            depthKey: computeDepthKey(veg.x, veg.y, DepthLayer.VEGETATION),
+            node: {
+              display: sprite,
+              minX: center.x - 8,
+              minY: center.y - 14,
+              maxX: center.x + 8,
+              maxY: center.y + 4,
+            },
+          });
+          this.swayingNodes.push({
+            sprite,
+            node: sprite,
+            phase: (veg.x * 1.3 + veg.y * 0.8) % (Math.PI * 2),
+            amplitude: 0.03,
+          });
+          continue;
+        }
+      }
+
       const g = new Graphics();
       const vegBounds = drawIsoVegetation(g, veg, elevation);
       sortedEntries.push({
@@ -485,18 +665,52 @@ export class WorldRenderer {
           );
         }
       }
-      const g = new Graphics();
-      const lBounds = drawIsoLandmark(g, landmark);
-      sortedEntries.push({
-        depthKey: computeDepthKey(
-          landmark.x,
-          landmark.y,
-          DepthLayer.STRUCTURE,
-          landmark.width,
+
+      const tex = assets ? getSheetTexture(assets.decorations, landmark.kind) : null;
+      if (tex) {
+        const sprite = new Sprite(tex);
+        const top = gridToScreen({ x: landmark.x, y: landmark.y });
+        const bottom = gridToScreen({
+          x: landmark.x + landmark.width,
+          y: landmark.y + landmark.height,
+        });
+        const left = gridToScreen({ x: landmark.x, y: landmark.y + landmark.height });
+        const right = gridToScreen({ x: landmark.x + landmark.width, y: landmark.y });
+        const { originX, originY, headroom } = getStructureOriginOffset(
+          landmark.kind,
           landmark.height,
-        ),
-        node: { display: g, ...lBounds },
-      });
+        );
+        sprite.position.set(top.x - originX, top.y - originY);
+        sortedEntries.push({
+          depthKey: computeDepthKey(
+            landmark.x,
+            landmark.y,
+            DepthLayer.STRUCTURE,
+            landmark.width,
+            landmark.height,
+          ),
+          node: {
+            display: sprite,
+            minX: left.x - 8,
+            minY: top.y - headroom - 4,
+            maxX: right.x + 8,
+            maxY: bottom.y + 8,
+          },
+        });
+      } else {
+        const g = new Graphics();
+        const lBounds = drawIsoLandmark(g, landmark);
+        sortedEntries.push({
+          depthKey: computeDepthKey(
+            landmark.x,
+            landmark.y,
+            DepthLayer.STRUCTURE,
+            landmark.width,
+            landmark.height,
+          ),
+          node: { display: g, ...lBounds },
+        });
+      }
     }
 
     for (const community of world.communityStructures) {
@@ -508,18 +722,52 @@ export class WorldRenderer {
           );
         }
       }
-      const g = new Graphics();
-      const cBounds = drawIsoCommunityStructure(g, community);
-      sortedEntries.push({
-        depthKey: computeDepthKey(
-          community.x,
-          community.y,
-          DepthLayer.STRUCTURE,
-          community.width,
+
+      const tex = assets ? getSheetTexture(assets.decorations, community.kind) : null;
+      if (tex) {
+        const sprite = new Sprite(tex);
+        const top = gridToScreen({ x: community.x, y: community.y });
+        const bottom = gridToScreen({
+          x: community.x + community.width,
+          y: community.y + community.height,
+        });
+        const left = gridToScreen({ x: community.x, y: community.y + community.height });
+        const right = gridToScreen({ x: community.x + community.width, y: community.y });
+        const { originX, originY, headroom } = getStructureOriginOffset(
+          community.kind,
           community.height,
-        ),
-        node: { display: g, ...cBounds },
-      });
+        );
+        sprite.position.set(top.x - originX, top.y - originY);
+        sortedEntries.push({
+          depthKey: computeDepthKey(
+            community.x,
+            community.y,
+            DepthLayer.STRUCTURE,
+            community.width,
+            community.height,
+          ),
+          node: {
+            display: sprite,
+            minX: left.x - 8,
+            minY: top.y - headroom - 4,
+            maxX: right.x + 8,
+            maxY: bottom.y + 8,
+          },
+        });
+      } else {
+        const g = new Graphics();
+        const cBounds = drawIsoCommunityStructure(g, community);
+        sortedEntries.push({
+          depthKey: computeDepthKey(
+            community.x,
+            community.y,
+            DepthLayer.STRUCTURE,
+            community.width,
+            community.height,
+          ),
+          node: { display: g, ...cBounds },
+        });
+      }
     }
 
     for (const building of world.buildings) {
@@ -531,20 +779,140 @@ export class WorldRenderer {
           );
         }
       }
-      const g = new Graphics();
-      const metrics = drawExtrudedBuilding(g, building, false);
-      g.eventMode = "static";
-      g.cursor = "pointer";
-      g.hitArea = metrics.hitPolygon;
+
+      const frameKeys = getBuildingFrameKeys(building);
+      const wallTex = assets ? getSheetTexture(assets.buildings, frameKeys.wall) : null;
+      const roofTex = assets ? getSheetTexture(assets.buildings, frameKeys.roof) : null;
+      const winTex = assets ? getSheetTexture(assets.buildings, frameKeys.windows) : null;
+
+      let display: Container;
+      let outlinePoints: number[];
+      let hitPolygon: Polygon;
+      let nodeBounds: { minX: number; minY: number; maxX: number; maxY: number };
+
+      if (assets && wallTex && roofTex && winTex) {
+        const sil = computeBuildingSilhouette(building);
+        const fpMetrics = BUILDING_FOOTPRINT_METRICS[building.footprint];
+        const tint = resolveBuildingTint(building.color, building.isArchived);
+        const container = new Container();
+
+        // Soft ground shadow beneath footprint
+        const shadow = new Graphics();
+        shadow
+          .poly([
+            sil.centerX - fpMetrics.halfW + 4,
+            sil.centerY + 3,
+            sil.centerX + 6,
+            sil.centerY + fpMetrics.halfH + 4,
+            sil.centerX + fpMetrics.halfW + 6,
+            sil.centerY + 2,
+            sil.centerX + 4,
+            sil.centerY - fpMetrics.halfH + 2,
+          ])
+          .fill({ color: 0x020617, alpha: 0.28 });
+        container.addChild(shadow);
+
+        const spriteX = sil.centerX - fpMetrics.spriteHalfW;
+        const winTint = building.lit ? 0xfef08a : 0x1e293b;
+        const winAlpha = building.lit ? 0.94 : 0.65;
+
+        for (let floor = 0; floor < building.floors; floor += 1) {
+          const floorY =
+            sil.centerY - (2 + fpMetrics.halfH) - (floor + 1) * BUILDING_FLOOR_HEIGHT_PX;
+          const wallSprite = new Sprite(wallTex);
+          wallSprite.tint = tint;
+          wallSprite.position.set(spriteX, floorY);
+          container.addChild(wallSprite);
+
+          const winSprite = new Sprite(winTex);
+          winSprite.tint = winTint;
+          winSprite.alpha = winAlpha;
+          winSprite.position.set(spriteX, floorY);
+          container.addChild(winSprite);
+        }
+
+        const roofY =
+          sil.centerY -
+          fpMetrics.halfH -
+          building.floors * BUILDING_FLOOR_HEIGHT_PX -
+          BUILDING_ROOF_HEADROOM_PX;
+        const roofSprite = new Sprite(roofTex);
+        roofSprite.tint = tint;
+        roofSprite.position.set(spriteX, roofY);
+        container.addChild(roofSprite);
+
+        // Ambient twinkling window glint & chimney smoke for recently active buildings
+        if (building.lit) {
+          const twinkleTex = getSheetTexture(assets.decorations, "twinkle-0");
+          if (twinkleTex) {
+            const twinkle = new Sprite(twinkleTex);
+            twinkle.anchor.set(0.5);
+            twinkle.position.set(
+              sil.centerX - fpMetrics.halfW * 0.42,
+              sil.centerY - Math.max(8, building.floors * 7),
+            );
+            twinkle.alpha = 0.65;
+            container.addChild(twinkle);
+            this.twinkleNodes.push({
+              sprite: twinkle,
+              parentNode: container,
+              phase: (building.x * 1.1 + building.y * 0.7) % (Math.PI * 2),
+              speed: 2.3,
+              minAlpha: 0.25,
+              maxAlpha: 0.95,
+              steadyAlpha: 0.6,
+            });
+          }
+
+          if (SMOKESTACK_STYLES.has(building.style)) {
+            const chimneyX = sil.centerX + fpMetrics.halfW * 0.25 + 2;
+            const chimneyY =
+              sil.centerY - fpMetrics.halfH - building.floors * BUILDING_FLOOR_HEIGHT_PX - 10;
+            for (let sIdx = 0; sIdx < 2; sIdx += 1) {
+              const smokeTex = getSheetTexture(assets.decorations, `smoke-${sIdx}`);
+              if (smokeTex) {
+                const smoke = new Sprite(smokeTex);
+                smoke.anchor.set(0.5);
+                smoke.position.set(chimneyX, chimneyY);
+                smoke.visible = !this.reducedMotion;
+                container.addChild(smoke);
+                this.smokeNodes.push({
+                  sprite: smoke,
+                  parentNode: container,
+                  originX: chimneyX,
+                  originY: chimneyY,
+                  phase: ((building.x + building.y) * 0.23 + sIdx * 0.5) % 1,
+                });
+              }
+            }
+          }
+        }
+
+        display = container;
+        outlinePoints = sil.outlinePoints;
+        hitPolygon = sil.hitPolygon;
+        nodeBounds = sil.bounds;
+      } else {
+        const g = new Graphics();
+        const metrics = drawExtrudedBuilding(g, building, false);
+        display = g;
+        outlinePoints = metrics.outlinePoints;
+        hitPolygon = metrics.hitPolygon;
+        nodeBounds = metrics.bounds;
+      }
+
+      display.eventMode = "static";
+      display.cursor = "pointer";
+      display.hitArea = hitPolygon;
 
       const handle: BuildingHandle = {
         config: building,
-        outlinePoints: metrics.outlinePoints,
-        hitPolygon: metrics.hitPolygon,
+        outlinePoints,
+        hitPolygon,
       };
       this.buildingHandles.set(building.id, handle);
 
-      g.on("pointerover", () => {
+      display.on("pointerover", () => {
         if (this.hoveredId !== building.id) {
           this.hoveredId = building.id;
           this.redrawHighlight();
@@ -552,7 +920,7 @@ export class WorldRenderer {
         }
       });
 
-      g.on("pointerout", () => {
+      display.on("pointerout", () => {
         if (this.hoveredId === building.id) {
           this.hoveredId = null;
           this.redrawHighlight();
@@ -568,7 +936,7 @@ export class WorldRenderer {
           building.width,
           building.height,
         ),
-        node: { display: g, ...metrics.bounds },
+        node: { display, ...nodeBounds },
         buildingHandle: handle,
       });
     }
@@ -604,9 +972,52 @@ export class WorldRenderer {
     this.metrics.totalChunks = this.terrainChunks.length;
     this.metrics.totalEntities = this.entityNodes.length;
 
+    if (this.reducedMotion) {
+      this.resetAmbientAnimations();
+    }
+
     this.resetView(true);
     this.performCulling();
     this.emit("metrics", { ...this.metrics });
+  }
+
+  private updateAmbientAnimations(timeSec: number): void {
+    for (let i = 0; i < this.swayingNodes.length; i += 1) {
+      const sway = this.swayingNodes[i];
+      if (!sway.node.visible) continue;
+      sway.sprite.skew.x = Math.sin(timeSec * 1.4 + sway.phase) * sway.amplitude;
+    }
+
+    for (let i = 0; i < this.twinkleNodes.length; i += 1) {
+      const tw = this.twinkleNodes[i];
+      if (!tw.parentNode.visible) continue;
+      const wave = 0.5 + 0.5 * Math.sin(timeSec * tw.speed + tw.phase);
+      tw.sprite.alpha = tw.minAlpha + (tw.maxAlpha - tw.minAlpha) * wave;
+    }
+
+    for (let i = 0; i < this.smokeNodes.length; i += 1) {
+      const sm = this.smokeNodes[i];
+      if (!sm.parentNode.visible) continue;
+      const t = (timeSec * 0.34 + sm.phase) % 1;
+      sm.sprite.visible = true;
+      sm.sprite.x = sm.originX + Math.sin(t * Math.PI * 2 + sm.phase * 6) * 3.5 + t * 5;
+      sm.sprite.y = sm.originY - t * 24;
+      sm.sprite.scale.set(0.5 + t * 0.65);
+      sm.sprite.alpha = (1 - t) * 0.72;
+    }
+  }
+
+  private resetAmbientAnimations(): void {
+    for (let i = 0; i < this.swayingNodes.length; i += 1) {
+      this.swayingNodes[i].sprite.skew.x = 0;
+    }
+    for (let i = 0; i < this.twinkleNodes.length; i += 1) {
+      const tw = this.twinkleNodes[i];
+      tw.sprite.alpha = tw.steadyAlpha;
+    }
+    for (let i = 0; i < this.smokeNodes.length; i += 1) {
+      this.smokeNodes[i].sprite.visible = false;
+    }
   }
 
   private redrawHighlight(): void {
@@ -702,6 +1113,7 @@ export class WorldRenderer {
     this.app = null;
     this.viewport = null;
     this.host = null;
+    this.assets = null;
     this.listeners.select.clear();
     this.listeners.hover.clear();
     this.listeners.tileHover.clear();

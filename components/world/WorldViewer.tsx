@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState, type ChangeEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { UsernameForm } from "@/components/landing/UsernameForm";
+import { AmbientSoundController } from "@/lib/audio/ambient-sound";
 import type { RendererMetrics } from "@/lib/render/world-renderer";
 import {
   WorldApiResponseSchema,
@@ -95,6 +96,17 @@ export function WorldViewer() {
   const [metrics, setMetrics] = useState<RendererMetrics | null>(null);
   const [cursorInfo, setCursorInfo] = useState<DebugCursorInfo | null>(null);
   const [selectedBuilding, setSelectedBuilding] = useState<BuildingConfig | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const soundRef = useRef<AmbientSoundController | null>(null);
+
+  useEffect(() => {
+    const controller = new AmbientSoundController();
+    soundRef.current = controller;
+    return () => {
+      controller.destroy();
+      soundRef.current = null;
+    };
+  }, []);
 
   const loading = Boolean(requestKey) && fetchState.queryKey !== requestKey;
   const data = requestKey && fetchState.queryKey === requestKey ? fetchState.data : null;
@@ -210,13 +222,25 @@ export function WorldViewer() {
   const handleClosePanel = useCallback(() => setSelectedBuilding(null), []);
   const handleResetView = useCallback(() => setResetTrigger((prev) => prev + 1), []);
   const handleRetry = useCallback(() => setRetryNonce((prev) => prev + 1), []);
+  const handleToggleSound = useCallback(async () => {
+    const controller = soundRef.current;
+    if (!controller) return;
+    const next = await controller.setEnabled(!controller.isEnabled());
+    setSoundEnabled(next);
+  }, []);
+  const handleSelectBuilding = useCallback((building: BuildingConfig | null) => {
+    setSelectedBuilding(building);
+    if (building) {
+      soundRef.current?.playSelectCue();
+    }
+  }, []);
   const handlePickBuilding = useCallback(
     (event: ChangeEvent<HTMLSelectElement>) => {
       const id = event.target.value;
       const picked = data?.world.buildings.find((building) => building.id === id) ?? null;
-      setSelectedBuilding(picked);
+      handleSelectBuilding(picked);
     },
-    [data],
+    [data, handleSelectBuilding],
   );
 
   return (
@@ -325,6 +349,19 @@ export function WorldViewer() {
               })}
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => void handleToggleSound()}
+            aria-pressed={soundEnabled}
+            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
+              soundEnabled
+                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
+                : "border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
+            }`}
+          >
+            Sound: {soundEnabled ? "On" : "Off"}
+          </button>
 
           <button
             type="button"
@@ -443,7 +480,7 @@ export function WorldViewer() {
                 world={data.world}
                 selectedBuildingId={selectedBuilding?.id ?? null}
                 resetTrigger={resetTrigger}
-                onSelectBuilding={setSelectedBuilding}
+                onSelectBuilding={handleSelectBuilding}
                 onCursorTileChange={setCursorInfo}
                 onMetricsChange={setMetrics}
               />
@@ -451,7 +488,7 @@ export function WorldViewer() {
               <FlatDebugCanvas
                 world={data.world}
                 onCursorTileChange={setCursorInfo}
-                onSelectBuilding={setSelectedBuilding}
+                onSelectBuilding={handleSelectBuilding}
               />
             )}
 

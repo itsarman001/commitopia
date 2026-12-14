@@ -1,0 +1,1515 @@
+{
+  "frames": {
+    "win-small": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "wall-glass-tower-small": {
+      "frame": {
+        "x": 118,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-glass-tower-small": {
+      "frame": {
+        "x": 234,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-neon-studio-small": {
+      "frame": {
+        "x": 350,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-neon-studio-small": {
+      "frame": {
+        "x": 466,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-observatory-lab-small": {
+      "frame": {
+        "x": 582,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-observatory-lab-small": {
+      "frame": {
+        "x": 698,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-iron-foundry-small": {
+      "frame": {
+        "x": 814,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-iron-foundry-small": {
+      "frame": {
+        "x": 930,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-brick-workshop-small": {
+      "frame": {
+        "x": 1046,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-brick-workshop-small": {
+      "frame": {
+        "x": 1162,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-stone-keep-small": {
+      "frame": {
+        "x": 1278,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-stone-keep-small": {
+      "frame": {
+        "x": 1394,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-steel-monolith-small": {
+      "frame": {
+        "x": 1510,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-steel-monolith-small": {
+      "frame": {
+        "x": 1626,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-timber-lodge-small": {
+      "frame": {
+        "x": 1742,
+        "y": 2,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-timber-lodge-small": {
+      "frame": {
+        "x": 1858,
+        "y": 2,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-timber-spire-small": {
+      "frame": {
+        "x": 2,
+        "y": 96,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-timber-spire-small": {
+      "frame": {
+        "x": 118,
+        "y": 96,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-artisan-villa-small": {
+      "frame": {
+        "x": 234,
+        "y": 96,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-artisan-villa-small": {
+      "frame": {
+        "x": 350,
+        "y": 96,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-coastal-pavilion-small": {
+      "frame": {
+        "x": 466,
+        "y": 96,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-coastal-pavilion-small": {
+      "frame": {
+        "x": 582,
+        "y": 96,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "wall-cottage-small": {
+      "frame": {
+        "x": 698,
+        "y": 96,
+        "w": 114,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 72
+      }
+    },
+    "roof-cottage-small": {
+      "frame": {
+        "x": 814,
+        "y": 96,
+        "w": 114,
+        "h": 92
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 114,
+        "h": 92
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 92
+      }
+    },
+    "win-medium": {
+      "frame": {
+        "x": 930,
+        "y": 96,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "wall-glass-tower-medium": {
+      "frame": {
+        "x": 1102,
+        "y": 96,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-glass-tower-medium": {
+      "frame": {
+        "x": 1274,
+        "y": 96,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-neon-studio-medium": {
+      "frame": {
+        "x": 1446,
+        "y": 96,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-neon-studio-medium": {
+      "frame": {
+        "x": 1618,
+        "y": 96,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-observatory-lab-medium": {
+      "frame": {
+        "x": 1790,
+        "y": 96,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-observatory-lab-medium": {
+      "frame": {
+        "x": 2,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-iron-foundry-medium": {
+      "frame": {
+        "x": 174,
+        "y": 218,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-iron-foundry-medium": {
+      "frame": {
+        "x": 346,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-brick-workshop-medium": {
+      "frame": {
+        "x": 518,
+        "y": 218,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-brick-workshop-medium": {
+      "frame": {
+        "x": 690,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-stone-keep-medium": {
+      "frame": {
+        "x": 862,
+        "y": 218,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-stone-keep-medium": {
+      "frame": {
+        "x": 1034,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-steel-monolith-medium": {
+      "frame": {
+        "x": 1206,
+        "y": 218,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-steel-monolith-medium": {
+      "frame": {
+        "x": 1378,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-timber-lodge-medium": {
+      "frame": {
+        "x": 1550,
+        "y": 218,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-timber-lodge-medium": {
+      "frame": {
+        "x": 1722,
+        "y": 218,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-timber-spire-medium": {
+      "frame": {
+        "x": 2,
+        "y": 340,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-timber-spire-medium": {
+      "frame": {
+        "x": 174,
+        "y": 340,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-artisan-villa-medium": {
+      "frame": {
+        "x": 346,
+        "y": 340,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-artisan-villa-medium": {
+      "frame": {
+        "x": 518,
+        "y": 340,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-coastal-pavilion-medium": {
+      "frame": {
+        "x": 690,
+        "y": 340,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-coastal-pavilion-medium": {
+      "frame": {
+        "x": 862,
+        "y": 340,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "wall-cottage-medium": {
+      "frame": {
+        "x": 1034,
+        "y": 340,
+        "w": 170,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 100
+      }
+    },
+    "roof-cottage-medium": {
+      "frame": {
+        "x": 1206,
+        "y": 340,
+        "w": 170,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 170,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 170,
+        "h": 120
+      }
+    },
+    "win-large": {
+      "frame": {
+        "x": 1378,
+        "y": 340,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "wall-glass-tower-large": {
+      "frame": {
+        "x": 1604,
+        "y": 340,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-glass-tower-large": {
+      "frame": {
+        "x": 2,
+        "y": 470,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-neon-studio-large": {
+      "frame": {
+        "x": 228,
+        "y": 470,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-neon-studio-large": {
+      "frame": {
+        "x": 454,
+        "y": 470,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-observatory-lab-large": {
+      "frame": {
+        "x": 680,
+        "y": 470,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-observatory-lab-large": {
+      "frame": {
+        "x": 906,
+        "y": 470,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-iron-foundry-large": {
+      "frame": {
+        "x": 1132,
+        "y": 470,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-iron-foundry-large": {
+      "frame": {
+        "x": 1358,
+        "y": 470,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-brick-workshop-large": {
+      "frame": {
+        "x": 1584,
+        "y": 470,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-brick-workshop-large": {
+      "frame": {
+        "x": 1810,
+        "y": 470,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-stone-keep-large": {
+      "frame": {
+        "x": 2,
+        "y": 620,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-stone-keep-large": {
+      "frame": {
+        "x": 228,
+        "y": 620,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-steel-monolith-large": {
+      "frame": {
+        "x": 454,
+        "y": 620,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-steel-monolith-large": {
+      "frame": {
+        "x": 680,
+        "y": 620,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-timber-lodge-large": {
+      "frame": {
+        "x": 906,
+        "y": 620,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-timber-lodge-large": {
+      "frame": {
+        "x": 1132,
+        "y": 620,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-timber-spire-large": {
+      "frame": {
+        "x": 1358,
+        "y": 620,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-timber-spire-large": {
+      "frame": {
+        "x": 1584,
+        "y": 620,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-artisan-villa-large": {
+      "frame": {
+        "x": 1810,
+        "y": 620,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-artisan-villa-large": {
+      "frame": {
+        "x": 2,
+        "y": 770,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-coastal-pavilion-large": {
+      "frame": {
+        "x": 228,
+        "y": 770,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-coastal-pavilion-large": {
+      "frame": {
+        "x": 454,
+        "y": 770,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    },
+    "wall-cottage-large": {
+      "frame": {
+        "x": 680,
+        "y": 770,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      }
+    },
+    "roof-cottage-large": {
+      "frame": {
+        "x": 906,
+        "y": 770,
+        "w": 224,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 148
+      }
+    }
+  },
+  "meta": {
+    "app": "commitopia-asset-gen",
+    "version": "1.0",
+    "image": "buildings.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2036,
+      "h": 920
+    },
+    "scale": "1"
+  }
+}
