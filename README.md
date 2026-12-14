@@ -87,7 +87,9 @@ flowchart TD
 - [x] Interactive isometric rendering (pan and zoom)
 - [x] Click a building to view repository info
 - [x] Contribution statistics panel
-- [ ] Download the world as an image
+- [x] Download the world as a watermarked PNG
+- [x] Shareable `/world/[username]` links with dynamic OG previews
+- [x] Copy-link and native share buttons
 
 Out of scope for v1: user accounts, dashboards, saved profiles, social features.
 
@@ -132,8 +134,12 @@ Open [http://localhost:3000](http://localhost:3000) and enter any GitHub usernam
 commitopia/
 ├── app/
 │   ├── page.tsx                 # Landing page
+│   ├── opengraph-image.tsx      # Landing OG image
 │   ├── world/
-│   │   └── page.tsx             # World viewer
+│   │   ├── page.tsx             # World viewer (`?fixture=`, legacy `?username=`)
+│   │   └── [username]/
+│   │       ├── page.tsx         # Shareable world route
+│   │       └── opengraph-image.tsx  # Per-user dynamic OG image
 │   └── api/
 │       ├── github/
 │       │   └── route.ts         # Server-side GitHub data endpoint
@@ -158,7 +164,7 @@ commitopia/
 │   │   ├── vegetation.ts
 │   │   └── types.ts
 │   │
-│   └── render/                  # Isometric projection, shapes, WorldRenderer
+│   └── render/                  # Projection, snapshots/watermark, OG preview, WorldRenderer
 │
 └── public/
     └── assets/
@@ -190,7 +196,7 @@ commitopia/
 
 ## Roadmap
 
-See [docs/plan.md](./docs/plan.md) for the full phased build plan. Ideas after v1: time-window selection, shareable `/world/[username]` URLs with dynamic OG images, day/night cycle, seasonal themes, and animated weather.
+See [docs/plan.md](./docs/plan.md) for the full phased build plan. Ideas after v1: time-window selection, day/night cycle, seasonal themes, and animated weather.
 
 ---
 

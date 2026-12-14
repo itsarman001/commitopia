@@ -263,3 +263,18 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Packed atlases minimize HTTP requests and maximize PixiJS WebGL sprite batching; separate neutral walls and window sprites keep lit windows bright and crisp even on dark language colors (`Ruby`, `CSS`); procedural Web Audio adds zero external asset weight.
 - **Consequences:** All `iso-shapes.ts` vector drawing remains intact as a fallback if atlases fail to load; regenerating or refining pixel art only requires rerunning `node scripts/generate-assets.mjs`.
 - **Status:** accepted
+
+### D-020: Pixi stage extraction + 2D watermark compositor, canonical `/world/[username]`, and token-gated dynamic OG previews
+
+- **Date:** 2026-12-14
+- **Phase:** 7
+- **Context:** Phase 7 needed a reliable "Download as PNG", a branded export, a canonical share URL, dynamic social previews, and copy/native-share controls. The world viewer previously lived only at `/world?username=`, the extracted canvas is viewport-sized, and `next/og` renders in a separate Satori/Resvg runtime with no browser or PixiJS.
+- **Options considered:**
+  - Export with `canvas.toDataURL()` on the visible WebGL canvas vs. `renderer.extract.canvas({ target: stage, frame: screen })` from PixiJS v8
+  - Draw the watermark inside the Pixi scene vs. composite the extract with a plain 2D canvas `CanvasRenderingContext2D`
+  - Keep `?username=` as the share URL vs. add `/world/[username]` and preserve the query form for fixtures and backwards compatibility
+  - Generate the OG preview from a live Pixi render (impossible server-side) vs. project `WorldConfig` into SVG shapes that `ImageResponse` can draw
+- **Decision:** `WorldRenderer.exportSnapshotCanvas()` temporarily hides the hover highlight and extracts the stage at `min(devicePixelRatio, 2)` with a `#090f1d` clear color. `lib/render/snapshot.ts` then upscales narrow captures to 640px and appends a 68px branded footer (diamond, `Commitopia · @username`, canonical share path, contribution/repo/best-streak summary) before `downloadCanvasAsPng()` triggers the download with a sanitized `commitopia-<username>.png` filename. `/world/[username]` is the canonical route; `/world?username=` and `?fixture=` remain supported for dev fixtures and old links. `app/world/[username]/opengraph-image.tsx` calls the same generator when `GITHUB_TOKEN` is present (3.5s timeout), otherwise renders a fixed sample-island fallback; `buildOgBuildingPreviews()` projects buildings to normalized SVG shapes so the preview math is unit-testable.
+- **Why:** Pixi's extract API captures exactly what the user sees (viewport framing, camera state) without WebGL readback issues; the 2D compositor keeps branding outside the renderer and works even with `preserveDrawingBuffer: false`. Server-side SVG projection avoids running Pixi/WebGL in the OG runtime and keeps previews fast and deterministic.
+- **Consequences:** OG previews for arbitrary usernames require `GITHUB_TOKEN`; without it (or on timeout) the route still returns a valid branded image rather than failing. `metadataBase` now resolves from `NEXT_PUBLIC_SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then `http://localhost:3000`, so deployed OG URLs are absolute when the environment is configured. PNG export is isometric-only because the flat canvas is a debug view.
+- **Status:** accepted

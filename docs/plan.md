@@ -126,11 +126,13 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 ## Phase 7: Share and download
 
-- [ ] "Download as PNG" using the Pixi renderer's extract/snapshot API
-- [ ] Add a branded watermark/footer to exported images
-- [ ] Shareable route `/world/[username]`
-- [ ] Dynamic OG images via `next/og` so shared links show a preview
-- [ ] Copy-link and share buttons
+- [x] "Download as PNG" using the Pixi renderer's extract/snapshot API
+- [x] Add a branded watermark/footer to exported images
+- [x] Shareable route `/world/[username]`
+- [x] Dynamic OG images via `next/og` so shared links show a preview
+- [x] Copy-link and share buttons
+
+> PNG export uses `renderer.extract.canvas()` on the live stage, then composites a 2D watermark footer with the username, contribution summary, and canonical share path (`D-020`). `/world/[username]` is now canonical while `?username=` remains supported; the unauthenticated dynamic OG route falls back to a deterministic placeholder island when no `GITHUB_TOKEN` is configured or the GitHub fetch exceeds 3.5s.
 
 ---
 
