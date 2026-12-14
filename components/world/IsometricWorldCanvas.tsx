@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import { WorldRenderer, type RendererMetrics } from "@/lib/render/world-renderer";
 import type { BuildingConfig, WorldConfig } from "@/lib/world-engine/types";
 import type { DebugCursorInfo } from "./DebugOverlay";
 
+export interface IsometricWorldCanvasHandle {
+  exportSnapshot: () => HTMLCanvasElement | null;
+}
+
 interface IsometricWorldCanvasProps {
+  ref?: Ref<IsometricWorldCanvasHandle>;
   world: WorldConfig;
   selectedBuildingId: string | null;
   resetTrigger: number;
@@ -19,6 +24,7 @@ interface IsometricWorldCanvasProps {
  * Loaded via `next/dynamic(..., { ssr: false })` and safe under React StrictMode double-mounts.
  */
 export default function IsometricWorldCanvas({
+  ref,
   world,
   selectedBuildingId,
   resetTrigger,
@@ -33,6 +39,14 @@ export default function IsometricWorldCanvas({
     onCursorTileChange,
     onMetricsChange,
   });
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      exportSnapshot: () => rendererRef.current?.exportSnapshotCanvas() ?? null,
+    }),
+    [],
+  );
 
   useEffect(() => {
     callbacksRef.current = {

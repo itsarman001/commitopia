@@ -6,6 +6,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { UsernameForm } from "@/components/landing/UsernameForm";
 import { AmbientSoundController } from "@/lib/audio/ambient-sound";
+import {
+  buildSnapshotFilename,
+  composeWatermarkedSnapshot,
+  downloadCanvasAsPng,
+} from "@/lib/render/snapshot";
 import type { RendererMetrics } from "@/lib/render/world-renderer";
 import {
   WorldApiResponseSchema,
@@ -13,6 +18,7 @@ import {
   type WorldApiResponse,
 } from "@/lib/world-engine/types";
 import { DebugOverlay, type DebugCursorInfo } from "./DebugOverlay";
+import type { IsometricWorldCanvasHandle } from "./IsometricWorldCanvas";
 import { RepoSidePanel } from "./RepoSidePanel";
 import { StatsPanel } from "./StatsPanel";
 
@@ -67,13 +73,43 @@ interface FetchState {
   error: ApiErrorState | null;
 }
 
+interface WorldViewerProps {
+  routeUsername?: string;
+}
+
 const IS_DEV = process.env.NODE_ENV !== "production";
 
-/** Interactive world viewer shell reading `?username=` (and `?fixture=` in development). */
-export function WorldViewer() {
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
+    }
+  }
+
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Interactive world viewer shell reading `/world/[username]` or `?username=` (and `?fixture=` in development). */
+export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const username = searchParams.get("username")?.trim() ?? "";
+  const username = routeUsername?.trim() || searchParams.get("username")?.trim() || "";
   const fixture = IS_DEV ? (searchParams.get("fixture")?.trim().toLowerCase() ?? "") : "";
 
   const activeQuery = fixture
@@ -97,6 +133,10 @@ export function WorldViewer() {
   const [cursorInfo, setCursorInfo] = useState<DebugCursorInfo | null>(null);
   const [selectedBuilding, setSelectedBuilding] = useState<BuildingConfig | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [downloadStatus, setDownloadStatus] = useState<"idle" | "saving" | "saved">("idle");
+
+  const canvasRef = useRef<IsometricWorldCanvasHandle | null>(null);
   const soundRef = useRef<AmbientSoundController | null>(null);
 
   useEffect(() => {
@@ -243,6 +283,61 @@ export function WorldViewer() {
     [data, handleSelectBuilding],
   );
 
+  const getSharePath = useCallback(() => {
+    if (!data) return "/world";
+    if (data.stats.isFixture && fixture) {
+      return `/world?fixture=${encodeURIComponent(fixture)}`;
+    }
+    return `/world/${encodeURIComponent(data.stats.username)}`;
+  }, [data, fixture]);
+
+  const handleDownloadPng = useCallback(async () => {
+    if (!data || viewMode !== "iso" || downloadStatus === "saving") return;
+    const source = canvasRef.current?.exportSnapshot();
+    if (!source) return;
+
+    setDownloadStatus("saving");
+    try {
+      const sharePath = getSharePath();
+      const watermarked = composeWatermarkedSnapshot(
+        source,
+        data.stats,
+        `${window.location.host}${sharePath}`,
+      );
+      await downloadCanvasAsPng(watermarked, buildSnapshotFilename(data.stats.username));
+      setDownloadStatus("saved");
+      setTimeout(() => setDownloadStatus("idle"), 2000);
+    } catch {
+      setDownloadStatus("idle");
+    }
+  }, [data, downloadStatus, getSharePath, viewMode]);
+
+  const handleCopyLink = useCallback(async () => {
+    const url = `${window.location.origin}${getSharePath()}`;
+    const ok = await copyTextToClipboard(url);
+    setCopyStatus(ok ? "copied" : "failed");
+    setTimeout(() => setCopyStatus("idle"), 2000);
+  }, [getSharePath]);
+
+  const handleShare = useCallback(async () => {
+    if (!data) return;
+    const url = `${window.location.origin}${getSharePath()}`;
+    const title = `@${data.stats.username}'s Commitopia World`;
+    const text = `Explore @${data.stats.username}'s isometric GitHub world on Commitopia!`;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
+    }
+
+    const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    window.open(intentUrl, "_blank", "noopener,noreferrer");
+  }, [data, getSharePath]);
+
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
       <header className="z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 bg-slate-950/90 px-3 py-2.5 backdrop-blur-md sm:px-4">
@@ -327,8 +422,47 @@ export function WorldViewer() {
             </label>
           )}
 
+          {data && (
+            <>
+              {viewMode === "iso" && (
+                <button
+                  type="button"
+                  onClick={() => void handleDownloadPng()}
+                  disabled={downloadStatus === "saving"}
+                  className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-60"
+                >
+                  {downloadStatus === "saving"
+                    ? "Exporting…"
+                    : downloadStatus === "saved"
+                      ? "Saved PNG!"
+                      : "Download PNG"}
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => void handleCopyLink()}
+                className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              >
+                {copyStatus === "copied"
+                  ? "Copied!"
+                  : copyStatus === "failed"
+                    ? "Copy failed"
+                    : "Copy link"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleShare()}
+                className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              >
+                Share
+              </button>
+            </>
+          )}
+
           {IS_DEV && (
-            <div className="hidden items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1 lg:flex">
+            <div className="hidden items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1 xl:flex">
               <span className="px-1.5 text-[11px] text-slate-400">Fixtures:</span>
               {(["empty", "typical", "huge"] as const).map((name) => {
                 const active = fixture === name;
@@ -372,6 +506,11 @@ export function WorldViewer() {
             Debug (D): {debugOpen ? "On" : "Off"}
           </button>
         </div>
+
+        <span role="status" aria-live="polite" className="sr-only">
+          {copyStatus === "copied" ? "Share link copied to clipboard." : ""}
+          {downloadStatus === "saved" ? "World PNG exported." : ""}
+        </span>
       </header>
 
       <main className="relative flex-1 overflow-hidden">
@@ -476,6 +615,7 @@ export function WorldViewer() {
           <>
             {viewMode === "iso" ? (
               <IsometricWorldCanvas
+                ref={canvasRef}
                 key={data.world.metadata.seed}
                 world={data.world}
                 selectedBuildingId={selectedBuilding?.id ?? null}

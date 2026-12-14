@@ -432,6 +432,26 @@ export class WorldRenderer {
     return { ...this.metrics };
   }
 
+  /** Capture the current framed world view using PixiJS v8's extract API. */
+  exportSnapshotCanvas(): HTMLCanvasElement | null {
+    if (this.destroyed || !this.app || !this.viewport) return null;
+
+    const prevHighlightVisible = this.highlightGraphics.visible;
+    this.highlightGraphics.visible = false;
+    try {
+      const extracted = this.app.renderer.extract.canvas({
+        target: this.app.stage,
+        frame: this.app.screen,
+        clearColor: "#090f1d",
+        resolution: Math.min(window.devicePixelRatio || 1, 2),
+        antialias: false,
+      });
+      return extracted instanceof HTMLCanvasElement ? extracted : null;
+    } finally {
+      this.highlightGraphics.visible = prevHighlightVisible;
+    }
+  }
+
   private clearScene(): void {
     for (const chunk of this.terrainChunks) {
       chunk.display.cacheAsTexture(false);
