@@ -235,3 +235,17 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Keeps React updated only at interaction boundaries, gives keyboard and screen-reader users a complete selection path, and avoids hijacking keys while someone is typing or navigating form controls.
 - **Consequences:** Hover highlighting remains pointer-oriented, but selection is available by click, by the repo picker, and by the panel's close control; stats and debug overlays are read-only regions.
 - **Status:** accepted
+
+### D-018: Static `/world` shell under `cacheComponents`, `normalizeUsernameInput`, and `<main>`-relative overlays
+
+- **Date:** 2026-12-14
+- **Phase:** 5
+- **Context:** Phase 5 added the landing page (`app/page.tsx`), reusable `UsernameForm`, `/world` metadata, friendly error/empty states, and mobile responsiveness. `next.config.ts` has `cacheComponents: true`, and mobile viewports wrap the `/world` header onto multiple lines.
+- **Options considered:**
+  - Use dynamic `generateMetadata({ searchParams })` on `/world` vs. keeping static metadata and updating `document.title` inside `WorldViewer`
+  - Strip `@` / `github.com/` prefixes inside `UsernameQuerySchema` vs. a dedicated UI helper `normalizeUsernameInput`
+  - Keep `fixed top-16` overlays vs. `absolute` overlays scoped inside `<main>` with responsive panel collapsing
+- **Decision:** Keep `app/world/page.tsx` statically prerenderable (`metadata` + `<Suspense>`) and update `document.title` in `WorldViewer` once loaded; add `normalizeUsernameInput` in `lib/github/validation.ts` for form inputs while keeping `UsernameQuerySchema` strict for API routes; position `StatsPanel`, `RepoSidePanel`, and `DebugOverlay` `absolute` inside `<main>` with a collapsible `StatsPanel` toggle and `hideOnMobile` when `RepoSidePanel` is open.
+- **Why:** Avoids uncached `searchParams` blocking static prerendering under `cacheComponents: true`, accepts pasted profile URLs or `@handle` cleanly without loosening API validation, and prevents overlays from overlapping a wrapped mobile header or each other on narrow viewports.
+- **Consequences:** Both `/` and `/world` build as static shells; mobile users can collapse/expand stats or inspect repos without header overlap or horizontal overflow.
+- **Status:** accepted

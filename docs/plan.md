@@ -105,12 +105,12 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 ## Phase 5: UI and stats
 
-- [ ] Landing page: tagline, username input, example usernames, loading state
-- [ ] World page: `/world?username=...` (later `/world/[username]`)
-- [ ] Repo info panel: name, description, language, stars, forks, last pushed, link to GitHub
-- [ ] Stats panel: total contributions, active days, longest streak, top languages
-- [ ] Friendly states: user not found, rate limited, no contributions, private data note
-- [ ] Responsive layout and keyboard accessibility for the input and panels
+- [x] Landing page: tagline, username input, example usernames, loading state
+- [x] World page: `/world?username=...` (later `/world/[username]`)
+- [x] Repo info panel: name, description, language, stars, forks, last pushed, link to GitHub
+- [x] Stats panel: total contributions, active days, longest streak, top languages
+- [x] Friendly states: user not found, rate limited, no contributions, private data note
+- [x] Responsive layout and keyboard accessibility for the input and panels
 
 ---
 

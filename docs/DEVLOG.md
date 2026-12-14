@@ -73,3 +73,17 @@
   - Headless SwiftShader initially measured ~2 fps; relaunched Chrome with hardware ANGLE. This environment still caps `requestAnimationFrame` well below 60 (a blank Pixi stage idles around 28 fps and a raw WebGL clear around 50 fps), so absolute FPS is environment-limited: huge fixture measured ~25 fps idle, ~23 fps while dragging, and ~24 fps while zooming; typical fixture ~30 fps. Culling metrics and the absence of console errors were used as the meaningful renderer checks.
 - **Tests added:** `tests/iso-projection.test.ts` (6 tests for tile projection, inverse projection, depth ordering, bounds/shading, camera fit clamping, and padded culling).
 - **What's next:** Phase 5 — landing page, `/world?username=...` polish, responsive layout, and friendly empty/error states.
+
+## 2026-12-14 — Phase 5: Landing Page, Responsive World UI & Friendly States
+
+- **What was done:**
+  - Updated `app/layout.tsx` metadata (`title` template and Commitopia description) and `app/globals.css` dark theme variables + Geist Sans/Mono font styling.
+  - Added `normalizeUsernameInput` in `lib/github/validation.ts` (handles whitespace, leading `@`, and `github.com/` profile URL prefixes) with unit tests in `tests/github-layer.test.ts`.
+  - Built `components/landing/UsernameForm.tsx` (hero & compact variants, client-side Zod validation, inline `role="alert"` error feedback, example username chips, `useTransition` loading state, keyboard accessibility) and replaced the boilerplate `app/page.tsx` with the Commitopia landing page (tagline, username form, example usernames, mapping cards, dev fixture links in non-production, and private contributions note).
+  - Updated `app/world/page.tsx` with static metadata and enhanced `components/world/WorldViewer.tsx`, `StatsPanel.tsx`, `RepoSidePanel.tsx`, and `DebugOverlay.tsx`: added header compact username switcher, dynamic `document.title`, friendly recovery actions (`UsernameForm` on 400/404, `Try again` retry on 429/502, `Back to home`), explicit zero-contribution and private-data notes, collapsible `StatsPanel`, and `<main>`-scoped responsive positioning to prevent mobile overlap.
+  - Logged `D-018` in `docs/DECISIONS.md`, ticked Phase 5 in `docs/plan.md`, and checked off the landing page item in `README.md`.
+- **Files created/changed:** `components/landing/UsernameForm.tsx`, `app/{page,layout,globals.css,world/page}.tsx`, `components/world/{WorldViewer,StatsPanel,RepoSidePanel,DebugOverlay}.tsx`, `lib/github/validation.ts`, `tests/github-layer.test.ts`, `README.md`, `docs/{DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (32 passed), `pnpm build`, plus headless Chrome CDP verification covering landing validation, `/world?fixture=typical` & `empty`, repo panel Escape close, stats collapse, 375x667 mobile layout (`noOverlap: true`, `overflowX: false`), and `/world?username=-bad` 400 recovery.
+- **Problems hit & fixed:** Initial headless test script checked enumerable `Object.keys` for React 19 fiber attachment (React 19 stores `__reactFiber$` as non-enumerable); switched check to `Object.getOwnPropertyNames`. Also cleaned up `fixed top-16` overlays into `<main>`-relative `absolute` positioning so wrapped mobile headers never overlap `StatsPanel`.
+- **Tests added:** `normalizeUsernameInput` unit tests in `tests/github-layer.test.ts` (16 total in file, 32 across suite).
+- **What's next:** Phase 6 — art and polish (assets in `public/assets/`, per-language building tinting, ambient animation, optional sound toggle).
