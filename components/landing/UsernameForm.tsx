@@ -13,7 +13,7 @@ interface UsernameFormProps {
   onNavigateStart?: (username: string) => void;
 }
 
-/** Accessible GitHub username form with normalization, Zod validation, example chips, and loading state. */
+/** Accessible GitHub username form with normalization, Zod validation, example usernames, and loading state. */
 export function UsernameForm({
   initialUsername = "",
   variant = "hero",
@@ -68,14 +68,7 @@ export function UsernameForm({
   return (
     <div className={isHero ? "w-full max-w-xl" : "w-full sm:w-auto"}>
       <form onSubmit={handleSubmit} noValidate className="w-full">
-        <label
-          htmlFor={inputId}
-          className={
-            isHero
-              ? "mb-2 block text-left text-xs font-medium tracking-wide text-slate-300 uppercase"
-              : "sr-only"
-          }
-        >
+        <label htmlFor={inputId} className="sr-only">
           GitHub username
         </label>
 
@@ -89,8 +82,8 @@ export function UsernameForm({
           <div className="relative flex-1">
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute top-1/2 -translate-y-1/2 font-mono text-slate-500 ${
-                isHero ? "left-3.5 text-sm" : "left-2.5 text-xs"
+              className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted ${
+                isHero ? "left-4 text-sm" : "left-3 text-xs"
               }`}
             >
               @
@@ -114,11 +107,11 @@ export function UsernameForm({
               aria-describedby={describedBy || undefined}
               className={
                 isHero
-                  ? `w-full rounded-xl border bg-slate-900/90 py-3 pr-4 pl-8 font-mono text-sm text-slate-100 placeholder:font-sans placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
-                      error ? "border-rose-500/80" : "border-slate-700/90 hover:border-slate-600"
+                  ? `w-full rounded-full border bg-paper-raised py-3 pr-5 pl-9 text-sm text-ink placeholder:text-muted focus-visible:border-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss/40 ${
+                      error ? "border-danger" : "border-line hover:border-line-strong"
                     }`
-                  : `w-36 rounded-lg border bg-slate-900 py-1 pr-2.5 pl-6 font-mono text-xs text-slate-100 placeholder:font-sans placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:w-44 ${
-                      error ? "border-rose-500/80" : "border-slate-700 hover:border-slate-600"
+                  : `w-36 rounded-full border bg-paper-raised py-1 pr-3 pl-6 text-xs text-ink placeholder:text-muted focus-visible:border-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss/40 sm:w-44 ${
+                      error ? "border-danger" : "border-line hover:border-line-strong"
                     }`
               }
             />
@@ -130,20 +123,20 @@ export function UsernameForm({
             aria-busy={isLoading}
             className={
               isHero
-                ? "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-wait disabled:opacity-75"
-                : "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-wait disabled:opacity-75"
+                ? "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition hover:bg-moss-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss disabled:cursor-wait disabled:opacity-70"
+                : "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-paper transition hover:bg-moss-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss disabled:cursor-wait disabled:opacity-70"
             }
           >
             {isLoading && (
               <span
                 aria-hidden="true"
-                className={`animate-spin rounded-full border-2 border-slate-950 border-t-transparent motion-reduce:animate-none ${
+                className={`animate-spin rounded-full border-2 border-paper border-t-transparent motion-reduce:animate-none ${
                   isHero ? "h-4 w-4" : "h-3 w-3"
                 }`}
               />
             )}
             <span>
-              {isLoading ? (isHero ? "Building world…" : "Go…") : isHero ? "Explore world" : "Go"}
+              {isLoading ? (isHero ? "Building world…" : "Go…") : isHero ? "Build world" : "Go"}
             </span>
           </button>
         </div>
@@ -154,8 +147,8 @@ export function UsernameForm({
             role="alert"
             className={
               isHero
-                ? "mt-2 text-left text-xs text-rose-300"
-                : "mt-1 text-left text-[11px] text-rose-300"
+                ? "mt-2 text-left text-xs text-danger"
+                : "mt-1 text-left text-[11px] text-danger"
             }
           >
             {error}
@@ -163,8 +156,8 @@ export function UsernameForm({
         )}
 
         {isHero && (
-          <p id={hintId} className="mt-2 text-left text-xs text-slate-400">
-            1–39 characters · letters, numbers, or single hyphens.
+          <p id={hintId} className="mt-2.5 text-left text-xs text-muted">
+            Letters, numbers, and single hyphens. Up to 39 characters.
           </p>
         )}
       </form>
@@ -179,27 +172,25 @@ export function UsernameForm({
         <div
           role="group"
           aria-label="Example GitHub usernames"
-          className="mt-4 flex flex-wrap items-center gap-2 text-xs"
+          className="mt-4 flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-left text-xs text-muted"
         >
-          <span className="text-slate-400">Try an example:</span>
-          {EXAMPLE_USERNAMES.map((example) => {
+          <span>Try</span>
+          {EXAMPLE_USERNAMES.map((example, index) => {
             const active = isLoading && pendingTarget === example;
+            const isLast = index === EXAMPLE_USERNAMES.length - 1;
+            const isPenultimate = index === EXAMPLE_USERNAMES.length - 2;
             return (
-              <button
-                key={example}
-                type="button"
-                disabled={isLoading}
-                onClick={() => handleExampleClick(example)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-200 transition hover:border-emerald-500/50 hover:bg-slate-800 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:cursor-wait disabled:opacity-60"
-              >
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="h-2.5 w-2.5 animate-spin rounded-full border border-emerald-300 border-t-transparent motion-reduce:animate-none"
-                  />
-                )}
-                @{example}
-              </button>
+              <span key={example} className="inline-flex items-baseline">
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => handleExampleClick(example)}
+                  className="rounded-sm p-0 underline decoration-line-strong underline-offset-4 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss disabled:cursor-wait disabled:opacity-60"
+                >
+                  {active ? `@${example}…` : `@${example}`}
+                </button>
+                <span aria-hidden="true">{isLast ? "" : isPenultimate ? " or" : ","}</span>
+              </span>
             );
           })}
         </div>

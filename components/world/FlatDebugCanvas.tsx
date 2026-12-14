@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Application, Container, Graphics, type FederatedPointerEvent } from "pixi.js";
 import type { BuildingConfig, TileConfig, WorldConfig } from "@/lib/world-engine/types";
+import { WORLD_PAPER } from "@/lib/render/theme";
 import type { DebugCursorInfo } from "./DebugOverlay";
 
 interface FlatDebugCanvasProps {
@@ -18,14 +19,14 @@ function hexToNumber(hex: string): number {
 function getTileColor(tile: TileConfig): number {
   switch (tile.terrain) {
     case "water":
-      return tile.variant % 2 === 0 ? 0x1e40af : 0x1d4ed8;
+      return tile.variant % 2 === 0 ? 0x6b9ab0 : 0x75a3b9;
     case "hill":
-      return tile.elevation >= 2 ? 0x858d54 : 0x6b7644;
+      return tile.elevation >= 2 ? 0x8e9f76 : 0x83946b;
     case "path":
-      return tile.variant % 2 === 0 ? 0xc2a878 : 0xb59867;
+      return tile.variant % 2 === 0 ? 0xcbb28b : 0xbfa67e;
     case "grass":
     default: {
-      const greens = [0x2f7d4d, 0x2b7447, 0x348753, 0x286b41];
+      const greens = [0x6f9463, 0x668a5a, 0x789d6c, 0x5e8053];
       return greens[tile.variant % greens.length];
     }
   }
@@ -261,7 +262,7 @@ export default function FlatDebugCanvas({
     void (async () => {
       await app.init({
         resizeTo: host,
-        background: "#0b1220",
+        background: WORLD_PAPER,
         antialias: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
         autoDensity: true,

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { UsernameForm } from "@/components/landing/UsernameForm";
 
@@ -5,155 +6,157 @@ const IS_DEV = process.env.NODE_ENV !== "production";
 
 const WORLD_MAPPINGS = [
   {
-    title: "Repositories → Buildings",
-    detail: "Your top public repos become houses and towers sized by disk usage and activity.",
-    accent: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    badge: "Repos",
-  },
-  {
-    title: "Languages → Architecture",
-    detail: "TypeScript, Python, Rust, Go, and more shape each building's palette and style.",
-    accent: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-    badge: "Styles",
-  },
-  {
-    title: "Streaks → Forests & Flora",
+    title: "Repositories become buildings",
     detail:
-      "Longer contribution streaks grow denser trees; active days bloom flowers across the land.",
-    accent: "border-lime-500/30 bg-lime-500/10 text-lime-300",
-    badge: "Nature",
+      "Each public repo raises a building. Activity, stars, and disk usage set its size; recent pushes light the windows.",
   },
   {
-    title: "Stars & Forks → Landmarks",
-    detail: "Star milestones unlock monuments and citadels; forks gather plazas and guild halls.",
-    accent: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    badge: "Milestones",
+    title: "Languages become architecture",
+    detail:
+      "The primary language chooses the style and palette, from TypeScript glass towers to Rust foundries and Python observatories.",
+  },
+  {
+    title: "Streaks become forests",
+    detail:
+      "Long contribution streaks grow taller, denser trees. Active days scatter flowers, bushes, and grass across the land.",
+  },
+  {
+    title: "Stars and forks become landmarks",
+    detail:
+      "Star milestones raise fountains, observatories, and citadels. Forks gather plazas, markets, and guild halls.",
   },
 ] as const;
 
-/** Commitopia landing page with username input, example worlds, and mapping overview. */
+/** Commitopia landing page: an editorial cover for the generated world. */
 export default function Home() {
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-slate-950 text-slate-100">
-      {/* Subtle atmospheric isometric glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(56,189,248,0.1),transparent_50%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,rgba(148,163,184,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.15)_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-
-      <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
+    <div className="min-h-dvh bg-paper text-ink">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10 sm:py-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
+          className="inline-flex items-baseline gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-400/40 bg-emerald-500/15 text-sm text-emerald-300"
-          >
-            ◆
+          <span className="font-serif text-2xl tracking-tight text-ink sm:text-[1.7rem]">
+            Commitopia
           </span>
-          <span>Commitopia</span>
+          <span className="hidden text-xs text-muted italic sm:inline">
+            a world from your commits
+          </span>
         </Link>
 
-        <div className="flex items-center gap-3 text-xs text-slate-400">
-          <span className="hidden rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 sm:inline-block">
-            Stateless · No login
-          </span>
+        <nav className="flex items-center gap-5 text-sm text-ink-soft sm:gap-7">
+          <a
+            href="#how-it-works"
+            className="rounded-sm transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
+          >
+            How it works
+          </a>
           <a
             href="https://github.com/itsarman001/commitopia"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-1.5 text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+            className="rounded-sm transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
           >
-            GitHub ↗
+            GitHub
           </a>
-        </div>
+        </nav>
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-5 py-10 sm:px-8 sm:py-14">
-        <section className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
-            Deterministic Isometric GitHub Worlds
-          </p>
-
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      <main>
+        <section className="mx-auto flex w-full max-w-4xl flex-col items-center px-6 pt-6 text-center sm:pt-8">
+          <h1 className="max-w-2xl font-serif text-4xl leading-[1.08] tracking-[-0.02em] text-balance text-ink sm:text-[3.5rem]">
             Your code builds your world.
           </h1>
-
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Enter any public GitHub username to generate an interactive isometric town—same
-            developer, same world, every time.
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-pretty text-ink-soft">
+            Enter a public GitHub username and watch a year of commits become an island you can
+            explore, download, and share.
           </p>
 
-          <div className="mt-8 rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 shadow-2xl backdrop-blur-md sm:p-6">
+          <div className="mt-6 flex w-full justify-center">
             <UsernameForm variant="hero" showExamples />
+          </div>
 
-            {IS_DEV && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3 text-xs text-slate-400">
-                <span>Dev fixtures:</span>
-                {(["empty", "typical", "huge"] as const).map((fixture) => (
-                  <Link
-                    key={fixture}
-                    href={`/world?fixture=${fixture}`}
-                    className="rounded-md border border-slate-800 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] text-slate-300 transition hover:border-slate-700 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-                  >
-                    {fixture}
-                  </Link>
-                ))}
-              </div>
-            )}
+          {IS_DEV && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted">
+              <span>Preview with sample data:</span>
+              {(["empty", "typical", "huge"] as const).map((fixture) => (
+                <Link
+                  key={fixture}
+                  href={`/world?fixture=${fixture}`}
+                  className="rounded-sm underline decoration-line-strong underline-offset-4 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
+                >
+                  {fixture}
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
 
-            <p className="mt-4 text-xs leading-relaxed text-slate-400">
-              Uses public GitHub profile data only. Private contributions appear only if{" "}
-              <span className="text-slate-300">Include private contributions on my profile</span> is
-              enabled in your GitHub settings.
-            </p>
+        <section
+          aria-label="Sample Commitopia world"
+          className="mx-auto w-full max-w-5xl px-4 pt-6 sm:px-8 sm:pt-8"
+        >
+          <div className="relative mx-auto aspect-[1600/835] w-full">
+            <Image
+              src="/sample-world-island.png"
+              alt="A sample isometric Commitopia island with buildings, paths, trees, and water on a paper background."
+              fill
+              priority
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="object-contain"
+            />
+          </div>
+          <div className="mt-4 text-center">
+            <p className="font-serif text-xl text-ink">@octocat</p>
+            <p className="mt-1 text-sm text-muted">640 contributions this year</p>
           </div>
         </section>
 
-        <section aria-labelledby="mapping-heading" className="mt-12 sm:mt-14">
+        <section
+          id="how-it-works"
+          aria-labelledby="how-it-works-heading"
+          className="mx-auto w-full max-w-4xl px-6 pt-24 pb-20 sm:px-10 sm:pt-32"
+        >
           <h2
-            id="mapping-heading"
-            className="text-xs font-semibold tracking-wider text-slate-400 uppercase"
+            id="how-it-works-heading"
+            className="max-w-xl font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl"
           >
-            How your GitHub shapes the island
+            How a profile becomes a place
           </h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
+            Every world is generated from public GitHub data. Nothing is stored, and the same
+            profile always produces the same island.
+          </p>
+
+          <dl className="mt-10 border-t border-line">
             {WORLD_MAPPINGS.map((item) => (
-              <article
+              <div
                 key={item.title}
-                className="rounded-2xl border border-slate-800/80 bg-slate-900/55 p-4 backdrop-blur-sm"
+                className="grid gap-1 border-b border-line py-6 sm:grid-cols-[16rem_1fr] sm:gap-8"
               >
-                <span
-                  className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium ${item.accent}`}
-                >
-                  {item.badge}
-                </span>
-                <h3 className="mt-2.5 text-sm font-semibold text-white">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{item.detail}</p>
-              </article>
+                <dt className="font-serif text-lg text-ink">{item.title}</dt>
+                <dd className="max-w-xl text-sm leading-relaxed text-ink-soft">{item.detail}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
       </main>
 
-      <footer className="relative z-10 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 border-t border-slate-900 px-5 py-4 text-xs text-slate-500 sm:px-8">
-        <span>No database · No accounts · Deterministic seed per profile</span>
-        <span>
-          Inspired by{" "}
-          <a
-            href="https://gg.sumukh.art/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-400 underline decoration-slate-700 underline-offset-2 hover:text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-          >
-            Git Garden
-          </a>
-        </span>
+      <footer className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-3 px-6 py-7 text-xs text-muted sm:px-10">
+          <span>No accounts. No database. Public GitHub data only.</span>
+          <span>
+            Inspired by{" "}
+            <a
+              href="https://gg.sumukh.art/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm underline decoration-line-strong underline-offset-4 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
+            >
+              Git Garden
+            </a>
+          </span>
+        </div>
       </footer>
     </div>
   );

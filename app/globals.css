@@ -1,19 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #f1f5f9;
+  --paper: #f6f3ea;
+  --paper-raised: #fbf9f2;
+  --ink: #20261f;
+  --ink-soft: #454c43;
+  --muted: #6f756a;
+  --line: #ddd6c6;
+  --line-strong: #c8bfa9;
+  --moss: #4f6b4a;
+  --moss-dark: #3b5338;
+  --clay: #a9744f;
+  --water: #7fa8b8;
+  --bloom: #d8a84e;
+  --danger: #a34f45;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-moss: var(--moss);
+  --color-moss-dark: var(--moss-dark);
+  --color-clay: var(--clay);
+  --color-water: var(--water);
+  --color-bloom: var(--bloom);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-karla);
+  --font-serif: var(--font-young-serif);
+  --font-mono: var(--font-karla);
+}
+
+html {
+  background: var(--paper);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(79, 107, 74, 0.22);
+}
+
+.font-serif {
+  font-family: var(--font-young-serif), Georgia, "Times New Roman", serif;
 }

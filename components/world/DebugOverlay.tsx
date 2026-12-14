@@ -41,96 +41,96 @@ export function DebugOverlay({ world, cursor, metrics, viewMode }: DebugOverlayP
   return (
     <aside
       aria-label="World debug overlay"
-      className="pointer-events-none absolute bottom-3 left-3 z-30 max-h-[calc(100%-1.5rem)] w-72 max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 font-mono text-xs text-slate-200 shadow-2xl backdrop-blur-md"
+      className="pointer-events-none absolute bottom-4 left-4 z-30 max-h-[calc(100%-2rem)] w-72 max-w-[calc(100%-2rem)] overflow-y-auto rounded-lg border border-line bg-paper-raised/95 p-4 text-[11px] text-ink shadow-[0_14px_34px_-24px_rgba(32,38,31,0.45)] backdrop-blur-sm"
     >
-      <div className="mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
-        <span className="font-semibold text-emerald-400">DEBUG ({viewMode})</span>
-        <span className="text-[11px] text-slate-400">Press D to toggle</span>
+      <div className="mb-2.5 flex items-center justify-between border-b border-line pb-2">
+        <span className="font-semibold text-ink">
+          Debug ({viewMode === "iso" ? "island" : "flat"})
+        </span>
+        <span className="text-muted">Press D to toggle</span>
       </div>
 
-      <dl className="space-y-1 text-[11px]">
+      <dl className="space-y-1">
         <div className="flex justify-between gap-2">
-          <dt className="text-slate-400">Seed</dt>
-          <dd className="truncate text-right text-slate-100" title={world.metadata.seed}>
+          <dt className="text-muted">Seed</dt>
+          <dd className="truncate text-right text-ink-soft" title={world.metadata.seed}>
             {world.metadata.seed}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-slate-400">Generator</dt>
-          <dd className="text-slate-100">v{world.metadata.generatorVersion}</dd>
+          <dt className="text-muted">Generator</dt>
+          <dd className="text-ink-soft">v{world.metadata.generatorVersion}</dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-slate-400">World Size</dt>
-          <dd className="text-slate-100">
+          <dt className="text-muted">World size</dt>
+          <dd className="text-ink-soft">
             {world.metadata.width} × {world.metadata.height} ({world.tiles.length} tiles)
           </dd>
         </div>
         {metrics && (
           <>
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-400">FPS</dt>
-              <dd className="text-emerald-300">{metrics.fps}</dd>
+              <dt className="text-muted">FPS</dt>
+              <dd className="text-moss-dark tabular-nums">{metrics.fps}</dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-400">Culled / Visible</dt>
-              <dd className="text-slate-100">
-                {metrics.visibleEntities}/{metrics.totalEntities} ent · {metrics.visibleChunks}/
-                {metrics.totalChunks} chk
+              <dt className="text-muted">Culled / visible</dt>
+              <dd className="text-ink-soft tabular-nums">
+                {metrics.visibleEntities}/{metrics.totalEntities} entities, {metrics.visibleChunks}/
+                {metrics.totalChunks} chunks
               </dd>
             </div>
           </>
         )}
       </dl>
 
-      <div className="my-2 border-t border-slate-800 pt-2">
-        <div className="mb-1 text-[10px] tracking-wider text-slate-400 uppercase">
-          Element Counts
-        </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px]">
+      <div className="mt-3 border-t border-line pt-2.5">
+        <div className="mb-1.5 text-muted">Element counts</div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
           <div className="flex justify-between">
-            <span className="text-slate-400">Buildings</span>
+            <span className="text-muted">Buildings</span>
             <span>{world.buildings.length}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Landmarks</span>
+            <span className="text-muted">Landmarks</span>
             <span>{world.landmarks.length}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Community</span>
+            <span className="text-muted">Community</span>
             <span>{world.communityStructures.length}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Trees</span>
+            <span className="text-muted">Trees</span>
             <span>{treeCount}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Flora</span>
+            <span className="text-muted">Flora</span>
             <span>{floraCount}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Paths</span>
+            <span className="text-muted">Paths</span>
             <span>{pathCount}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Water</span>
+            <span className="text-muted">Water</span>
             <span>{waterCount}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Hills</span>
+            <span className="text-muted">Hills</span>
             <span>{hillCount}</span>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-slate-800 pt-2 text-[11px]">
+      <div className="mt-3 border-t border-line pt-2.5">
         <div className="flex justify-between">
-          <span className="text-slate-400">Cursor Tile</span>
-          <span className="text-amber-300">
-            {cursor ? `(${cursor.x}, ${cursor.y}) · ${cursor.terrain}` : "—"}
+          <span className="text-muted">Cursor tile</span>
+          <span className="text-clay">
+            {cursor ? `(${cursor.x}, ${cursor.y}), ${cursor.terrain}` : "None"}
           </span>
         </div>
         {cursor?.label && (
-          <div className="mt-0.5 truncate text-right text-sky-300">{cursor.label}</div>
+          <div className="mt-1 truncate text-right text-ink-soft">{cursor.label}</div>
         )}
       </div>
     </aside>

@@ -25,8 +25,8 @@ import { StatsPanel } from "./StatsPanel";
 const FlatDebugCanvas = dynamic(() => import("./FlatDebugCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-slate-950 text-sm text-slate-400">
-      Initializing flat debug canvas...
+    <div className="flex h-full w-full items-center justify-center bg-paper text-sm text-muted">
+      Preparing the flat map…
     </div>
   ),
 });
@@ -34,8 +34,8 @@ const FlatDebugCanvas = dynamic(() => import("./FlatDebugCanvas"), {
 const IsometricWorldCanvas = dynamic(() => import("./IsometricWorldCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-slate-950 text-sm text-slate-400">
-      Initializing isometric world...
+    <div className="flex h-full w-full items-center justify-center bg-paper text-sm text-muted">
+      Growing the island…
     </div>
   ),
 });
@@ -50,20 +50,20 @@ interface ApiErrorState {
 
 const FRIENDLY_ERROR_COPY: Record<number, { title: string; hint: string }> = {
   400: {
-    title: "Invalid GitHub username",
-    hint: "GitHub usernames use 1–39 letters, numbers, or single hyphens (no leading or trailing hyphens).",
+    title: "That username doesn't look right",
+    hint: "GitHub usernames use 1–39 letters, numbers, or single hyphens, with no leading or trailing hyphen.",
   },
   404: {
-    title: "GitHub user not found",
-    hint: "Check the spelling or try another public GitHub username.",
+    title: "No GitHub user with that name",
+    hint: "Check the spelling, or try another public GitHub username.",
   },
   429: {
-    title: "GitHub API rate limit reached",
-    hint: "Too many requests hit the GitHub API. Wait a minute and try again.",
+    title: "GitHub is asking us to slow down",
+    hint: "The API rate limit was reached. Wait a minute, then try again.",
   },
   502: {
-    title: "Unable to reach GitHub",
-    hint: "Check your server GITHUB_TOKEN configuration or try again shortly.",
+    title: "GitHub didn't answer",
+    hint: "The server may be missing its GitHub token, or GitHub may be unavailable. Try again shortly.",
   },
 };
 
@@ -104,6 +104,9 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
     return false;
   }
 }
+
+const quietButton =
+  "rounded-sm px-1.5 py-1 text-xs font-medium text-ink-soft transition hover:text-ink hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss disabled:opacity-60";
 
 /** Interactive world viewer shell reading `/world/[username]` or `?username=` (and `?fixture=` in development). */
 export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
@@ -156,7 +159,7 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
     if (data) {
       document.title = `@${data.stats.username} — Commitopia`;
     } else if (fixture) {
-      document.title = `Fixture: ${fixture} — Commitopia`;
+      document.title = `Sample world: ${fixture} — Commitopia`;
     } else if (username) {
       document.title = `@${username} — Commitopia`;
     } else {
@@ -322,8 +325,8 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
   const handleShare = useCallback(async () => {
     if (!data) return;
     const url = `${window.location.origin}${getSharePath()}`;
-    const title = `@${data.stats.username}'s Commitopia World`;
-    const text = `Explore @${data.stats.username}'s isometric GitHub world on Commitopia!`;
+    const title = `@${data.stats.username}'s Commitopia world`;
+    const text = `Explore @${data.stats.username}'s isometric GitHub world on Commitopia.`;
 
     if (typeof navigator.share === "function") {
       try {
@@ -339,21 +342,22 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
   }, [data, getSharePath]);
 
   return (
-    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <header className="z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 bg-slate-950/90 px-3 py-2.5 backdrop-blur-md sm:px-4">
-        <div className="flex flex-wrap items-center gap-2.5">
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-paper text-ink">
+      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper/95 px-4 py-3 backdrop-blur sm:px-6">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-tight text-emerald-400 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+            className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
           >
-            <span aria-hidden="true">◆</span>
-            <span>Commitopia</span>
+            <span className="font-serif text-xl tracking-tight text-ink">Commitopia</span>
           </Link>
 
           {data && (
-            <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs text-slate-300">
+            <span className="text-sm text-ink-soft">
               @{data.stats.username}
-              {data.stats.isFixture ? " (fixture)" : ""}
+              {data.stats.isFixture ? (
+                <span className="ml-1.5 text-xs text-muted">sample</span>
+              ) : null}
             </span>
           )}
 
@@ -363,56 +367,54 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <div
-            role="group"
-            aria-label="Renderer mode"
-            className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1"
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode("iso")}
-              aria-pressed={viewMode === "iso"}
-              className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
-                viewMode === "iso"
-                  ? "bg-emerald-500/20 text-emerald-300"
-                  : "text-slate-300 hover:bg-slate-800"
-              }`}
+          {data && (
+            <div
+              role="group"
+              aria-label="Renderer mode"
+              className="flex items-center gap-0.5 rounded-full border border-line bg-paper-raised p-0.5"
             >
-              Isometric
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("flat")}
-              aria-pressed={viewMode === "flat"}
-              className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
-                viewMode === "flat"
-                  ? "bg-emerald-500/20 text-emerald-300"
-                  : "text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              Flat debug
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setViewMode("iso")}
+                aria-pressed={viewMode === "iso"}
+                className={`rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss ${
+                  viewMode === "iso" ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                Island
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("flat")}
+                aria-pressed={viewMode === "flat"}
+                className={`rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss ${
+                  viewMode === "flat" ? "bg-ink text-paper" : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                Flat map
+              </button>
+            </div>
+          )}
 
           {viewMode === "iso" && data && (
             <button
               type="button"
               onClick={handleResetView}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              className={`${quietButton} hidden md:inline-flex`}
             >
               Reset view
             </button>
           )}
 
           {viewMode === "iso" && data && (
-            <label className="flex items-center gap-1.5">
+            <label className="hidden items-center gap-1.5 md:flex">
               <span className="sr-only">Inspect repository</span>
               <select
                 value={selectedBuilding?.id ?? ""}
                 onChange={handlePickBuilding}
-                className="w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:w-40"
+                className="w-36 rounded-md border border-line bg-paper-raised px-2.5 py-1 text-xs text-ink-soft transition hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss sm:w-44"
               >
-                <option value="">Inspect repo…</option>
+                <option value="">Inspect a repository…</option>
                 {data.world.buildings.map((building) => (
                   <option key={building.id} value={building.id}>
                     {building.repoName}
@@ -429,41 +431,42 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
                   type="button"
                   onClick={() => void handleDownloadPng()}
                   disabled={downloadStatus === "saving"}
-                  className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-60"
+                  className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-paper transition hover:bg-moss-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss disabled:opacity-60"
                 >
-                  {downloadStatus === "saving"
-                    ? "Exporting…"
-                    : downloadStatus === "saved"
-                      ? "Saved PNG!"
-                      : "Download PNG"}
+                  {downloadStatus === "saving" ? (
+                    "Exporting…"
+                  ) : downloadStatus === "saved" ? (
+                    "Saved"
+                  ) : (
+                    <>
+                      <span className="sm:hidden">Download</span>
+                      <span className="hidden sm:inline">Download PNG</span>
+                    </>
+                  )}
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => void handleCopyLink()}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                className={`${quietButton} hidden sm:inline-flex`}
               >
                 {copyStatus === "copied"
-                  ? "Copied!"
+                  ? "Link copied"
                   : copyStatus === "failed"
                     ? "Copy failed"
                     : "Copy link"}
               </button>
 
-              <button
-                type="button"
-                onClick={() => void handleShare()}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-              >
+              <button type="button" onClick={() => void handleShare()} className={quietButton}>
                 Share
               </button>
             </>
           )}
 
           {IS_DEV && (
-            <div className="hidden items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1 xl:flex">
-              <span className="px-1.5 text-[11px] text-slate-400">Fixtures:</span>
+            <div className="hidden items-center gap-2 rounded-full border border-line bg-paper-raised px-3 py-1 text-xs xl:flex">
+              <span className="text-muted">Samples</span>
               {(["empty", "typical", "huge"] as const).map((name) => {
                 const active = fixture === name;
                 return (
@@ -471,10 +474,10 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
                     key={name}
                     type="button"
                     onClick={() => handleSelectFixture(name)}
-                    className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
+                    className={`rounded-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss ${
                       active
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "text-slate-300 hover:bg-slate-800"
+                        ? "font-semibold text-ink underline decoration-moss decoration-2 underline-offset-4"
+                        : "text-ink-soft hover:text-ink"
                     }`}
                   >
                     {name}
@@ -484,27 +487,29 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={() => void handleToggleSound()}
-            aria-pressed={soundEnabled}
-            className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
-              soundEnabled
-                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
-                : "border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800"
-            }`}
-          >
-            Sound: {soundEnabled ? "On" : "Off"}
-          </button>
+          {data && (
+            <>
+              <button
+                type="button"
+                onClick={() => void handleToggleSound()}
+                aria-pressed={soundEnabled}
+                className={`hidden rounded-sm px-1.5 py-1 text-xs font-medium transition hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss md:inline-flex ${
+                  soundEnabled ? "text-moss-dark" : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                Sound {soundEnabled ? "on" : "off"}
+              </button>
 
-          <button
-            type="button"
-            onClick={() => setDebugOpen((prev) => !prev)}
-            aria-pressed={debugOpen}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-          >
-            Debug (D): {debugOpen ? "On" : "Off"}
-          </button>
+              <button
+                type="button"
+                onClick={() => setDebugOpen((prev) => !prev)}
+                aria-pressed={debugOpen}
+                className={`${quietButton} hidden md:inline-flex`}
+              >
+                Debug
+              </button>
+            </>
+          )}
         </div>
 
         <span role="status" aria-live="polite" className="sr-only">
@@ -513,27 +518,29 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
         </span>
       </header>
 
-      <main className="relative flex-1 overflow-hidden">
+      <main className="relative flex-1 overflow-hidden bg-paper">
         {!username && !fixture && (
-          <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-            <div className="w-full max-w-xl rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-2xl backdrop-blur-md">
-              <h1 className="text-xl font-semibold text-white">Explore a GitHub world</h1>
-              <p className="mt-2 text-sm text-slate-400">
-                Enter any public GitHub username{IS_DEV ? " or pick a dev fixture" : ""} to build
-                their isometric island.
+          <div className="flex h-full flex-col items-center justify-center px-6 py-10 text-center">
+            <div className="w-full max-w-xl">
+              <h1 className="font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+                Start with a GitHub name
+              </h1>
+              <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">
+                Enter any public profile to grow their island
+                {IS_DEV ? ", or open one of the sample worlds below" : ""}.
               </p>
-              <div className="mt-5 flex justify-center">
+              <div className="mt-7 flex justify-center">
                 <UsernameForm variant="hero" showExamples />
               </div>
               {IS_DEV && (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
-                  <span>Dev fixtures:</span>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-line pt-4 text-xs text-muted">
+                  <span>Sample worlds:</span>
                   {(["empty", "typical", "huge"] as const).map((name) => (
                     <button
                       key={name}
                       type="button"
                       onClick={() => handleSelectFixture(name)}
-                      className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-xs text-slate-300 hover:border-slate-600 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                      className="rounded-sm underline decoration-line-strong underline-offset-4 transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
                     >
                       {name}
                     </button>
@@ -548,15 +555,15 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
           <div
             role="status"
             aria-live="polite"
-            className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
+            className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center"
           >
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent motion-reduce:animate-none" />
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-moss border-t-transparent motion-reduce:animate-none" />
             <div>
-              <p className="text-sm font-medium text-slate-200">
-                Building world for {fixture ? `fixture "${fixture}"` : `@${username}`}...
+              <p className="font-serif text-xl text-ink">
+                {fixture ? `Preparing the ${fixture} island…` : `Growing @${username}…`}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
-                Fetching public activity and laying out terrain, buildings, and landmarks.
+              <p className="mt-1.5 text-sm text-muted">
+                Reading public activity, then laying out terrain, buildings, and landmarks.
               </p>
             </div>
           </div>
@@ -565,22 +572,21 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
         {!loading && error && (
           <div
             role="alert"
-            className="flex h-full flex-col items-center justify-center p-6 text-center"
+            className="flex h-full flex-col items-center justify-center px-6 text-center"
           >
-            <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl backdrop-blur-md">
-              <span className="inline-block rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-300">
-                HTTP {error.status} · {error.code}
-              </span>
-              <h1 className="mt-3 text-xl font-semibold text-white">
-                {FRIENDLY_ERROR_COPY[error.status]?.title ?? error.message}
+            <div className="w-full max-w-lg">
+              <h1 className="font-serif text-3xl leading-tight text-ink">
+                {FRIENDLY_ERROR_COPY[error.status]?.title ?? "Couldn't build this world"}
               </h1>
-              <p className="mt-2 text-sm text-slate-300">
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
                 {FRIENDLY_ERROR_COPY[error.status]?.hint ?? error.message}
               </p>
-              <p className="mt-1.5 font-mono text-xs text-slate-500">{error.message}</p>
+              {(!FRIENDLY_ERROR_COPY[error.status] || error.status >= 500) && (
+                <p className="mt-2 text-xs text-muted">{error.message}</p>
+              )}
 
               {(error.status === 400 || error.status === 404) && (
-                <div className="mt-5 flex justify-center border-t border-slate-800 pt-5">
+                <div className="mt-7 flex justify-center border-t border-line pt-7">
                   <UsernameForm
                     key={username}
                     initialUsername={username}
@@ -590,21 +596,21 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
                 </div>
               )}
 
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 {(error.status === 429 || error.status === 502) && (
                   <button
                     type="button"
                     onClick={handleRetry}
-                    className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+                    className="rounded-full bg-ink px-5 py-2 text-xs font-semibold text-paper transition hover:bg-moss-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
                   >
                     Try again
                   </button>
                 )}
                 <Link
                   href="/"
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                  className="rounded-full border border-line bg-paper-raised px-5 py-2 text-xs font-medium text-ink-soft transition hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
                 >
-                  Back to home
+                  Back home
                 </Link>
               </div>
             </div>
@@ -647,10 +653,10 @@ export function WorldViewer({ routeUsername }: WorldViewerProps = {}) {
               <RepoSidePanel building={selectedBuilding} onClose={handleClosePanel} />
             )}
 
-            <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-slate-800/80 bg-slate-950/80 px-3 py-1 text-[11px] text-slate-400 backdrop-blur-md md:block">
+            <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 text-xs text-muted md:block">
               {viewMode === "iso"
-                ? "Drag to pan · Scroll or pinch to zoom · Click a building for details"
-                : "Top-down debug view · Hover a tile to inspect it · Press D for overlay"}
+                ? "Drag to pan, scroll or pinch to zoom, and select a building for details."
+                : "Hover a tile to inspect it, or press D for the debug overlay."}
             </p>
           </>
         )}
