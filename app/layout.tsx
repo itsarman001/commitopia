@@ -12,7 +12,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Resolve the canonical site URL for absolute metadata and OG image URLs. */
+function resolveSiteUrl(): URL {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return new URL(explicit);
+
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercel) return new URL(`https://${vercel}`);
+
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveSiteUrl(),
   title: {
     default: "Commitopia — Your code builds your world",
     template: "%s — Commitopia",

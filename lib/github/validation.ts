@@ -26,6 +26,15 @@ export const UsernameQuerySchema = z
   .max(39, "Username must be at most 39 characters")
   .regex(GITHUB_USERNAME_REGEX, "Invalid GitHub username format");
 
+/** Decode a route segment without throwing on malformed percent escapes. */
+export function safeDecodeRouteSegment(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 /** Allowed dev fixture identifiers for `?fixture=`. */
 export const FixtureNameSchema = z.enum(["empty", "typical", "huge"]);
 export type FixtureName = z.infer<typeof FixtureNameSchema>;

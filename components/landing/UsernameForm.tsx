@@ -39,7 +39,7 @@ export function UsernameForm({
     setPendingTarget(username);
     onNavigateStart?.(username);
     startTransition(() => {
-      router.push(`/world?username=${encodeURIComponent(username)}`);
+      router.push(`/world/${encodeURIComponent(username)}`);
     });
   };
 

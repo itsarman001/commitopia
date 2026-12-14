@@ -13,7 +13,7 @@ import { computeContributionMetrics } from "@/lib/github/contributions";
 import { fetchNormalizedGitHubData } from "@/lib/github/fetch-user";
 import { aggregateLanguages } from "@/lib/github/languages";
 import { MAX_REPOS, selectTopRepositories } from "@/lib/github/repositories";
-import { normalizeUsernameInput } from "@/lib/github/validation";
+import { normalizeUsernameInput, safeDecodeRouteSegment } from "@/lib/github/validation";
 import { NormalizedGitHubDataSchema, type NormalizedRepo } from "@/lib/world-engine/types";
 
 function makeRepo(overrides: Partial<NormalizedRepo> = {}): NormalizedRepo {
@@ -65,6 +65,15 @@ describe("normalizeUsernameInput", () => {
     expect(normalizeUsernameInput("https://github.com/octocat/Spoon-Knife")).toBe(
       "octocat/Spoon-Knife",
     );
+  });
+});
+
+describe("safeDecodeRouteSegment", () => {
+  it("decodes valid escapes and leaves malformed segments unchanged", () => {
+    expect(safeDecodeRouteSegment("octocat")).toBe("octocat");
+    expect(safeDecodeRouteSegment("hello%20world")).toBe("hello world");
+    expect(safeDecodeRouteSegment("100%")).toBe("100%");
+    expect(safeDecodeRouteSegment("%E0%A4%A")).toBe("%E0%A4%A");
   });
 });
 
