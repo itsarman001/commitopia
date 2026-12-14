@@ -13,6 +13,7 @@ import { computeContributionMetrics } from "@/lib/github/contributions";
 import { fetchNormalizedGitHubData } from "@/lib/github/fetch-user";
 import { aggregateLanguages } from "@/lib/github/languages";
 import { MAX_REPOS, selectTopRepositories } from "@/lib/github/repositories";
+import { normalizeUsernameInput } from "@/lib/github/validation";
 import { NormalizedGitHubDataSchema, type NormalizedRepo } from "@/lib/world-engine/types";
 
 function makeRepo(overrides: Partial<NormalizedRepo> = {}): NormalizedRepo {
@@ -52,6 +53,18 @@ describe("UsernameQuerySchema", () => {
     ]) {
       expect(UsernameQuerySchema.safeParse(invalid).success).toBe(false);
     }
+  });
+});
+
+describe("normalizeUsernameInput", () => {
+  it("strips whitespace, leading @, and GitHub profile URL prefixes", () => {
+    expect(normalizeUsernameInput("  @octocat  ")).toBe("octocat");
+    expect(normalizeUsernameInput("https://github.com/octocat/")).toBe("octocat");
+    expect(normalizeUsernameInput("http://www.github.com/torvalds")).toBe("torvalds");
+    expect(normalizeUsernameInput("github.com/gaearon")).toBe("gaearon");
+    expect(normalizeUsernameInput("https://github.com/octocat/Spoon-Knife")).toBe(
+      "octocat/Spoon-Knife",
+    );
   });
 });
 

@@ -51,7 +51,7 @@ export function RepoSidePanel({ building, onClose }: RepoSidePanelProps) {
       role="region"
       aria-live="polite"
       aria-label={`Repository details for ${building.repoName}`}
-      className="fixed right-4 bottom-4 z-30 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-700/80 bg-slate-950/92 p-4 text-sm text-slate-100 shadow-2xl backdrop-blur-md sm:top-16 sm:bottom-auto"
+      className="absolute inset-x-3 bottom-3 z-30 max-h-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl border border-slate-700/80 bg-slate-950/92 p-4 text-sm text-slate-100 shadow-2xl backdrop-blur-md sm:inset-x-auto sm:top-3 sm:right-3 sm:bottom-auto sm:w-80"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
+import { UsernameForm } from "@/components/landing/UsernameForm";
 import type { RendererMetrics } from "@/lib/render/world-renderer";
 import {
   WorldApiResponseSchema,
@@ -80,6 +81,9 @@ export function WorldViewer() {
       ? `/api/world?username=${encodeURIComponent(username)}`
       : "";
 
+  const [retryNonce, setRetryNonce] = useState(0);
+  const requestKey = activeQuery ? `${activeQuery}#${retryNonce}` : "";
+
   const [fetchState, setFetchState] = useState<FetchState>({
     queryKey: "",
     data: null,
@@ -92,9 +96,21 @@ export function WorldViewer() {
   const [cursorInfo, setCursorInfo] = useState<DebugCursorInfo | null>(null);
   const [selectedBuilding, setSelectedBuilding] = useState<BuildingConfig | null>(null);
 
-  const loading = Boolean(activeQuery) && fetchState.queryKey !== activeQuery;
-  const data = activeQuery && fetchState.queryKey === activeQuery ? fetchState.data : null;
-  const error = activeQuery && fetchState.queryKey === activeQuery ? fetchState.error : null;
+  const loading = Boolean(requestKey) && fetchState.queryKey !== requestKey;
+  const data = requestKey && fetchState.queryKey === requestKey ? fetchState.data : null;
+  const error = requestKey && fetchState.queryKey === requestKey ? fetchState.error : null;
+
+  useEffect(() => {
+    if (data) {
+      document.title = `@${data.stats.username} — Commitopia`;
+    } else if (fixture) {
+      document.title = `Fixture: ${fixture} — Commitopia`;
+    } else if (username) {
+      document.title = `@${username} — Commitopia`;
+    } else {
+      document.title = "World Explorer — Commitopia";
+    }
+  }, [data, fixture, username]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -130,7 +146,7 @@ export function WorldViewer() {
           const errObj =
             json && typeof json === "object" ? (json as Record<string, unknown>) : null;
           setFetchState({
-            queryKey: activeQuery,
+            queryKey: requestKey,
             data: null,
             error: {
               status: res.status,
@@ -146,7 +162,7 @@ export function WorldViewer() {
         const parsed = WorldApiResponseSchema.safeParse(json);
         if (!parsed.success) {
           setFetchState({
-            queryKey: activeQuery,
+            queryKey: requestKey,
             data: null,
             error: {
               status: 502,
@@ -160,7 +176,7 @@ export function WorldViewer() {
         setCursorInfo(null);
         setMetrics(null);
         setFetchState({
-          queryKey: activeQuery,
+          queryKey: requestKey,
           data: parsed.data,
           error: null,
         });
@@ -168,7 +184,7 @@ export function WorldViewer() {
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
         setFetchState({
-          queryKey: activeQuery,
+          queryKey: requestKey,
           data: null,
           error: {
             status: 502,
@@ -179,7 +195,7 @@ export function WorldViewer() {
       });
 
     return () => controller.abort();
-  }, [activeQuery]);
+  }, [activeQuery, requestKey]);
 
   const handleSelectFixture = useCallback(
     (name: "empty" | "typical" | "huge") => {
@@ -193,6 +209,7 @@ export function WorldViewer() {
 
   const handleClosePanel = useCallback(() => setSelectedBuilding(null), []);
   const handleResetView = useCallback(() => setResetTrigger((prev) => prev + 1), []);
+  const handleRetry = useCallback(() => setRetryNonce((prev) => prev + 1), []);
   const handlePickBuilding = useCallback(
     (event: ChangeEvent<HTMLSelectElement>) => {
       const id = event.target.value;
@@ -204,23 +221,29 @@ export function WorldViewer() {
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-slate-950 text-slate-100">
-      <header className="z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 bg-slate-950/90 px-4 py-2.5 backdrop-blur-md">
-        <div className="flex items-center gap-3">
+      <header className="z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 bg-slate-950/90 px-3 py-2.5 backdrop-blur-md sm:px-4">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/"
-            className="text-sm font-semibold tracking-tight text-emerald-400 hover:text-emerald-300"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-tight text-emerald-400 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           >
-            Commitopia
+            <span aria-hidden="true">◆</span>
+            <span>Commitopia</span>
           </Link>
+
           {data && (
             <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-xs text-slate-300">
               @{data.stats.username}
               {data.stats.isFixture ? " (fixture)" : ""}
             </span>
           )}
+
+          <div className="hidden sm:block">
+            <UsernameForm key={username} initialUsername={username} variant="compact" />
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <div
             role="group"
             aria-label="Renderer mode"
@@ -230,7 +253,7 @@ export function WorldViewer() {
               type="button"
               onClick={() => setViewMode("iso")}
               aria-pressed={viewMode === "iso"}
-              className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+              className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                 viewMode === "iso"
                   ? "bg-emerald-500/20 text-emerald-300"
                   : "text-slate-300 hover:bg-slate-800"
@@ -242,7 +265,7 @@ export function WorldViewer() {
               type="button"
               onClick={() => setViewMode("flat")}
               aria-pressed={viewMode === "flat"}
-              className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+              className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                 viewMode === "flat"
                   ? "bg-emerald-500/20 text-emerald-300"
                   : "text-slate-300 hover:bg-slate-800"
@@ -256,7 +279,7 @@ export function WorldViewer() {
             <button
               type="button"
               onClick={handleResetView}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
+              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               Reset view
             </button>
@@ -268,7 +291,7 @@ export function WorldViewer() {
               <select
                 value={selectedBuilding?.id ?? ""}
                 onChange={handlePickBuilding}
-                className="w-40 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800 focus:outline-2 focus:outline-offset-2 focus:outline-emerald-400"
+                className="w-36 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 sm:w-40"
               >
                 <option value="">Inspect repo…</option>
                 {data.world.buildings.map((building) => (
@@ -281,7 +304,7 @@ export function WorldViewer() {
           )}
 
           {IS_DEV && (
-            <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1">
+            <div className="hidden items-center gap-1 rounded-lg border border-slate-800 bg-slate-900/80 p-1 lg:flex">
               <span className="px-1.5 text-[11px] text-slate-400">Fixtures:</span>
               {(["empty", "typical", "huge"] as const).map((name) => {
                 const active = fixture === name;
@@ -290,7 +313,7 @@ export function WorldViewer() {
                     key={name}
                     type="button"
                     onClick={() => handleSelectFixture(name)}
-                    className={`rounded px-2 py-0.5 text-xs font-medium transition ${
+                    className={`rounded px-2 py-0.5 text-xs font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 ${
                       active
                         ? "bg-emerald-500/20 text-emerald-300"
                         : "text-slate-300 hover:bg-slate-800"
@@ -307,7 +330,7 @@ export function WorldViewer() {
             type="button"
             onClick={() => setDebugOpen((prev) => !prev)}
             aria-pressed={debugOpen}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800"
+            className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           >
             Debug (D): {debugOpen ? "On" : "Off"}
           </button>
@@ -316,42 +339,99 @@ export function WorldViewer() {
 
       <main className="relative flex-1 overflow-hidden">
         {!username && !fixture && (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-            <h1 className="text-xl font-semibold">No GitHub username selected</h1>
-            <p className="max-w-md text-sm text-slate-400">
-              Pass <code className="rounded bg-slate-900 px-1.5 py-0.5">?username=octocat</code> in
-              the URL{IS_DEV ? " or pick a dev fixture above" : ""}.
-            </p>
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+            <div className="w-full max-w-xl rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-2xl backdrop-blur-md">
+              <h1 className="text-xl font-semibold text-white">Explore a GitHub world</h1>
+              <p className="mt-2 text-sm text-slate-400">
+                Enter any public GitHub username{IS_DEV ? " or pick a dev fixture" : ""} to build
+                their isometric island.
+              </p>
+              <div className="mt-5 flex justify-center">
+                <UsernameForm variant="hero" showExamples />
+              </div>
+              {IS_DEV && (
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                  <span>Dev fixtures:</span>
+                  {(["empty", "typical", "huge"] as const).map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => handleSelectFixture(name)}
+                      className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-mono text-xs text-slate-300 hover:border-slate-600 hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 
         {loading && (
           <div
             role="status"
-            className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
+            aria-live="polite"
+            className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
           >
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent motion-reduce:animate-none" />
-            <p className="text-sm text-slate-300">
-              Building world for {fixture ? `fixture "${fixture}"` : `@${username}`}...
-            </p>
+            <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-400 border-t-transparent motion-reduce:animate-none" />
+            <div>
+              <p className="text-sm font-medium text-slate-200">
+                Building world for {fixture ? `fixture "${fixture}"` : `@${username}`}...
+              </p>
+              <p className="mt-1 text-xs text-slate-400">
+                Fetching public activity and laying out terrain, buildings, and landmarks.
+              </p>
+            </div>
           </div>
         )}
 
         {!loading && error && (
           <div
             role="alert"
-            className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
+            className="flex h-full flex-col items-center justify-center p-6 text-center"
           >
-            <span className="rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-300">
-              HTTP {error.status} · {error.code}
-            </span>
-            <h1 className="text-xl font-semibold">
-              {FRIENDLY_ERROR_COPY[error.status]?.title ?? error.message}
-            </h1>
-            <p className="max-w-md text-sm text-slate-400">
-              {FRIENDLY_ERROR_COPY[error.status]?.hint ?? error.message}
-            </p>
-            <p className="font-mono text-xs text-slate-500">{error.message}</p>
+            <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900/75 p-6 shadow-2xl backdrop-blur-md">
+              <span className="inline-block rounded-full border border-rose-500/40 bg-rose-500/10 px-3 py-1 font-mono text-xs text-rose-300">
+                HTTP {error.status} · {error.code}
+              </span>
+              <h1 className="mt-3 text-xl font-semibold text-white">
+                {FRIENDLY_ERROR_COPY[error.status]?.title ?? error.message}
+              </h1>
+              <p className="mt-2 text-sm text-slate-300">
+                {FRIENDLY_ERROR_COPY[error.status]?.hint ?? error.message}
+              </p>
+              <p className="mt-1.5 font-mono text-xs text-slate-500">{error.message}</p>
+
+              {(error.status === 400 || error.status === 404) && (
+                <div className="mt-5 flex justify-center border-t border-slate-800 pt-5">
+                  <UsernameForm
+                    key={username}
+                    initialUsername={username}
+                    variant="hero"
+                    showExamples
+                  />
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                {(error.status === 429 || error.status === 502) && (
+                  <button
+                    type="button"
+                    onClick={handleRetry}
+                    className="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+                  >
+                    Try again
+                  </button>
+                )}
+                <Link
+                  href="/"
+                  className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs font-medium text-slate-200 transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                >
+                  Back to home
+                </Link>
+              </div>
+            </div>
           </div>
         )}
 
@@ -375,7 +455,7 @@ export function WorldViewer() {
               />
             )}
 
-            <StatsPanel stats={data.stats} />
+            <StatsPanel stats={data.stats} hideOnMobile={selectedBuilding !== null} />
 
             {debugOpen && (
               <DebugOverlay
@@ -390,7 +470,7 @@ export function WorldViewer() {
               <RepoSidePanel building={selectedBuilding} onClose={handleClosePanel} />
             )}
 
-            <p className="pointer-events-none fixed bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-slate-800/80 bg-slate-950/80 px-3 py-1 text-[11px] text-slate-400 backdrop-blur-md md:block">
+            <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 hidden -translate-x-1/2 rounded-full border border-slate-800/80 bg-slate-950/80 px-3 py-1 text-[11px] text-slate-400 backdrop-blur-md md:block">
               {viewMode === "iso"
                 ? "Drag to pan · Scroll or pinch to zoom · Click a building for details"
                 : "Top-down debug view · Hover a tile to inspect it · Press D for overlay"}

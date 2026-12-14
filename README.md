@@ -80,7 +80,7 @@ flowchart TD
 
 ## MVP features
 
-- [ ] Landing page with GitHub username input
+- [x] Landing page with GitHub username input
 - [x] Fetch public contribution data
 - [x] Fetch repositories and programming languages
 - [x] Deterministic world generation (same user, same world)

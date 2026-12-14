@@ -41,7 +41,7 @@ export function DebugOverlay({ world, cursor, metrics, viewMode }: DebugOverlayP
   return (
     <aside
       aria-label="World debug overlay"
-      className="pointer-events-none fixed bottom-4 left-4 z-30 w-72 rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 font-mono text-xs text-slate-200 shadow-2xl backdrop-blur-md"
+      className="pointer-events-none absolute bottom-3 left-3 z-30 max-h-[calc(100%-1.5rem)] w-72 max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 font-mono text-xs text-slate-200 shadow-2xl backdrop-blur-md"
     >
       <div className="mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
         <span className="font-semibold text-emerald-400">DEBUG ({viewMode})</span>
