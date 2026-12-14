@@ -87,3 +87,17 @@
 - **Problems hit & fixed:** Initial headless test script checked enumerable `Object.keys` for React 19 fiber attachment (React 19 stores `__reactFiber$` as non-enumerable); switched check to `Object.getOwnPropertyNames`. Also cleaned up `fixed top-16` overlays into `<main>`-relative `absolute` positioning so wrapped mobile headers never overlap `StatsPanel`.
 - **Tests added:** `normalizeUsernameInput` unit tests in `tests/github-layer.test.ts` (16 total in file, 32 across suite).
 - **What's next:** Phase 6 — art and polish (assets in `public/assets/`, per-language building tinting, ambient animation, optional sound toggle).
+
+## 2026-12-14 — Phase 6: Pixel-Art Sprite Atlases, Tinting, Ambient Animation & Sound
+
+- **What was done:**
+  - Created `scripts/generate-assets.mjs` (pure Node PNG + JSON atlas packer) and generated 4 nearest-neighbor isometric pixel-art atlases in `public/assets/{terrain,trees,buildings,decorations}/`: 15 terrain tiles (`grass`, `path`, `water`, `hill-1..3`), 11 flora sprites (`tree-0..3`, `bush-0..1`, `flower-0..3`, `grass-tuft-0`), 75 modular building sprites (12 styles × 3 footprints for wall/roof + 3 window overlays), and 12 decoration/particle sprites (4 landmarks, 4 community structures, smoke/sparkle/twinkle).
+  - Added `lib/render/assets.ts` (`loadWorldAssets` with `scaleMode: "nearest"`, frame key resolvers, `resolveBuildingTint`, `computeBuildingSilhouette`, and `getStructureOriginOffset`).
+  - Upgraded `lib/render/world-renderer.ts` to render sprite atlases with PixiJS batching, per-language building tinting, lit/unlit window sprites, and culled ambient animations (swaying trees/flora, chimney smoke on smokestack styles, twinkling lit windows, water sparkles) gated by `prefers-reduced-motion`.
+  - Added `lib/audio/ambient-sound.ts` (`AmbientSoundController`) and a `Sound: Off / On` toggle (off by default) in `components/world/WorldViewer.tsx`.
+  - Added 5 atlas coverage & silhouette tests in `tests/render-assets.test.ts` and logged `D-019` in `docs/DECISIONS.md`.
+- **Files created/changed:** `scripts/generate-assets.mjs`, `public/assets/{buildings,decorations,terrain,trees}/*`, `lib/render/{assets,world-renderer}.ts`, `lib/audio/ambient-sound.ts`, `components/world/WorldViewer.tsx`, `tests/render-assets.test.ts`, `docs/{DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `node scripts/generate-assets.mjs`, `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (37 passed), `pnpm build`, plus headless Chrome CDP verification (`typical` ~56 fps, `huge` ~44 fps, zero failed asset requests, zero warnings/exceptions, `Sound: On` toggle confirmed).
+- **Problems hit & fixed:** Initial `AmbientSoundController.start()` awaited `ctx.resume()`, which could stall toggling when no audio sink is available (e.g., headless Chrome); switched to non-blocking `void ctx.resume().catch(() => {})`.
+- **Tests added:** `tests/render-assets.test.ts` (5 tests validating every atlas frame key, tint shading, and building silhouette hit polygon).
+- **What's next:** Phase 7 — share and download (`Download as PNG`, branded watermark, `/world/[username]` route, dynamic OG images, share controls).

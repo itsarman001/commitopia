@@ -116,11 +116,11 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 
 ## Phase 6: Art and polish
 
-- [ ] Decide on the art approach: commissioned, generated, or a hand-built pixel set with consistent angle and palette
-- [ ] Assets in `public/assets/` (`buildings`, `terrain`, `trees`, `decorations`)
-- [ ] Tint buildings per language rather than drawing a unique sprite for each
-- [ ] Ambient animation: swaying trees, smoke, twinkling windows
-- [ ] Optional: sound toggle (off by default)
+- [x] Decide on the art approach: commissioned, generated, or a hand-built pixel set with consistent angle and palette
+- [x] Assets in `public/assets/` (`buildings`, `terrain`, `trees`, `decorations`)
+- [x] Tint buildings per language rather than drawing a unique sprite for each
+- [x] Ambient animation: swaying trees, smoke, twinkling windows
+- [x] Optional: sound toggle (off by default)
 
 ---
 

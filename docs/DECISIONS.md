@@ -249,3 +249,17 @@ Newest entries are at the bottom. Never edit old entries; if a decision changes,
 - **Why:** Avoids uncached `searchParams` blocking static prerendering under `cacheComponents: true`, accepts pasted profile URLs or `@handle` cleanly without loosening API validation, and prevents overlays from overlapping a wrapped mobile header or each other on narrow viewports.
 - **Consequences:** Both `/` and `/world` build as static shells; mobile users can collapse/expand stats or inspect repos without header overlap or horizontal overflow.
 - **Status:** accepted
+
+### D-019: Procedural pixel-art sprite atlases, neutral-base language tinting, and Web Audio ambient toggle
+
+- **Date:** 2026-12-14
+- **Phase:** 6
+- **Context:** Phase 6 needed a consistent 2:1 (64x32) isometric sprite set in `public/assets/`, language-based tinting without creating unique sprites per language, ambient animations, and an optional muted-by-default sound toggle.
+- **Options considered:**
+  - Individual per-entity PNG files vs. 4 packed spritesheet atlases (`terrain`, `trees`, `buildings`, `decorations`) generated reproducibly by `scripts/generate-assets.mjs`
+  - Unique pre-colored building sprites per language vs. bright neutral-grayscale modular wall/roof slices tinted by `resolveBuildingTint` plus separate un-tinted window panes
+  - Bundled audio MP3/OGG files vs. zero-dependency Web Audio procedural breeze & pentatonic chimes
+- **Decision:** Generate 4 crisp nearest-neighbor PNG/JSON sprite atlases (`public/assets/{terrain,trees,buildings,decorations}/`) via `scripts/generate-assets.mjs` (~70 KB PNG total). Render modular per-floor wall/roof sprites tinted by `resolveBuildingTint(building.color, building.isArchived)` and separate `win-*` sprites tinted warm gold (`0xfef08a`) when `lit` or dark slate (`0x1e293b`) when unlit. Animate visible trees/flora (`skew.x`), lit-building window twinkles, chimney smoke puffs, and water sparkles in `WorldRenderer` (disabled automatically when `prefers-reduced-motion: reduce` is active). Add `AmbientSoundController` (`lib/audio/ambient-sound.ts`) off by default with non-blocking `AudioContext.resume()`.
+- **Why:** Packed atlases minimize HTTP requests and maximize PixiJS WebGL sprite batching; separate neutral walls and window sprites keep lit windows bright and crisp even on dark language colors (`Ruby`, `CSS`); procedural Web Audio adds zero external asset weight.
+- **Consequences:** All `iso-shapes.ts` vector drawing remains intact as a fallback if atlases fail to load; regenerating or refining pixel art only requires rerunning `node scripts/generate-assets.mjs`.
+- **Status:** accepted
