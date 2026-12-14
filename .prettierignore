@@ -5,4 +5,4 @@ out/
 build/
 coverage/
 AGENTS.md
-
+.opencode/
