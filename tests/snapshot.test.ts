@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildSnapshotFilename,
   computeSnapshotDimensions,
+  formatSnapshotStreak,
   formatSnapshotSummary,
   SNAPSHOT_FOOTER_HEIGHT,
   SNAPSHOT_MIN_WIDTH,
@@ -44,8 +45,11 @@ describe("Phase 7 snapshot & watermark helpers", () => {
       isRepoCapApplied: false,
       isEmpty: false,
     });
-    expect(formatSnapshotSummary(stats)).toBe("1,234 contributions · 1 repo · 21d best streak");
-    expect(formatSnapshotSummary({ ...stats, repoCount: 5 })).toContain("5 repos");
+    expect(formatSnapshotSummary(stats)).toBe("1,234 contributions across 1 repository");
+    expect(formatSnapshotSummary({ ...stats, repoCount: 5 })).toBe(
+      "1,234 contributions across 5 repositories",
+    );
+    expect(formatSnapshotStreak(stats)).toBe("21-day best streak");
   });
 
   it("builds filesystem-safe PNG filenames", () => {

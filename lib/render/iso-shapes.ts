@@ -15,10 +15,10 @@ import {
   TILE_HALF_WIDTH,
 } from "./iso";
 
-const GRASS_COLORS = [0x3d8b58, 0x378050, 0x42955f, 0x327549];
-const PATH_COLORS = [0xc9ae7e, 0xbfa271, 0xd1b78a, 0xb89b6a];
-const WATER_COLORS = [0x1d4ed8, 0x2563eb, 0x1e40af, 0x2258d8];
-const FLOWER_COLORS = [0xf472b6, 0xfacc15, 0x38bdf8, 0xfb923c];
+const GRASS_COLORS = [0x6f9463, 0x668a5a, 0x789d6c, 0x5e8053];
+const PATH_COLORS = [0xcbb28b, 0xc1a67e, 0xd4bc97, 0xb89e76];
+const WATER_COLORS = [0x709fb5, 0x78a7bd, 0x6796ac, 0x73a2b8];
+const FLOWER_COLORS = [0xe0a0aa, 0xe3c56f, 0x8fb8cf, 0xd69a70];
 
 /** Draw one isometric terrain tile diamond (plus skirt/cliff faces on hills and shoreline). */
 export function drawIsoTile(g: Graphics, tile: TileConfig): void {
@@ -38,14 +38,14 @@ export function drawIsoTile(g: Graphics, tile: TileConfig): void {
   } else if (tile.terrain === "path") {
     topColor = PATH_COLORS[tile.variant % PATH_COLORS.length];
   } else if (tile.terrain === "hill") {
-    topColor = tile.elevation >= 2 ? 0x7d8a4b : 0x677540;
+    topColor = tile.elevation >= 2 ? 0x8e9f76 : 0x83946b;
   }
 
   // Draw extruded side skirts for elevated hills or subtle thickness on grass/path.
   const skirtDepth =
     tile.terrain === "hill" ? tile.elevation * ELEVATION_STEP + 6 : isWater ? 4 : 5;
-  const leftSkirt = isWater ? 0x172554 : tile.terrain === "hill" ? 0x57534e : 0x265938;
-  const rightSkirt = isWater ? 0x0f172a : tile.terrain === "hill" ? 0x44403c : 0x1e462c;
+  const leftSkirt = isWater ? 0x4d7486 : tile.terrain === "hill" ? 0x756b5a : 0x4b6a41;
+  const rightSkirt = isWater ? 0x405f70 : tile.terrain === "hill" ? 0x60584a : 0x3e5a35;
 
   g.poly([
     leftX,
@@ -73,7 +73,7 @@ export function drawIsoTile(g: Graphics, tile: TileConfig): void {
 
   // Subtle top bevel / path cobblestones / water shimmer
   g.poly([top.x, top.y, rightX, rightY, bottomX, bottomY, leftX, leftY]).stroke({
-    color: isWater ? 0x60a5fa : 0xffffff,
+    color: isWater ? 0xa9cbd8 : 0xffffff,
     alpha: isWater ? 0.2 : 0.08,
     width: 1,
   });

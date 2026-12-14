@@ -1,4 +1,14 @@
 import { ImageResponse } from "next/og";
+import { OG_FONTS } from "@/lib/render/og-fonts";
+import {
+  WORLD_INK,
+  WORLD_INK_SOFT,
+  WORLD_LINE,
+  WORLD_MOSS,
+  WORLD_MUTED,
+  WORLD_PAPER,
+  WORLD_PAPER_RAISED,
+} from "@/lib/render/theme";
 
 export const alt = "Commitopia — Your code builds your world";
 export const size = {
@@ -17,82 +27,85 @@ export default function HomeOpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#020617",
-        color: "#f8fafc",
-        padding: "56px 64px",
-        fontFamily: "sans-serif",
+        backgroundColor: WORLD_PAPER,
+        color: WORLD_INK,
+        padding: "58px 68px",
+        fontFamily: "Karla, sans-serif",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-        <div
-          style={{
-            width: "40px",
-            height: "40px",
-            borderRadius: "10px",
-            backgroundColor: "rgba(16,185,129,0.2)",
-            border: "2px solid #34d399",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
           <div
             style={{
-              width: "13px",
-              height: "13px",
-              backgroundColor: "#34d399",
-              transform: "rotate(45deg)",
+              width: "42px",
+              height: "42px",
+              borderRadius: "12px",
+              backgroundColor: WORLD_PAPER_RAISED,
+              border: `1px solid ${WORLD_LINE}`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
-          />
+          >
+            <div
+              style={{
+                width: "14px",
+                height: "14px",
+                backgroundColor: WORLD_MOSS,
+                transform: "rotate(45deg)",
+              }}
+            />
+          </div>
+          <span style={{ fontFamily: "Young Serif", fontSize: "30px", color: WORLD_INK }}>
+            Commitopia
+          </span>
         </div>
-        <span style={{ fontSize: "28px", fontWeight: 700, color: "#34d399" }}>Commitopia</span>
+        <span style={{ fontSize: "18px", color: WORLD_MUTED }}>
+          No login. No database. Public GitHub data.
+        </span>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        <div style={{ fontSize: "64px", fontWeight: 800, lineHeight: 1.08, color: "#ffffff" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+        <div
+          style={{
+            fontFamily: "Young Serif",
+            fontSize: "76px",
+            lineHeight: 1.06,
+            letterSpacing: "-0.02em",
+            color: WORLD_INK,
+            maxWidth: "900px",
+          }}
+        >
           Your code builds your world.
         </div>
-        <div style={{ fontSize: "28px", color: "#94a3b8", maxWidth: "880px" }}>
-          Turn any public GitHub username into a unique, deterministic, interactive isometric world.
+        <div
+          style={{
+            fontSize: "26px",
+            lineHeight: 1.45,
+            color: WORLD_INK_SOFT,
+            maxWidth: "780px",
+          }}
+        >
+          Turn any public GitHub username into a unique, deterministic, interactive isometric
+          island.
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: "16px", fontSize: "18px", color: "#cbd5e1" }}>
-        <div
-          style={{
-            display: "flex",
-            backgroundColor: "#0f172a",
-            border: "1px solid #1e293b",
-            borderRadius: "999px",
-            padding: "10px 20px",
-          }}
-        >
-          Repositories → Buildings
-        </div>
-        <div
-          style={{
-            display: "flex",
-            backgroundColor: "#0f172a",
-            border: "1px solid #1e293b",
-            borderRadius: "999px",
-            padding: "10px 20px",
-          }}
-        >
-          Streaks → Forests
-        </div>
-        <div
-          style={{
-            display: "flex",
-            backgroundColor: "#0f172a",
-            border: "1px solid #1e293b",
-            borderRadius: "999px",
-            padding: "10px 20px",
-          }}
-        >
-          Stars → Landmarks
-        </div>
+      <div
+        style={{
+          display: "flex",
+          gap: "36px",
+          borderTop: `1px solid ${WORLD_LINE}`,
+          paddingTop: "24px",
+          fontSize: "19px",
+          color: WORLD_INK_SOFT,
+        }}
+      >
+        <span>Repositories become buildings</span>
+        <span>Streaks become forests</span>
+        <span>Stars become landmarks</span>
       </div>
     </div>,
-    { ...size },
+    { ...size, fonts: OG_FONTS },
   );
 }

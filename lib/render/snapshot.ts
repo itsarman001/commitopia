@@ -1,6 +1,15 @@
+import {
+  WORLD_INK,
+  WORLD_INK_SOFT,
+  WORLD_LINE,
+  WORLD_MOSS,
+  WORLD_MUTED,
+  WORLD_PAPER,
+  WORLD_PAPER_RAISED,
+} from "@/lib/render/theme";
 import type { WorldStats } from "@/lib/world-engine/types";
 
-export const SNAPSHOT_FOOTER_HEIGHT = 68;
+export const SNAPSHOT_FOOTER_HEIGHT = 86;
 export const SNAPSHOT_MIN_WIDTH = 640;
 
 /** Pure dimensions calculation for the watermarked export canvas. */
@@ -22,8 +31,13 @@ export function computeSnapshotDimensions(
 
 /** Pure summary text formatter for the snapshot footer watermark. */
 export function formatSnapshotSummary(stats: WorldStats): string {
-  const repoLabel = stats.repoCount === 1 ? "1 repo" : `${stats.repoCount} repos`;
-  return `${stats.totalContributions.toLocaleString()} contributions · ${repoLabel} · ${stats.longestStreak}d best streak`;
+  const repoLabel = stats.repoCount === 1 ? "1 repository" : `${stats.repoCount} repositories`;
+  return `${stats.totalContributions.toLocaleString()} contributions across ${repoLabel}`;
+}
+
+/** Pure streak text formatter for the snapshot footer watermark. */
+export function formatSnapshotStreak(stats: WorldStats): string {
+  return `${stats.longestStreak}-day best streak`;
 }
 
 /** Sanitize a username into a safe PNG download filename. */
@@ -51,52 +65,61 @@ export function composeWatermarkedSnapshot(
   const ctx = output.getContext("2d");
   if (!ctx) return sourceCanvas;
 
-  // Background + world snapshot
-  ctx.fillStyle = "#090f1d";
+  // Paper background + world capture
+  ctx.fillStyle = WORLD_PAPER;
   ctx.fillRect(0, 0, width, height);
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(sourceCanvas, 0, 0, width, worldHeight);
 
-  // Branded footer bar
+  // Specimen-label footer
   const footerY = worldHeight;
-  ctx.fillStyle = "#0b1324";
+  ctx.fillStyle = WORLD_PAPER_RAISED;
   ctx.fillRect(0, footerY, width, footerHeight);
 
-  ctx.strokeStyle = "#1e293b";
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = WORLD_LINE;
+  ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(0, footerY + 1);
-  ctx.lineTo(width, footerY + 1);
+  ctx.moveTo(0, footerY + 0.5);
+  ctx.lineTo(width, footerY + 0.5);
   ctx.stroke();
 
-  // Emerald diamond emblem
-  const badgeX = 28;
-  const badgeY = footerY + footerHeight / 2;
-  ctx.fillStyle = "#10b981";
+  // Moss diamond emblem
+  const badgeX = 30;
+  const badgeY = footerY + 38;
+  ctx.fillStyle = WORLD_MOSS;
   ctx.beginPath();
-  ctx.moveTo(badgeX, badgeY - 10);
-  ctx.lineTo(badgeX + 10, badgeY);
-  ctx.lineTo(badgeX, badgeY + 10);
-  ctx.lineTo(badgeX - 10, badgeY);
+  ctx.moveTo(badgeX, badgeY - 8);
+  ctx.lineTo(badgeX + 8, badgeY);
+  ctx.lineTo(badgeX, badgeY + 8);
+  ctx.lineTo(badgeX - 8, badgeY);
   ctx.closePath();
   ctx.fill();
 
-  // Left brand + handle
-  ctx.fillStyle = "#f8fafc";
-  ctx.font = "600 18px system-ui, -apple-system, sans-serif";
+  // Left: wordmark, handle, share path
+  ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillText(`Commitopia · @${stats.username}`, 50, footerY + 24);
+  ctx.fillStyle = WORLD_INK;
+  ctx.font = "600 20px Georgia, 'Times New Roman', serif";
+  ctx.fillText("Commitopia", 52, footerY + 29);
 
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "400 13px ui-monospace, SFMono-Regular, Menlo, monospace";
-  ctx.fillText(sharePath, 50, footerY + 47);
+  ctx.fillStyle = WORLD_MUTED;
+  ctx.font = "400 13px system-ui, -apple-system, sans-serif";
+  ctx.fillText(`@${stats.username}`, 52, footerY + 50);
 
-  // Right stats summary
+  ctx.font = "400 11px system-ui, -apple-system, sans-serif";
+  ctx.fillText(sharePath, 52, footerY + 69);
+
+  // Right: contribution summary and streak
   const summary = formatSnapshotSummary(stats);
-  ctx.fillStyle = "#cbd5e1";
-  ctx.font = "500 14px system-ui, -apple-system, sans-serif";
+  const streak = formatSnapshotStreak(stats);
   ctx.textAlign = "right";
-  ctx.fillText(summary, width - 24, footerY + 35);
+  ctx.fillStyle = WORLD_INK_SOFT;
+  ctx.font = "500 13px system-ui, -apple-system, sans-serif";
+  ctx.fillText(summary, width - 26, footerY + 36);
+
+  ctx.fillStyle = WORLD_MUTED;
+  ctx.font = "400 12px system-ui, -apple-system, sans-serif";
+  ctx.fillText(streak, width - 26, footerY + 57);
 
   return output;
 }

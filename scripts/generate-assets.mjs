@@ -275,7 +275,7 @@ function packAtlas(folder, name, entries) {
       },
       null,
       2,
-    ),
+    ) + "\n",
   );
   console.log(`Generated ${folder}/${name}.png (${finalW}x${finalH}, ${entries.length} sprites)`);
 }
@@ -292,10 +292,10 @@ function drawTerrainTile(kind, variant, elevation = 0) {
   const bottom = [32, 32];
   const left = [0, 16];
 
-  const grassPal = [hex("#3e915c"), hex("#388554"), hex("#459c64"), hex("#347c4e")];
-  const pathPal = [hex("#cbb082"), hex("#c1a373"), hex("#d4ba8e"), hex("#b99a69")];
-  const waterPal = [hex("#1e56c5"), hex("#2460d4"), hex("#1c4cb2"), hex("#225bce")];
-  const hillTop = elevation >= 2 ? hex("#7f8c4f") : hex("#6b7943");
+  const grassPal = [hex("#6f9463"), hex("#668a5a"), hex("#789d6c"), hex("#5e8053")];
+  const pathPal = [hex("#cbb28b"), hex("#c1a67e"), hex("#d4bc97"), hex("#b89e76")];
+  const waterPal = [hex("#709fb5"), hex("#78a7bd"), hex("#6796ac"), hex("#73a2b8")];
+  const hillTop = elevation >= 2 ? hex("#8e9f76") : hex("#83946b");
 
   const topBase =
     kind === "water"
@@ -308,20 +308,20 @@ function drawTerrainTile(kind, variant, elevation = 0) {
 
   const leftSkirtBase =
     kind === "water"
-      ? hex("#162859")
+      ? hex("#4d7486")
       : kind === "hill"
-        ? hex("#5e5852")
+        ? hex("#756b5a")
         : kind === "path"
-          ? hex("#8b7352")
-          : hex("#285c3a");
+          ? hex("#8a7454")
+          : hex("#4b6a41");
   const rightSkirtBase =
     kind === "water"
-      ? hex("#0f1b3d")
+      ? hex("#405f70")
       : kind === "hill"
-        ? hex("#48433e")
+        ? hex("#60584a")
         : kind === "path"
-          ? hex("#6e5a3e")
-          : hex("#1e472d");
+          ? hex("#705c41")
+          : hex("#3e5a35");
 
   // Left and right extruded skirts
   c.poly(
@@ -383,13 +383,13 @@ function drawTerrainTile(kind, variant, elevation = 0) {
       return topBase;
     }
     // Water ripples
-    if (y % 4 === 0 && (x + variant * 5) % 13 < 4) return shadeRgba(topBase, 0.24);
-    if (n < 0.12) return shadeRgba(topBase, -0.14);
+    if (y % 4 === 0 && (x + variant * 5) % 13 < 4) return shadeRgba(topBase, 0.16);
+    if (n < 0.05) return shadeRgba(topBase, -0.08);
     return topBase;
   });
 
   // Crisp subtle top bevel
-  const bevelLight = kind === "water" ? hex("#60a5fa", 90) : hex("#ffffff", 48);
+  const bevelLight = kind === "water" ? hex("#a9cbd8", 90) : hex("#ffffff", 48);
   const bevelDark = hex("#0f172a", 60);
   c.line(left[0] + 1, left[1], top[0], top[1], bevelLight);
   c.line(top[0], top[1], right[0] - 1, right[1], bevelLight);
@@ -398,8 +398,8 @@ function drawTerrainTile(kind, variant, elevation = 0) {
 
   // Moss overhang lip on hills
   if (kind === "hill") {
-    c.line(left[0] + 1, left[1] + 1, bottom[0], bottom[1], hex("#4d7c0f", 180));
-    c.line(bottom[0], bottom[1], right[0] - 1, right[1] + 1, hex("#3f6212", 180));
+    c.line(left[0] + 1, left[1] + 1, bottom[0], bottom[1], hex("#6f8a52", 180));
+    c.line(bottom[0], bottom[1], right[0] - 1, right[1] + 1, hex("#5d7645", 180));
   }
 
   return c;
@@ -428,19 +428,19 @@ function drawTreeSprite(variant) {
   const baseY = 48;
 
   // Ground shadow
-  c.ellipse(cx + 2, baseY, 10, 4, hex("#020617", 75));
+  c.ellipse(cx + 2, baseY, 10, 4, hex("#1f2a20", 75));
 
   // Bark trunk
-  const barkDark = hex("#5c2d0c");
-  const barkLight = hex("#854d0e");
+  const barkDark = hex("#5b4630");
+  const barkLight = hex("#7d6247");
   c.rect(cx - 2, baseY - 12, 4, 12, (x) => (x < cx ? barkLight : barkDark));
 
   if (variant % 2 === 0) {
     // Layered pine/spruce
-    const c1 = hex("#14532d");
-    const c2 = hex("#166534");
-    const c3 = hex("#22c55e");
-    const c4 = hex("#4ade80");
+    const c1 = hex("#2f523d");
+    const c2 = hex("#3a6148");
+    const c3 = hex("#4f7a5a");
+    const c4 = hex("#6a9270");
     const tiers = [
       { topY: baseY - 34, botY: baseY - 9, halfW: 13 },
       { topY: baseY - 42, botY: baseY - 19, halfW: 10 },
@@ -459,10 +459,10 @@ function drawTreeSprite(variant) {
     }
   } else {
     // Round leafy oak canopy
-    const dark = hex("#14532d");
-    const mid = hex("#15803d");
-    const lit = hex("#22c55e");
-    const hi = hex("#86efac");
+    const dark = hex("#2f523d");
+    const mid = hex("#3f684e");
+    const lit = hex("#5c8767");
+    const hi = hex("#86ab8c");
     c.ellipse(cx, baseY - 22, 13, 12, (x, y) => {
       const n = hash2d(x, y, variant + 50);
       if (x > cx + 4 || y > baseY - 16) return n < 0.5 ? dark : mid;
@@ -477,10 +477,10 @@ function drawTreeSprite(variant) {
 
 function drawBushSprite(variant) {
   const c = new PixelCanvas(24, 20);
-  c.ellipse(12, 16, 9, 3.5, hex("#020617", 65));
-  const dark = variant === 0 ? hex("#14532d") : hex("#166534");
-  const mid = variant === 0 ? hex("#15803d") : hex("#16a34a");
-  const lit = hex("#4ade80");
+  c.ellipse(12, 16, 9, 3.5, hex("#1f2a20", 65));
+  const dark = variant === 0 ? hex("#2f523d") : hex("#3a6148");
+  const mid = variant === 0 ? hex("#3f684e") : hex("#4c7759");
+  const lit = hex("#6a9270");
   c.ellipse(8, 12, 5, 4.5, mid);
   c.ellipse(16, 12, 5, 4.5, dark);
   c.ellipse(12, 9, 6, 5.5, (x, y) => (y < 8 && x < 13 ? lit : mid));
@@ -489,10 +489,10 @@ function drawBushSprite(variant) {
 
 function drawFlowerSprite(variant) {
   const c = new PixelCanvas(16, 16);
-  const petals = [hex("#f472b6"), hex("#facc15"), hex("#38bdf8"), hex("#fb923c")];
+  const petals = [hex("#e0a0aa"), hex("#e3c56f"), hex("#8fb8cf"), hex("#d69a70")];
   const p = petals[variant % 4];
-  const center = hex("#fef08a");
-  const stem = hex("#16a34a");
+  const center = hex("#f2e2a8");
+  const stem = hex("#4f7a5a");
   c.line(8, 14, 8, 8, stem);
   c.line(5, 13, 5, 10, stem);
   c.line(11, 13, 11, 10, stem);
@@ -512,8 +512,8 @@ function drawFlowerSprite(variant) {
 
 function drawGrassTuftSprite() {
   const c = new PixelCanvas(16, 14);
-  const base = hex("#22c55e");
-  const tip = hex("#bbf7d0");
+  const base = hex("#5f8254");
+  const tip = hex("#a9c4a1");
   c.line(5, 12, 3, 6, base);
   c.setPx(3, 5, tip);
   c.line(8, 12, 8, 5, base);
@@ -895,8 +895,8 @@ function drawLandmarkSprite(kind, widthTiles, heightTiles) {
 
   if (kind === "starlight-fountain") {
     c.ellipse(cx, cy, 24, 12, hex("#94a3b8"));
-    c.ellipse(cx, cy - 2, 18, 9, hex("#38bdf8"));
-    c.ellipse(cx, cy - 4, 11, 5, hex("#7dd3fc"));
+    c.ellipse(cx, cy - 2, 18, 9, hex("#7fa8b8"));
+    c.ellipse(cx, cy - 4, 11, 5, hex("#a9cbd8"));
     c.poly([cx, cy - 34, cx + 5, cy - 6, cx, cy - 2, cx - 5, cy - 6], hex("#fef08a"));
   } else if (kind === "stellar-observatory") {
     c.poly([cx - 26, cy, cx, cy + 13, cx, cy - 9, cx - 26, cy - 22], hex("#64748b"));
@@ -966,7 +966,7 @@ function drawSmokeSprite(variant) {
 
 function drawSparkleSprite() {
   const c = new PixelCanvas(10, 10);
-  const col = hex("#bae6fd", 230);
+  const col = hex("#cfe3ea", 230);
   c.line(5, 1, 5, 9, col);
   c.line(1, 5, 9, 5, col);
   c.setPx(5, 5, hex("#ffffff"));

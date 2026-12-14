@@ -35,6 +35,7 @@ import {
   type ScreenRect,
   type WorldScreenBounds,
 } from "./iso";
+import { WORLD_PAPER } from "./theme";
 import {
   drawExtrudedBuilding,
   drawIsoCommunityStructure,
@@ -202,7 +203,7 @@ export class WorldRenderer {
       app.init({
         width,
         height,
-        background: "#090f1d",
+        background: WORLD_PAPER,
         antialias: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
         autoDensity: true,
@@ -442,7 +443,7 @@ export class WorldRenderer {
       const extracted = this.app.renderer.extract.canvas({
         target: this.app.stage,
         frame: this.app.screen,
-        clearColor: "#090f1d",
+        clearColor: WORLD_PAPER,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
         antialias: false,
       });

@@ -2,7 +2,20 @@ import { ImageResponse } from "next/og";
 import { createGitHubClient } from "@/lib/github/client";
 import { fetchNormalizedGitHubData } from "@/lib/github/fetch-user";
 import { UsernameQuerySchema, safeDecodeRouteSegment } from "@/lib/github/validation";
+import { OG_FONTS } from "@/lib/render/og-fonts";
 import { buildOgBuildingPreviews, type OgBuildingPreview } from "@/lib/render/og-preview";
+import {
+  WORLD_BLOOM,
+  WORLD_CLAY,
+  WORLD_INK,
+  WORLD_INK_SOFT,
+  WORLD_LINE,
+  WORLD_MOSS,
+  WORLD_MOSS_DARK,
+  WORLD_MUTED,
+  WORLD_PAPER,
+  WORLD_PAPER_RAISED,
+} from "@/lib/render/theme";
 import { extractWorldStats, generate } from "@/lib/world-engine/generator";
 import type { WorldStats } from "@/lib/world-engine/types";
 
@@ -14,12 +27,12 @@ export const size = {
 export const contentType = "image/png";
 
 const FALLBACK_BUILDINGS: OgBuildingPreview[] = [
-  { id: "f1", cx: 230, cy: 170, widthPx: 34, heightPx: 38, color: "#3178c6", lit: true, depth: 1 },
-  { id: "f2", cx: 175, cy: 215, widthPx: 28, heightPx: 28, color: "#f7df1e", lit: true, depth: 2 },
-  { id: "f3", cx: 285, cy: 215, widthPx: 32, heightPx: 34, color: "#dea584", lit: false, depth: 3 },
-  { id: "f4", cx: 230, cy: 255, widthPx: 42, heightPx: 50, color: "#00add8", lit: true, depth: 4 },
-  { id: "f5", cx: 145, cy: 270, widthPx: 24, heightPx: 22, color: "#3572a5", lit: true, depth: 5 },
-  { id: "f6", cx: 315, cy: 275, widthPx: 28, heightPx: 30, color: "#f34b7d", lit: false, depth: 6 },
+  { id: "f1", cx: 240, cy: 178, widthPx: 34, heightPx: 38, color: "#3178c6", lit: true, depth: 1 },
+  { id: "f2", cx: 180, cy: 220, widthPx: 28, heightPx: 28, color: "#f7df1e", lit: true, depth: 2 },
+  { id: "f3", cx: 295, cy: 220, widthPx: 32, heightPx: 34, color: "#dea584", lit: false, depth: 3 },
+  { id: "f4", cx: 240, cy: 262, widthPx: 42, heightPx: 50, color: "#00add8", lit: true, depth: 4 },
+  { id: "f5", cx: 150, cy: 276, widthPx: 24, heightPx: 22, color: "#3572a5", lit: true, depth: 5 },
+  { id: "f6", cx: 330, cy: 280, widthPx: 28, heightPx: 30, color: "#f34b7d", lit: false, depth: 6 },
 ];
 
 async function tryLoadWorldPreview(
@@ -40,7 +53,7 @@ async function tryLoadWorldPreview(
     ]);
     const world = generate(data);
     const stats = extractWorldStats(data, false);
-    const buildings = buildOgBuildingPreviews(world, 460, 410);
+    const buildings = buildOgBuildingPreviews(world, 480, 430);
     return { stats, buildings };
   } catch {
     return null;
@@ -70,30 +83,31 @@ export default async function UserOpenGraphImage({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "stretch",
-        backgroundColor: "#020617",
-        color: "#f8fafc",
-        padding: "48px 56px",
-        fontFamily: "sans-serif",
+        gap: "44px",
+        backgroundColor: WORLD_PAPER,
+        color: WORLD_INK,
+        padding: "52px 58px",
+        fontFamily: "Karla, sans-serif",
       }}
     >
-      {/* Left column: branding + user stats */}
+      {/* Left: identity, stats, languages */}
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          width: "580px",
+          width: "560px",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <div
               style={{
-                width: "34px",
-                height: "34px",
-                borderRadius: "8px",
-                backgroundColor: "rgba(16,185,129,0.2)",
-                border: "2px solid #34d399",
+                width: "36px",
+                height: "36px",
+                borderRadius: "10px",
+                backgroundColor: WORLD_PAPER_RAISED,
+                border: `1px solid ${WORLD_LINE}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -101,24 +115,28 @@ export default async function UserOpenGraphImage({
             >
               <div
                 style={{
-                  width: "11px",
-                  height: "11px",
-                  backgroundColor: "#34d399",
+                  width: "12px",
+                  height: "12px",
+                  backgroundColor: WORLD_MOSS,
                   transform: "rotate(45deg)",
                 }}
               />
             </div>
-            <span style={{ fontSize: "24px", fontWeight: 700, color: "#34d399" }}>Commitopia</span>
+            <span style={{ fontFamily: "Young Serif", fontSize: "27px", color: WORLD_INK }}>
+              Commitopia
+            </span>
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: "52px",
-              fontWeight: 800,
-              marginTop: "26px",
-              lineHeight: 1.1,
-              color: "#ffffff",
+              fontFamily: "Young Serif",
+              fontSize: "64px",
+              lineHeight: 1.08,
+              marginTop: "28px",
+              color: WORLD_INK,
+              maxWidth: "560px",
+              overflow: "hidden",
             }}
           >
             @{displayName}
@@ -126,68 +144,62 @@ export default async function UserOpenGraphImage({
           <div
             style={{
               display: "flex",
-              fontSize: "24px",
-              color: "#94a3b8",
+              fontSize: "22px",
+              lineHeight: 1.4,
+              color: WORLD_INK_SOFT,
               marginTop: "12px",
+              maxWidth: "480px",
             }}
           >
-            Your code builds your world.
+            A world grown from public GitHub activity.
           </div>
         </div>
 
         {preview ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-            <div style={{ display: "flex", gap: "14px" }}>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  backgroundColor: "#0f172a",
-                  border: "1px solid #1e293b",
-                  borderRadius: "14px",
-                  padding: "14px 18px",
-                  minWidth: "155px",
-                }}
-              >
-                <span style={{ fontSize: "14px", color: "#94a3b8" }}>CONTRIBUTIONS</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+            <div
+              style={{
+                display: "flex",
+                gap: "46px",
+                borderTop: `1px solid ${WORLD_LINE}`,
+                paddingTop: "18px",
+              }}
+            >
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "15px", color: WORLD_MUTED }}>Contributions</span>
                 <span
-                  style={{ fontSize: "28px", fontWeight: 700, color: "#34d399", marginTop: "4px" }}
+                  style={{
+                    fontFamily: "Young Serif",
+                    fontSize: "34px",
+                    color: WORLD_MOSS_DARK,
+                    marginTop: "2px",
+                  }}
                 >
                   {preview.stats.totalContributions.toLocaleString()}
                 </span>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  backgroundColor: "#0f172a",
-                  border: "1px solid #1e293b",
-                  borderRadius: "14px",
-                  padding: "14px 18px",
-                  minWidth: "140px",
-                }}
-              >
-                <span style={{ fontSize: "14px", color: "#94a3b8" }}>REPOS</span>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "15px", color: WORLD_MUTED }}>Repositories</span>
                 <span
-                  style={{ fontSize: "28px", fontWeight: 700, color: "#f8fafc", marginTop: "4px" }}
+                  style={{
+                    fontFamily: "Young Serif",
+                    fontSize: "34px",
+                    color: WORLD_INK,
+                    marginTop: "2px",
+                  }}
                 >
                   {preview.stats.repoCount}
                 </span>
               </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  backgroundColor: "#0f172a",
-                  border: "1px solid #1e293b",
-                  borderRadius: "14px",
-                  padding: "14px 18px",
-                  minWidth: "150px",
-                }}
-              >
-                <span style={{ fontSize: "14px", color: "#94a3b8" }}>BEST STREAK</span>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span style={{ fontSize: "15px", color: WORLD_MUTED }}>Best streak</span>
                 <span
-                  style={{ fontSize: "28px", fontWeight: 700, color: "#fbbf24", marginTop: "4px" }}
+                  style={{
+                    fontFamily: "Young Serif",
+                    fontSize: "34px",
+                    color: WORLD_CLAY,
+                    marginTop: "2px",
+                  }}
                 >
                   {preview.stats.longestStreak}d
                 </span>
@@ -195,32 +207,28 @@ export default async function UserOpenGraphImage({
             </div>
 
             {topLangs.length > 0 && (
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
                 {topLangs.map((lang) => (
                   <div
                     key={lang.name}
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "8px",
-                      backgroundColor: "#0f172a",
-                      border: "1px solid #1e293b",
-                      borderRadius: "999px",
-                      padding: "6px 14px",
+                      gap: "7px",
                       fontSize: "16px",
-                      color: "#e2e8f0",
+                      color: WORLD_INK_SOFT,
                     }}
                   >
                     <div
                       style={{
-                        width: "10px",
-                        height: "10px",
+                        width: "9px",
+                        height: "9px",
                         borderRadius: "999px",
-                        backgroundColor: lang.color ?? "#6e7681",
+                        backgroundColor: lang.color ?? WORLD_MUTED,
                       }}
                     />
                     <span>{lang.name}</span>
-                    <span style={{ color: "#94a3b8" }}>{lang.percentage}%</span>
+                    <span style={{ color: WORLD_MUTED }}>{lang.percentage}%</span>
                   </div>
                 ))}
               </div>
@@ -230,43 +238,41 @@ export default async function UserOpenGraphImage({
           <div
             style={{
               display: "flex",
-              backgroundColor: "#0f172a",
-              border: "1px solid #1e293b",
-              borderRadius: "14px",
-              padding: "18px 22px",
-              fontSize: "20px",
-              color: "#cbd5e1",
+              borderTop: `1px solid ${WORLD_LINE}`,
+              paddingTop: "18px",
+              fontSize: "19px",
+              color: WORLD_INK_SOFT,
             }}
           >
-            Interactive deterministic isometric GitHub world
+            Interactive, deterministic, isometric GitHub world.
           </div>
         )}
       </div>
 
-      {/* Right column: isometric island SVG preview */}
+      {/* Right: isometric island preview */}
       <div
         style={{
           display: "flex",
-          width: "460px",
+          width: "480px",
           height: "100%",
-          backgroundColor: "#090f1d",
-          borderRadius: "24px",
-          border: "2px solid #1e293b",
+          backgroundColor: WORLD_PAPER_RAISED,
+          borderRadius: "28px",
+          border: `1px solid ${WORLD_LINE}`,
           alignItems: "center",
           justifyContent: "center",
+          flexDirection: "column",
         }}
       >
-        <svg width="460" height="410" viewBox="0 0 460 410">
-          {/* Isometric island base */}
+        <svg width="480" height="430" viewBox="0 0 480 430">
           <polygon
-            points="230,70 420,185 230,305 40,185"
-            fill="#2f7d4d"
-            stroke="#4ade80"
+            points="240,78 438,198 240,322 42,198"
+            fill="#7d9a6b"
+            stroke={WORLD_MOSS}
             strokeWidth="2"
             strokeOpacity="0.35"
           />
-          <polygon points="40,185 230,305 230,325 40,205" fill="#1e472d" />
-          <polygon points="230,305 420,185 420,205 230,325" fill="#143320" />
+          <polygon points="42,198 240,322 240,344 42,220" fill={WORLD_CLAY} />
+          <polygon points="240,322 438,198 438,220 240,344" fill="#8a5b3c" />
           {buildings.map((b) => {
             const hw = Math.round(b.widthPx / 2);
             const hh = Math.max(5, Math.round(hw * 0.5));
@@ -276,24 +282,27 @@ export default async function UserOpenGraphImage({
                 <polygon
                   points={`${b.cx - hw},${b.cy} ${b.cx},${b.cy + hh} ${b.cx},${topY + hh} ${b.cx - hw},${topY}`}
                   fill={b.color}
-                  fillOpacity="0.88"
+                  fillOpacity="0.9"
                 />
                 <polygon
                   points={`${b.cx},${b.cy + hh} ${b.cx + hw},${b.cy} ${b.cx + hw},${topY} ${b.cx},${topY + hh}`}
                   fill={b.color}
-                  fillOpacity="0.62"
+                  fillOpacity="0.64"
                 />
                 <polygon
                   points={`${b.cx},${topY - hh} ${b.cx + hw},${topY} ${b.cx},${topY + hh} ${b.cx - hw},${topY}`}
-                  fill={b.lit ? "#fef08a" : "#e2e8f0"}
-                  fillOpacity={b.lit ? "0.75" : "0.45"}
+                  fill={b.lit ? WORLD_BLOOM : "#efe9dc"}
+                  fillOpacity={b.lit ? "0.8" : "0.9"}
                 />
               </g>
             );
           })}
         </svg>
+        <span style={{ fontSize: "15px", color: WORLD_MUTED, marginTop: "-6px" }}>
+          A sample Commitopia island
+        </span>
       </div>
     </div>,
-    { ...size },
+    { ...size, fonts: OG_FONTS },
   );
 }
