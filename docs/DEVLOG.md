@@ -116,3 +116,24 @@
 - **Problems hit & fixed:** Satori attempted to download a dynamic font for the `◆` glyph, logging `Failed to download dynamic font`; replaced it with a CSS-rotated square in both OG images. `pnpm build` warned that `metadataBase` was unset; added the env-driven `resolveSiteUrl()` helper. Prettier initially failed on both OG files; reformatted. Route params were also passed through `decodeURIComponent` unconditionally, which could throw on malformed `%` segments and crash metadata/preview rendering; added `safeDecodeRouteSegment`.
 - **Tests added:** `tests/share-download.test.ts` (6 tests) covering footer dimensions, upscaling, zero-size guards, summary pluralisation, filename sanitisation, and OG preview projection/sorting.
 - **What's next:** Phase 8 — hardening and launch (cache/rate-limit bursts, `generatorVersion` changelog, top-N explanation, monitoring, Lighthouse/mobile, README screenshot/LICENSE, launch post).
+
+## 2026-12-15 — Visual Pass: Paper-and-Ink Field Atlas
+
+- **What was done:**
+  - Replaced the dark slate/emerald dashboard styling with a warm paper-and-ink design system (`D-021`). Added shared color tokens in `app/globals.css` and `lib/render/theme.ts`, used by Tailwind, the PNG export footer, OG images, and renderer fallbacks.
+  - Loaded Young Serif (display) and Karla (UI) through `next/font`, set natural 400-weight serif headings, and bundled static OFL fonts in `assets/fonts/` for `next/og`.
+  - Rebuilt `app/page.tsx` as an editorial cover: wordmark header, headline, single username row, a wide `public/sample-world-island.png` sample strip with an `@octocat` / contribution caption, a field-guide definition list for the GitHub-to-world mappings, and a one-line footer. Removed the card grid, badge pills, eyebrow labels, and arrow links.
+  - Restyled `UsernameForm`, `WorldViewer`, `StatsPanel`, `RepoSidePanel`, `DebugOverlay`, and `FlatDebugCanvas` as paper slips with small radii and quiet text actions. Kept Download PNG as the single solid primary button.
+  - Simplified viewer states: renderer toggle, Reset view, Share, Sound, and Debug only appear when a world exists; secondary controls collapse on small screens and stats start collapsed on mobile.
+  - Muted the generated sprite palette toward moss, sage, clay and water in `scripts/generate-assets.mjs` and regenerated all four atlases; updated flat-map debug colors and renderer fallbacks to match.
+  - Rewrote the exported PNG watermark as a paper footer (86px) with ink wordmark, muted handle/share path, `contributions across N repositories`, and a separate best-streak line.
+  - Restyled both OG routes with the shared palette and bundled fonts.
+- **Files created/changed:** `app/{page,layout,globals.css,opengraph-image}.tsx`, `app/world/[username]/opengraph-image.tsx`, `components/landing/UsernameForm.tsx`, `components/world/{WorldViewer,StatsPanel,RepoSidePanel,DebugOverlay,FlatDebugCanvas}.tsx`, `lib/render/{theme,og-fonts,snapshot,iso-shapes,world-renderer}.ts`, `scripts/generate-assets.mjs`, `public/assets/*`, `public/sample-world-island.png`, `assets/fonts/*`, `tests/snapshot.test.ts`, `README.md`, `docs/{DECISIONS,DEVLOG,plan}.md`.
+- **Commands run:** `node scripts/generate-assets.mjs`, `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (44 passed), `pnpm build`, `pnpm audit`, plus headless Chrome captures of landing, world viewer, repo panel, debug overlay, flat map, error state, and 390px mobile layouts; both OG routes verified as 1200×630 PNGs.
+- **Problems hit & fixed:**
+  - The Next image optimizer kept serving the old bright-blue sample from its disk cache even after the PNG changed and the cache directory was cleared. Renaming the asset to `sample-world-island.png` produced a new optimized URL and fixed it.
+  - Satori threw `TypeError: Cannot read properties of undefined (reading '256')` for the variable Karla TTF and for multi-weight font arrays mixing variable/static files. Replaced it with static `Karla-Regular.ttf` and `Karla-SemiBold.ttf` and registered both weights explicitly.
+  - Generated atlas JSON lacked a trailing newline and failed `format:check`; the generator now writes one.
+  - Mobile header controls crowded the wordmark and covered the world; hid nonessential actions below `sm`/`md` and defaulted the stats panel to collapsed on mobile.
+- **Tests added:** Updated `tests/snapshot.test.ts` expectations for the new summary copy and the extracted `formatSnapshotStreak`; the suite remains 44 tests across 7 files.
+- **What's next:** Phase 8 — hardening and launch (load/rate-limit checks, generator changelog, top-N explanation, monitoring, Lighthouse/mobile, LICENSE, launch post).

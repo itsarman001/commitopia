@@ -6,8 +6,7 @@ Commitopia turns a developer's GitHub activity into a unique, interactive, proce
 
 Every developer gets a different world. The same developer always gets the same world.
 
-<!-- Add a screenshot or GIF here once the renderer works -->
-<!-- ![Commitopia preview](./docs/preview.png) -->
+![A sample Commitopia island generated from the @octocat fixture](./public/sample-world-island.png)
 
 ---
 
@@ -164,9 +163,13 @@ commitopia/
 │   │   ├── vegetation.ts
 │   │   └── types.ts
 │   │
-│   └── render/                  # Projection, snapshots/watermark, OG preview, WorldRenderer
+│   └── render/                  # Projection, theme tokens, snapshots, OG preview/fonts, WorldRenderer
+│
+├── assets/
+│   └── fonts/                   # Bundled OFL fonts for next/og (Young Serif, Karla)
 │
 └── public/
+    ├── sample-world-island.png  # Landing-page sample hero
     └── assets/
         ├── buildings/
         ├── terrain/
@@ -181,6 +184,7 @@ commitopia/
 - **Deterministic.** The seed is derived from the username, metrics and a `generatorVersion`, so refreshing never changes your world.
 - **Pure engine.** The generator is a pure function (normalized data in, world JSON out), so it can be unit-tested without a browser or PixiJS.
 - **Graceful edge cases.** Empty profiles, private contributions and very large accounts all produce a sensible world with a friendly message.
+- **World first.** The UI uses a quiet paper-and-ink field-atlas palette and editorial type so the pixel world stays the focus.
 - **Lightweight.** No infrastructure beyond Next.js and Vercel.
 
 ---

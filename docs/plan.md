@@ -21,6 +21,7 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 | 5     | UI and stats         | Landing page, info panel, stats       |
 | 6     | Art and polish       | Real assets, palettes, animation      |
 | 7     | Share and download   | Image export, shareable URLs          |
+| 7.5   | Visual system        | Paper-and-ink field atlas UI          |
 | 8     | Hardening and launch | Caching, edge cases, deploy, docs     |
 
 ---
@@ -132,7 +133,18 @@ Inspiration: [Git Garden](https://gg.sumukh.art/) · [source](https://github.com
 - [x] Dynamic OG images via `next/og` so shared links show a preview
 - [x] Copy-link and share buttons
 
-> PNG export uses `renderer.extract.canvas()` on the live stage, then composites a 2D watermark footer with the username, contribution summary, and canonical share path (`D-020`). `/world/[username]` is now canonical while `?username=` remains supported; the unauthenticated dynamic OG route falls back to a deterministic placeholder island when no `GITHUB_TOKEN` is configured or the GitHub fetch exceeds 3.5s.
+> PNG export uses `renderer.extract.canvas()` on the live stage, then composites a 2D watermark footer with the username, contribution summary, and canonical share path (`D-020`). `/world/[username]` is now canonical while `?username=` remains supported; the unauthenticated dynamic OG route falls back to a deterministic placeholder island when no `GITHUB_TOKEN` is configured or the GitHub fetch exceeds 3.5s. The footer palette and typography were retuned in `D-021`.
+
+---
+
+## Phase 7.5: Visual system (D-021)
+
+- [x] Replace the dark dashboard palette with paper, ink, moss, clay, water, and bloom tokens
+- [x] Load Young Serif and Karla; bundle static OFL fonts for OG images
+- [x] Rebuild the landing page around the world: single input row, baked sample-island strip, field-guide mappings
+- [x] Restyle viewer chrome, panels, errors, and debug overlay as paper slips with quiet secondary actions
+- [x] Mute the sprite atlas palette and regenerate all four atlases
+- [x] Restyle PNG export footer and both OG routes
 
 ---
 
